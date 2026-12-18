@@ -17,16 +17,16 @@ const { meta } = portfolio;
 
 export const metadata: Metadata = {
   metadataBase: new URL(meta.siteUrl),
-  title: { default: `${meta.name} — ${plain(meta.headlinePlain)}`, template: `%s — ${meta.name}` },
+  title: { default: `${meta.name}: ${plain(meta.headlinePlain)}`, template: `%s | ${meta.name}` },
   description: plain(meta.description),
   openGraph: {
-    title: `${meta.name} — AI/ML engineer`,
+    title: `${meta.name}: AI/ML engineer`,
     description: plain(meta.description),
     url: meta.siteUrl,
     siteName: meta.name,
     type: "website",
   },
-  twitter: { card: "summary_large_image", title: `${meta.name} — AI/ML engineer`, description: plain(meta.description) },
+  twitter: { card: "summary_large_image", title: `${meta.name}: AI/ML engineer`, description: plain(meta.description) },
 };
 
 export const viewport: Viewport = {

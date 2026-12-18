@@ -5,7 +5,7 @@ import { portfolio } from "@/content/portfolio";
 import { plain } from "@/lib/text";
 import { palette as P } from "@/lib/palette";
 
-export const alt = `${portfolio.meta.name} — AI/ML engineer`;
+export const alt = `${portfolio.meta.name}: AI/ML engineer`;
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
