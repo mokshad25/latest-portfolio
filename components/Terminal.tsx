@@ -132,11 +132,11 @@ export function Terminal() {
       aria-label="Terminal"
       onClose={() => setOpen(false)}
       onClick={(e) => e.target === dialog.current && setOpen(false)}
-      className="m-auto w-[min(720px,92vw)] border border-[var(--line)] bg-[var(--surface)] p-0 text-[var(--text)] backdrop:bg-black/60 backdrop:backdrop-blur-sm"
+      className="m-auto w-[min(720px,92vw)] overflow-hidden rounded-[var(--radius-card)] border border-[var(--line-2)] bg-[var(--surface)] p-0 text-[var(--text)] shadow-[var(--shadow-card)] backdrop:bg-[color-mix(in_srgb,var(--black)_72%,transparent)]"
     >
-      <div className="flex items-center justify-between border-b border-[var(--line)] px-4 py-2">
-        <span className="label text-[var(--text-faint)]">~/signal — zsh</span>
-        <button type="button" className="label text-[var(--text-faint)] hover:text-[var(--text)]" onClick={() => setOpen(false)}>
+      <div className="flex items-center justify-between border-b border-[var(--line)] bg-[var(--surface-2)] px-4 py-2">
+        <span className="font-[family-name:var(--font-mono)] text-[12px] text-[var(--text-muted)]">~/signal — zsh</span>
+        <button type="button" className="label min-h-8 rounded-[4px] border border-[var(--line-2)] px-2 text-[var(--text-muted)] transition-colors hover:text-[var(--text)]" onClick={() => setOpen(false)}>
           Esc
         </button>
       </div>

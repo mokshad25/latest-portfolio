@@ -1,19 +1,35 @@
 import { numeralFor } from "@/lib/sections";
 
-export function SectionHeader({ id, kicker, title, intro }: { id: string; kicker: string; title: React.ReactNode; intro?: React.ReactNode }) {
-  const n = numeralFor(id);
+/**
+ * Section head: a hairline carrying the section's folio (numeral + name) at the right,
+ * the heading on eight columns and one lead line beneath it.
+ */
+export function SectionHeader({
+  id,
+  kicker,
+  title,
+  intro,
+  numbered = true,
+  titleId,
+}: {
+  id: string;
+  kicker: string;
+  title: React.ReactNode;
+  intro?: React.ReactNode;
+  numbered?: boolean;
+  titleId?: string;
+}) {
+  const n = numbered ? numeralFor(id) : undefined;
   return (
-    <header className="mb-14 grid gap-6 md:mb-20 md:grid-cols-12">
-      <p className="label text-[var(--text-faint)] md:col-span-3">
-        {n ? <span className="text-[var(--text)]">{n}. </span> : null}
+    <header className="mb-[var(--space-2xl)] grid grid-cols-1 gap-x-[var(--gap-columns)] gap-y-[var(--space-md)] border-t border-[var(--line)] pt-[var(--space-lg)] md:grid-cols-12">
+      <h2 id={titleId ?? `${id}-title`} className="max-w-[18ch] text-[length:var(--text-section)] md:col-span-8">
+        {title}
+      </h2>
+      <p className="label order-first text-[var(--text-muted)] md:order-none md:col-span-4 md:pt-2 md:text-right">
+        {n ? <span className="num text-[var(--text)]">{n}. </span> : null}
         {kicker}
       </p>
-      <div className="md:col-span-9">
-        <h2 id={`${id}-title`} className="display text-[clamp(2.6rem,6vw,6.5rem)]">
-          {title}
-        </h2>
-        {intro ? <p className="mt-5 max-w-2xl text-[var(--text-muted)]">{intro}</p> : null}
-      </div>
+      {intro ? <p className="lead max-w-[52ch] text-[var(--text-muted)] md:col-span-7">{intro}</p> : null}
     </header>
   );
 }

@@ -36,67 +36,78 @@ async function ProjectBody({ params }: { params: Promise<{ slug: string }> }) {
   const next = ordered[(ordered.indexOf(p) + 1) % ordered.length];
 
   return (
-    <article className="px-5 pb-28 pt-32 sm:px-8">
-      <Link href={`/#project-${p.slug}`} className="label text-[var(--text-muted)] hover:text-[var(--text)]">
-        ← All work
-      </Link>
-      <header className="mt-10 grid gap-8 md:grid-cols-12">
-        <div className="md:col-span-8">
-          <p className="label text-[var(--text-faint)]">{p.category.join(" · ")} · Role: <Rich>{p.role}</Rich></p>
-          <h1 className="display mt-4 text-[clamp(3rem,9vw,9rem)]">{p.title}</h1>
-          <p className="display mt-4 text-2xl italic text-[var(--text-muted)]">
-            <Rich>{p.tagline}</Rich>
-          </p>
-        </div>
-        <div className="flex flex-col justify-end gap-4 md:col-span-4">
-          <p className="border-l-2 border-[var(--text)] pl-4">
-            <span className="label block text-[var(--text-faint)]">Result</span>
-            <span className="display text-4xl"><Rich>{p.metric}</Rich></span>
-          </p>
-          <ProjectLinks links={p.links} />
-        </div>
-      </header>
-
-      <div className="group relative mt-14 aspect-[16/9] overflow-hidden border border-[var(--line)] bg-[var(--surface)]">
-        <DitherImage src={p.media.src} alt={p.media.alt} cell={3} reveal priority />
-        <span className="label absolute bottom-3 left-3 bg-[var(--bg)] px-2 py-1 text-[var(--text-faint)]">Hover for colour</span>
-      </div>
-
-      <div className="mt-16 grid gap-14 md:grid-cols-12">
-        <dl className="flex flex-col gap-8 md:col-span-4">
-          <div>
-            <dt className="label text-[var(--text-faint)]">Problem</dt>
-            <dd className="mt-2"><Rich>{p.problem}</Rich></dd>
-          </div>
-          <div>
-            <dt className="label text-[var(--text-faint)]">Stack</dt>
-            <dd className="mt-2 flex flex-wrap gap-2">
-              {p.stack.map((s) => (
-                <span key={s} className="label border border-[var(--line)] px-2 py-1 text-[var(--text-muted)]"><Rich>{s}</Rich></span>
-              ))}
-            </dd>
-          </div>
-        </dl>
-        <div className="flex flex-col gap-10 md:col-span-8">
-          <section>
-            <h2 className="display text-4xl">What I built</h2>
-            <p className="mt-3 max-w-2xl text-lg text-[var(--text-muted)]"><Rich>{p.solution}</Rich></p>
-          </section>
-          {(p.caseStudy ?? [{ heading: "Case study", body: "[TBD] Write-up, architecture diagram and results." }]).map((c) => (
-            <section key={c.heading}>
-              <h2 className="display text-4xl">{c.heading}</h2>
-              <p className="mt-3 max-w-2xl text-lg text-[var(--text-muted)]"><Rich>{c.body}</Rich></p>
-            </section>
-          ))}
-        </div>
-      </div>
-
-      {next && next.slug !== p.slug && (
-        <Link href={`/projects/${next.slug}`} className="group mt-28 block border-t border-[var(--line)] pt-10">
-          <span className="label text-[var(--text-faint)]">Next project</span>
-          <span className="display mt-2 block text-[clamp(2.5rem,7vw,7rem)] transition-colors group-hover:text-[var(--text-muted)]">{next.title} →</span>
+    <article className="pb-[var(--space-3xl)] pt-[calc(var(--nav-h)+var(--space-xl))]">
+      <div className="shell">
+        <Link href={`/#project-${p.slug}`} className="label link inline-flex min-h-11 items-center text-[var(--text-muted)]">
+          All work
         </Link>
-      )}
+        <header className="mt-[var(--space-lg)] grid grid-cols-1 gap-x-[var(--gap-columns)] gap-y-[var(--space-xl)] md:grid-cols-12 md:items-end">
+          <div className="min-w-0 md:col-span-8">
+            <h1 className="max-w-[16ch] text-[length:var(--text-display)]">{p.title}</h1>
+            <p className="lead mt-[var(--space-md)] max-w-[44ch] text-[var(--text-muted)]">
+              <Rich>{p.tagline}</Rich>
+            </p>
+            <div className="mt-[var(--space-lg)] flex flex-wrap items-center gap-x-4 gap-y-2">
+              <ul className="flex flex-wrap gap-1.5" aria-label="Category">
+                {p.category.map((c) => (
+                  <li key={c} className="tag text-[var(--text)]">{c}</li>
+                ))}
+              </ul>
+              <p className="label text-[var(--text-muted)]">
+                Role: <span className="text-[var(--text)]"><Rich>{p.role}</Rich></span>
+              </p>
+            </div>
+          </div>
+          <div className="flex min-w-0 flex-col gap-[var(--space-md)] md:col-span-4">
+            <p className="flex flex-col gap-1 border-l-2 border-[var(--text)] pl-4">
+              <span className="label text-[var(--text-muted)]">Result</span>
+              <span className="display text-[length:var(--text-3xl)]"><Rich>{p.metric}</Rich></span>
+            </p>
+            <ProjectLinks links={p.links} />
+          </div>
+        </header>
+
+        <div className="cut group relative mt-[var(--space-2xl)] aspect-[16/9] overflow-hidden">
+          <DitherImage src={p.media.src} alt={p.media.alt} cell={3} reveal priority />
+          <span className="label absolute bottom-3 left-3 rounded-[4px] bg-[var(--bg)] px-2 py-1 text-[var(--text-muted)]">Hover for colour</span>
+        </div>
+
+        <div className="mt-[var(--space-3xl)] grid grid-cols-1 gap-x-[var(--gap-columns)] gap-y-[var(--space-2xl)] md:grid-cols-12">
+          <dl className="flex min-w-0 flex-col gap-[var(--space-xl)] md:col-span-3">
+            <div className="border-t border-[var(--line)] pt-[var(--space-md)]">
+              <dt className="label text-[var(--text-muted)]">Problem</dt>
+              <dd className="m-0 mt-2"><Rich>{p.problem}</Rich></dd>
+            </div>
+            <div className="border-t border-[var(--line)] pt-[var(--space-md)]">
+              <dt className="label text-[var(--text-muted)]">Stack</dt>
+              <dd className="m-0 mt-3 flex flex-wrap gap-1.5">
+                {p.stack.map((s) => (
+                  <span key={s} className="tag"><Rich>{s}</Rich></span>
+                ))}
+              </dd>
+            </div>
+          </dl>
+          <div className="flex min-w-0 flex-col gap-[var(--space-3xl)] md:col-span-8 md:col-start-5">
+            <section className="border-t border-[var(--line)] pt-[var(--space-md)]">
+              <h2 className="text-[length:var(--text-section)]">What I built</h2>
+              <p className="mt-[var(--space-md)] max-w-[65ch] text-[length:var(--text-lg)] leading-[1.6] text-[var(--text-muted)]"><Rich>{p.solution}</Rich></p>
+            </section>
+            {(p.caseStudy ?? [{ heading: "Case study", body: "[TBD] Write-up, architecture diagram and results." }]).map((c) => (
+              <section key={c.heading} className="border-t border-[var(--line)] pt-[var(--space-md)]">
+                <h2 className="text-[length:var(--text-section)]">{c.heading}</h2>
+                <p className="mt-[var(--space-md)] max-w-[65ch] text-[length:var(--text-lg)] leading-[1.6] text-[var(--text-muted)]"><Rich>{c.body}</Rich></p>
+              </section>
+            ))}
+          </div>
+        </div>
+
+        {next && next.slug !== p.slug && (
+          <Link href={`/projects/${next.slug}`} className="group mt-[var(--section-gap-s)] flex flex-col gap-2 border-t border-[var(--line)] pt-[var(--space-xl)]">
+            <span className="label text-[var(--text-muted)]">Next project</span>
+            <span className="display text-[length:var(--text-display-s)] transition-colors duration-[var(--dur-short)] group-hover:text-[var(--text-muted)]">{next.title}</span>
+          </Link>
+        )}
+      </div>
     </article>
   );
 }

@@ -119,11 +119,11 @@ export function SkillsPour({ groups, titles }: { groups: SkillGroup[]; titles: R
 
   return (
     <div ref={wrap} className="relative">
-      <ul className="relative grid gap-px border border-[var(--line)] bg-[var(--line)] sm:grid-cols-2 lg:grid-cols-4">
+      <ul className="relative grid gap-px overflow-hidden rounded-[var(--radius-card)] border border-[var(--line)] bg-[var(--line)] sm:grid-cols-2 lg:grid-cols-4">
         {groups.map((g, gi) => (
-          <li key={g.category} ref={(n) => { cards.current[gi] = n; }} className="relative flex min-h-[220px] flex-col bg-[color-mix(in_srgb,var(--bg)_92%,transparent)] p-5">
-            <h3 className="label mb-4 text-[var(--text-faint)]">{g.category}</h3>
-            <ul className="flex flex-wrap gap-2">
+          <li key={g.category} ref={(n) => { cards.current[gi] = n; }} className="relative flex min-h-[240px] flex-col bg-[color-mix(in_srgb,var(--surface)_92%,transparent)] p-[var(--space-lg)]">
+            <h3 className="mb-[var(--space-md)] text-[length:var(--text-lg)] font-semibold">{g.category}</h3>
+            <ul className="flex flex-wrap gap-1.5">
               {g.items.map((s) => {
                 const key = `${g.category}:${s.name}`;
                 const used = s.projects ?? [];
@@ -137,9 +137,9 @@ export function SkillsPour({ groups, titles }: { groups: SkillGroup[]; titles: R
                       onMouseLeave={() => setOpen((o) => (o === key ? null : o))}
                       onFocus={() => used.length && setOpen(key)}
                       onClick={() => setOpen(isOpen ? null : key)}
-                      className={`label relative z-10 border px-2.5 py-1.5 transition-colors ${
-                        isOpen ? "border-[var(--text)] bg-[var(--invert-bg)] text-[var(--invert-text)]" : "border-[var(--line)] bg-[var(--bg)] hover:border-[var(--text-muted)]"
-                      } ${s.level === "familiar" ? "text-[var(--text-muted)]" : ""}`}
+                      className={`relative z-10 inline-flex min-h-8 items-center rounded-[4px] border px-2.5 text-[length:var(--text-sm)] transition-colors duration-[var(--dur-short)] ${
+                        isOpen ? "border-[var(--invert-bg)] bg-[var(--invert-bg)] text-[var(--invert-text)]" : "border-[var(--line)] bg-[var(--bg)] hover:border-[var(--text-muted)]"
+                      } ${s.level === "familiar" && !isOpen ? "text-[var(--text-muted)]" : ""}`}
                     >
                       {s.name}
                       {s.level === "daily" ? <span aria-label="daily use" className="ml-1.5 inline-block h-1 w-1 translate-y-[-2px] bg-current" /> : null}
@@ -148,17 +148,17 @@ export function SkillsPour({ groups, titles }: { groups: SkillGroup[]; titles: R
                 );
               })}
             </ul>
-            <div className="mt-auto min-h-[3.5rem] pt-4 text-[14px] text-[var(--text-muted)]" aria-live="polite">
+            <div className="mt-auto min-h-[3.5rem] pt-[var(--space-md)] text-[length:var(--text-sm)] text-[var(--text-muted)]" aria-live="polite">
               {(() => {
                 const item = g.items.find((s) => open === `${g.category}:${s.name}`);
                 if (!item?.projects?.length) return null;
                 return (
                   <p>
-                    <span className="label text-[var(--text-faint)]">Used in </span>
+                    <span className="label text-[var(--text-muted)]">Used in </span>
                     {item.projects.map((slug, i) => (
                       <span key={slug}>
                         {i ? ", " : ""}
-                        <a href={`#project-${slug}`} onClick={(e) => (e.preventDefault(), scrollToTarget(`#project-${slug}`))} className="underline underline-offset-4 hover:text-[var(--text)]">
+                        <a href={`#project-${slug}`} onClick={(e) => (e.preventDefault(), scrollToTarget(`#project-${slug}`))} className="link text-[var(--text)]">
                           {titles[slug] ?? slug}
                         </a>
                       </span>
@@ -169,11 +169,11 @@ export function SkillsPour({ groups, titles }: { groups: SkillGroup[]; titles: R
             </div>
           </li>
         ))}
-        <li className="flex flex-col justify-end bg-[var(--bg)] p-5 text-[14px] text-[var(--text-faint)]">
+        <li className="flex flex-col justify-end bg-[var(--surface)] p-[var(--space-lg)] text-[length:var(--text-sm)] text-[var(--text-muted)]">
           <p className="label">
             <span className="mr-1.5 inline-block h-1 w-1 translate-y-[-2px] bg-current" /> daily use
           </p>
-          <p className="label mt-1 text-[var(--text-faint)]">dim = familiar</p>
+          <p className="label mt-1 text-[var(--text-muted)]">dim = familiar</p>
         </li>
       </ul>
       <canvas ref={canvas} aria-hidden className="pointer-events-none absolute left-0 top-0 z-[1]" />

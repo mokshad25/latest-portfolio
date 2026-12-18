@@ -48,7 +48,7 @@ export function Hero() {
         </div>
 
         {/* Portrait: dithered, in a cut panel; the round CTA rides its lower edge */}
-        <div className="relative hidden min-w-0 md:col-span-4 md:col-start-9 md:block lg:-ml-6">
+        <div className="relative hidden min-w-0 md:col-span-4 md:col-start-9 md:block lg:-ml-8">
           <div className="relative">
             <div className="cut relative aspect-[4/5] w-full overflow-hidden">
               <DitherImage
@@ -70,7 +70,7 @@ export function Hero() {
       </div>
 
       {/* Strip: figures · socials · round CTA */}
-      <div className="shell mt-[var(--space-2xl)] pb-[var(--space-xl)] lg:mt-[var(--space-xl)]">
+      <div className="shell mt-[var(--space-2xl)] pb-[var(--space-lg)] lg:mt-[var(--space-lg)]">
         <div className="grid grid-cols-1 items-end gap-[var(--space-xl)] border-t border-[var(--line)] pt-[var(--space-lg)] lg:grid-cols-12 lg:gap-x-[var(--gap-columns)]">
           <dl className="grid min-w-0 grid-cols-3 lg:col-span-7">
             {heroStats.slice(0, 3).map((s, i) => (

@@ -9,12 +9,12 @@ export function AboutFacets({ facets, photo, alt }: { facets: AboutFacet[]; phot
   const [i, setI] = useState(0);
   const f = facets[i];
   return (
-    <div>
-      <div className="relative aspect-[4/5] w-full max-w-[420px] border border-[var(--line)] bg-[var(--surface)]">
+    <div className="max-w-[440px]">
+      <div className="cut relative aspect-[4/5] w-full overflow-hidden">
         <DitherImage key={f.style} src={photo} alt={alt} style={f.style} cell={f.style === "glyph" ? 7 : 4} fit="contain" />
-        <span className="label absolute left-3 top-3 text-[var(--text-faint)]">{f.style} dither</span>
+        <span className="label absolute left-3 top-3 rounded-[4px] bg-[var(--bg)] px-2 py-1 text-[var(--text-muted)]">{f.style} dither</span>
       </div>
-      <div role="tablist" aria-label="One engineer, four ways" className="mt-5 grid max-w-[420px] grid-cols-4 gap-px border border-[var(--line)] bg-[var(--line)]">
+      <div role="tablist" aria-label="One engineer, four ways" className="seg mt-[var(--space-md)] grid w-full grid-cols-4">
         {facets.map((x, k) => (
           <button
             key={x.label}
@@ -24,13 +24,13 @@ export function AboutFacets({ facets, photo, alt }: { facets: AboutFacet[]; phot
             id={`facet-${k}`}
             type="button"
             onClick={() => setI(k)}
-            className={`label px-2 py-3 transition-colors ${k === i ? "bg-[var(--invert-bg)] text-[var(--invert-text)]" : "bg-[var(--bg)] text-[var(--text-muted)] hover:text-[var(--text)]"}`}
+            className="px-1"
           >
             {x.label}
           </button>
         ))}
       </div>
-      <p id="facet-panel" role="tabpanel" aria-labelledby={`facet-${i}`} className="display mt-5 min-h-[4.5em] max-w-[420px] text-2xl italic text-[var(--text-muted)]">
+      <p id="facet-panel" role="tabpanel" aria-labelledby={`facet-${i}`} className="mt-[var(--space-md)] min-h-[4.5em] text-[length:var(--text-xl)] leading-[1.35] text-[var(--text-muted)] [font-family:var(--font-display)]">
         {f.text}
       </p>
     </div>
