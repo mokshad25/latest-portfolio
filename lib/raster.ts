@@ -1,6 +1,6 @@
 /**
  * Lightweight "snapshot" of what is on screen, drawn into a 2D canvas.
- * Used by the ASCII veil (sampled to a character grid) and the glass-shatter
+ * Used by the glass-shatter
  * transition (cut into shards). It draws backgrounds, borders, images/canvases
  * and text in their real fonts — enough to read as the page, without a heavy
  * DOM-to-image library.

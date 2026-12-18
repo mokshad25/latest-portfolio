@@ -1,11 +1,20 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 import type { Certificate } from "@/content/types";
+import { getLenis } from "@/lib/lenis";
 import { isReal, Rich } from "@/lib/text";
 
 export function CertificateList({ items }: { items: Certificate[] }) {
   const [all, setAll] = useState(false);
+  useEffect(() => {
+    const id = requestAnimationFrame(() => {
+      getLenis()?.resize();
+      ScrollTrigger.refresh();
+    });
+    return () => cancelAnimationFrame(id);
+  }, [all]);
   const featured = items.filter((c) => c.featured).slice(0, 6);
   const shown = all ? items : featured.length ? featured : items.slice(0, 6);
   return (

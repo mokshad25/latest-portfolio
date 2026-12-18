@@ -73,16 +73,11 @@
   --text-faint: var(--grey-400);
   --invert-bg: var(--grey-50);
   --invert-text: var(--charcoal-900);
-  --veil: var(--black);
   --focus: var(--white);
   --key-face: var(--charcoal-800);
   --key-edge: var(--black);
   --key-hi: var(--charcoal-600);
   --shadow-tint: var(--black);
-  --loader-a: var(--charcoal-700);
-  --loader-b: var(--black);
-  --loader-ink: var(--grey-50);
-  --loader-ghost: var(--grey-500);
   --glass-edge: var(--grey-200);
   color-scheme: dark;
 }
@@ -99,16 +94,11 @@
   --text-faint: var(--grey-600);
   --invert-bg: var(--charcoal-900);
   --invert-text: var(--grey-50);
-  --veil: var(--grey-50);
   --focus: var(--black);
   --key-face: var(--white);
   --key-edge: var(--grey-300);
   --key-hi: var(--white);
   --shadow-tint: var(--charcoal-900);
-  --loader-a: var(--charcoal-700);
-  --loader-b: var(--black);
-  --loader-ink: var(--grey-50);
-  --loader-ghost: var(--grey-500);
   --glass-edge: var(--charcoal-700);
   color-scheme: light;
 }
@@ -139,7 +129,7 @@
   --color-focus: var(--focus);
 
   /* next/font sets --font-display (Familjen Grotesk), --font-body (IBM Plex Sans),
-     --font-mono (Departure Mono: the ASCII field, terminal, graph labels) and --font-loader */
+     --font-mono (Departure Mono: terminal, graph labels) and --font-loader */
   --font-display: var(--font-display);
   --font-body: var(--font-body);
   --font-mono: var(--font-mono);

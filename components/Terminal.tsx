@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation";
 import { portfolio } from "@/content/portfolio";
 import { plain } from "@/lib/text";
 import { useSite } from "./SiteProvider";
-import { scrollToTarget } from "@/lib/lenis";
+import { pauseLenis, resumeLenis, scrollToTarget } from "@/lib/lenis";
 
 type Line = { kind: "in" | "out" | "err"; text: ReactNode };
 
@@ -40,10 +40,17 @@ export function Terminal() {
   useEffect(() => {
     const d = dialog.current;
     if (!d) return;
-    if (open && !d.open) {
-      d.showModal();
-      setTimeout(() => input.current?.focus(), 30);
-    } else if (!open && d.open) d.close();
+    if (open) {
+      pauseLenis("terminal");
+      if (!d.open) {
+        d.showModal();
+        setTimeout(() => input.current?.focus(), 30);
+      }
+    } else {
+      resumeLenis("terminal");
+      if (d.open) d.close();
+    }
+    return () => resumeLenis("terminal");
   }, [open]);
 
   useEffect(() => {

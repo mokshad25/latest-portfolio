@@ -1,7 +1,9 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 import type { Project, ProjectCategory } from "@/content/types";
+import { getLenis } from "@/lib/lenis";
 import { Rich } from "@/lib/text";
 import { DitherImage } from "./DitherImage";
 import { ShatterLink } from "./GlassShatter";
@@ -11,6 +13,13 @@ const FILTERS: ("All" | ProjectCategory)[] = ["All", "AI/ML", "Backend", "Securi
 
 export function ProjectGrid({ projects }: { projects: Project[] }) {
   const [f, setF] = useState<(typeof FILTERS)[number]>("All");
+  useEffect(() => {
+    const id = requestAnimationFrame(() => {
+      getLenis()?.resize();
+      ScrollTrigger.refresh();
+    });
+    return () => cancelAnimationFrame(id);
+  }, [f]);
   const available = FILTERS.filter((x) => x === "All" || projects.some((p) => p.category.includes(x)));
   const shown = f === "All" ? projects : projects.filter((p) => p.category.includes(f));
   // no orphan on the last row: the lead card widens to fill the gap the count would leave
