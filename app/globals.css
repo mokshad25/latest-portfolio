@@ -1,26 +1,172 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/* ───────────── Design tokens (Master prompt → Colour). Monochrome, no accent. ───────────── */
+:root,
+[data-theme="dark"] {
+  --bg: #1c1c1b;
+  --surface: #242423;
+  --line: #333331;
+  --text: #f2f0eb;
+  --text-muted: #8a8883;
+  --text-faint: #5c5b57;
+  --invert-bg: #f2f0eb;
+  --invert-text: #1c1c1b;
+  --veil: #121211;
+  color-scheme: dark;
+}
+[data-theme="light"] {
+  --bg: #f1efeb;
+  --surface: #e7e5e0;
+  --line: #d2cfc9;
+  --text: #1c1c1b;
+  --text-muted: #6b6965;
+  --text-faint: #a3a09a;
+  --invert-bg: #1c1c1b;
+  --invert-text: #f1efeb;
+  --veil: #f1efeb;
+  color-scheme: light;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-line: var(--line);
+  --color-text: var(--text);
+  --color-muted: var(--text-muted);
+  --color-faint: var(--text-faint);
+  --color-invert: var(--invert-bg);
+  --color-invert-text: var(--invert-text);
+  --font-display: var(--font-display);
+  --font-body: var(--font-body);
+  --font-mono: var(--font-mono);
+  --font-loader: var(--font-loader);
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+/* ───────────── Base ───────────── */
+html {
+  background: var(--bg);
+  color: var(--text);
+  -webkit-text-size-adjust: 100%;
+}
+body {
+  font-family: var(--font-body), ui-sans-serif, sans-serif;
+  font-size: clamp(16px, 0.35vw + 15px, 18px);
+  line-height: 1.6;
+  background: var(--bg);
+  overflow-x: clip;
+}
+::selection {
+  background: var(--invert-bg);
+  color: var(--invert-text);
+}
+:focus-visible {
+  outline: 2px solid var(--text);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+/* Hide native cursor only when the custom cursor is live (fine pointers, motion on) */
+html[data-cursor="on"] body,
+html[data-cursor="on"] a,
+html[data-cursor="on"] button {
+  cursor: none;
+}
+
+/* ───────────── Type helpers ───────────── */
+.label {
+  font-family: var(--font-mono), monospace;
+  font-size: clamp(11px, 0.15vw + 10.5px, 13px);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.display {
+  font-family: var(--font-display), serif;
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  line-height: 0.92;
+}
+.loader-face {
+  font-family: var(--font-loader), sans-serif;
+  font-weight: 900;
+  font-variation-settings: "opsz" 72;
+  letter-spacing: -0.01em;
+  line-height: 0.8;
+}
+
+/* ───────────── Film grain (3–4%) ───────────── */
+.grain {
+  pointer-events: none;
+  position: fixed;
+  inset: -50%;
+  z-index: 60;
+  opacity: 0.035;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  animation: grain 1.2s steps(6) infinite;
+}
+@keyframes grain {
+  0% { transform: translate(0, 0); }
+  20% { transform: translate(-3%, 2%); }
+  40% { transform: translate(2%, -4%); }
+  60% { transform: translate(-4%, -1%); }
+  80% { transform: translate(3%, 3%); }
+  100% { transform: translate(0, 0); }
+}
+
+/* ───────────── TBD markers (visible during review) ───────────── */
+.tbd {
+  font-family: var(--font-mono), monospace;
+  font-size: 0.62em;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  border: 1px dashed var(--text-muted);
+  color: var(--text-muted);
+  padding: 0.05em 0.4em;
+  border-radius: 3px;
+  white-space: nowrap;
+  vertical-align: 0.15em;
+  font-style: normal;
+}
+
+/* ───────────── Theme switch: circle grows from the light switch ───────────── */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+::view-transition-new(root) {
+  animation: theme-reveal 0.7s cubic-bezier(0.65, 0, 0.35, 1) both;
+}
+@keyframes theme-reveal {
+  from { clip-path: circle(0 at var(--vt-x, 100%) var(--vt-y, 0%)); }
+  to { clip-path: circle(var(--vt-r, 150vmax) at var(--vt-x, 100%) var(--vt-y, 0%)); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .grain { animation: none; }
+  ::view-transition-new(root) { animation: vt-fade 0.25s ease both; }
+  @keyframes vt-fade { from { opacity: 0; } to { opacity: 1; } }
+  *, *::before, *::after {
+    transition-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
-}
+/* Recruiter mode: plain page, no effects */
+html[data-recruiter="on"] .grain { display: none; }
+
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { scrollbar-width: none; }
+
+/* Intro cover: hidden when there is no intro to play (return visit in light mode, no JS) */
+html[data-intro="return"][data-theme="light"] #intro-cover { display: none; }
