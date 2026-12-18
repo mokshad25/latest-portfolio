@@ -53,6 +53,10 @@
 .key:hover { transform: translateY(-1px); }
 .key:active { transform: translateY(3px); box-shadow: var(--shadow-key-press); }
 .key--primary { background: var(--invert-bg); color: var(--invert-text); border-color: var(--invert-bg); box-shadow: var(--shadow-key-primary); }
+/* Thin outline pill (the landing's "View my work"): hairline, no fill, no keycap shadow */
+.key--outline { min-height: 46px; padding: 0 22px; border: 1px solid var(--line-2); border-radius: 9999px; background: transparent; box-shadow: none; font-size: 16px; transition: border-color var(--dur-short) var(--ease-out); }
+.key--outline:hover, .key--outline:focus-visible { transform: none; border-color: var(--text); }
+.key--outline:active { transform: none; box-shadow: none; }
 .key--sm { min-height: 40px; padding: 0 var(--space-md); font-size: var(--text-sm); }
 
 /* Tags and chips: hairline, small radius, body face */
@@ -156,7 +160,3 @@
 
 .no-scrollbar::-webkit-scrollbar { display: none; }
 .no-scrollbar { scrollbar-width: none; }
-
-/* Hero: the HTML headline shows until the ASCII swarm draws it (recruiter mode, before load) */
-.hero-fallback { transition: opacity 0.4s var(--ease-out); }
-html[data-swarm="on"]:not([data-recruiter="on"]) .hero-fallback { opacity: 0; }

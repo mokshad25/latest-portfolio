@@ -1,7 +1,7 @@
 import { portfolio } from "@/content/portfolio";
 import { ProgressRail } from "@/components/ProgressRail";
 import { IrisScroll } from "@/components/ui/iris-scroll";
-import { Hero } from "@/components/sections/Hero";
+import { AsciiHero } from "@/components/hero/ascii-hero";
 import { Experience } from "@/components/sections/Experience";
 import { Projects } from "@/components/sections/Projects";
 import { Skills } from "@/components/sections/Skills";
@@ -25,7 +25,8 @@ export default function Home() {
         ground="var(--bg)"
         ink="var(--text)"
         weight={500}
-        reveal={<Hero />}
+        reveal={<AsciiHero />}
+        homeExtra="60svh"
         backdrop={<AsciiField />}
       />
       {s.experience && <Experience />}
