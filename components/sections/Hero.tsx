@@ -1,128 +1,130 @@
 import { portfolio } from "@/content/portfolio";
 import { Rich } from "@/lib/text";
 import { DitherImage } from "../DitherImage";
-import { FitText } from "../FitText";
 import { Icon } from "../Icons";
 import { Magnetic } from "../Magnetic";
 
+/**
+ * Hero: text on seven columns, the dithered portrait in a cut panel on four,
+ * a ruled strip of figures, socials and the round magnetic CTA beneath.
+ */
 export function Hero() {
   const { meta, heroStats, socials } = portfolio;
   return (
-    <section id="top" aria-labelledby="hero-title" className="relative flex min-h-[100svh] flex-col overflow-hidden px-5 pt-28 sm:px-8 sm:pt-32">
-      <div className="relative z-10 grid flex-1 grid-cols-1 gap-10 md:grid-cols-12">
-        <div className="md:col-span-8 lg:col-span-8">
-          <p className="label flex items-center gap-3 text-[var(--text-muted)]">
-            <span aria-hidden className="inline-block h-2 w-2 bg-[var(--text)]" />
+    <section
+      id="top"
+      aria-labelledby="hero-title"
+      className="relative flex flex-col pt-[calc(var(--nav-h)+var(--space-xl))] md:pt-[calc(var(--nav-h)+var(--space-2xl))] lg:min-h-[100svh]"
+    >
+      <div className="shell grid flex-1 grid-cols-1 items-center gap-x-[var(--gap-columns)] gap-y-[var(--space-xl)] md:grid-cols-12">
+        <div className="min-w-0 md:col-span-8 lg:col-span-7">
+          <p className="label inline-flex items-center gap-2.5 text-[var(--text-muted)]">
+            <span aria-hidden className="inline-block h-2 w-2 rounded-full bg-[var(--text)]" />
             <Rich>{meta.label}</Rich>
           </p>
-          <h1 id="hero-title" className="display mt-6 text-[clamp(3.1rem,8.2vw,10.5rem)] text-[var(--text-muted)]">
+          <h1
+            id="hero-title"
+            className="mt-[var(--space-lg)] max-w-[14ch] text-[length:var(--text-display)] leading-[1.0] text-[var(--text)]"
+          >
             {meta.headline.map((p, i) => (
-              <span key={i} className={`${p.strong ? "text-[var(--text)]" : ""} ${p.italic ? "italic" : ""}`}>
-                {p.text}
-              </span>
+              <span key={i}>{p.text}</span>
             ))}
           </h1>
-          <p className="mt-6 max-w-[38rem] text-[var(--text-muted)]">
+          <p className="lead mt-[var(--space-lg)] max-w-[46ch] text-[var(--text-muted)]">
             <Rich>{meta.subline}</Rich>
           </p>
-          <div className="mt-9 flex flex-wrap items-center gap-4">
+          <div className="mt-[var(--space-xl)] flex flex-wrap items-center gap-3">
             <Magnetic>
-              <a
-                href="#projects"
-                className="label inline-flex items-center gap-3 bg-[var(--invert-bg)] px-6 py-4 text-[var(--invert-text)] transition-[filter] hover:brightness-90 active:brightness-75"
-              >
-                <span data-magnetic-inner className="inline-block">View my work ↓</span>
+              <a href="#projects" className="key key--primary">
+                <span data-magnetic-inner className="inline-block">View my work</span>
               </a>
             </Magnetic>
             <Magnetic>
-              <a
-                href={meta.resumeUrl}
-                target="_blank"
-                rel="noopener"
-                className="label inline-flex items-center gap-3 border border-[var(--text-muted)] px-6 py-4 transition-colors hover:border-[var(--text)] hover:bg-[var(--surface)] active:bg-[var(--line)]"
-              >
-                <span data-magnetic-inner className="inline-block">Resume ↗</span>
+              <a href={meta.resumeUrl} target="_blank" rel="noopener" className="key">
+                <span data-magnetic-inner className="inline-block">Resume</span>
               </a>
             </Magnetic>
           </div>
         </div>
 
-        {/* Portrait: dithered cut-out over a soft grey circle */}
-        <div className="relative hidden md:col-span-4 md:block">
-          <div className="absolute right-0 top-4 aspect-[4/5] w-full max-w-[360px]">
-            <div aria-hidden className="absolute inset-x-[8%] top-[12%] aspect-square rounded-full bg-[var(--surface)]" />
-            <DitherImage
-              src={meta.portrait ?? "/media/portrait-placeholder.svg"}
-              alt={meta.portrait ? `Portrait of ${meta.name}` : "Portrait placeholder"}
-              style="ordered"
-              cell={3}
-              fit="contain"
-              priority
-            />
-            {!meta.portrait && (
-              <span className="tbd absolute bottom-2 left-2" title="Placeholder — set meta.portrait">
-                TBD photo
-              </span>
-            )}
-          </div>
-        </div>
-      </div>
-
-      {/* Bottom row: proof stats · socials · scroll cue */}
-      <div className="relative z-10 mt-10 flex flex-wrap items-end justify-between gap-8">
-        <dl className="flex flex-wrap gap-x-10 gap-y-4">
-          {heroStats.slice(0, 3).map((s) => (
-            <div key={s.label}>
-              <dt className="sr-only"><Rich>{s.label}</Rich></dt>
-              <dd className="display text-4xl text-[var(--text)]">{s.value}</dd>
-              <dd className="label mt-1 text-[var(--text-faint)]">
-                <Rich>{s.label}</Rich>
-              </dd>
+        {/* Portrait: dithered, in a cut panel; the round CTA rides its lower edge */}
+        <div className="relative hidden min-w-0 md:col-span-4 md:col-start-9 md:block lg:-ml-6">
+          <div className="relative">
+            <div className="cut relative aspect-[4/5] w-full overflow-hidden">
+              <DitherImage
+                src={meta.portrait ?? "/media/portrait-placeholder.svg"}
+                alt={meta.portrait ? `Portrait of ${meta.name}` : "Portrait placeholder"}
+                style="ordered"
+                cell={3}
+                fit="contain"
+                priority
+              />
+              {!meta.portrait && (
+                <span className="tbd absolute left-3 top-3" title="Placeholder — set meta.portrait">
+                  TBD photo
+                </span>
+              )}
             </div>
-          ))}
-        </dl>
-        <div className="flex items-center gap-6">
-          <ul className="flex items-center gap-2">
-            {socials.map((s) => (
-              <li key={s.label}>
-                <Magnetic strength={8} radius={50}>
-                  <a
-                    href={s.url}
-                    target={s.icon === "email" ? undefined : "_blank"}
-                    rel="noopener"
-                    aria-label={s.label}
-                    className="grid h-10 w-10 place-items-center text-[var(--text-muted)] transition-colors hover:text-[var(--text)]"
-                  >
-                    <Icon name={s.icon} />
-                  </a>
-                </Magnetic>
-              </li>
-            ))}
-          </ul>
-          <a href="#experience" className="label hidden items-center gap-2 text-[var(--text-faint)] hover:text-[var(--text)] sm:flex">
-            Scroll <span aria-hidden className="inline-block animate-bounce">↓</span>
-          </a>
+          </div>
         </div>
       </div>
 
-      {/* Giant name, edge to edge, with the round magnetic CTA overlapping it */}
-      <div className="relative z-0 -mx-5 mt-16 sm:-mx-8">
-        <FitText className="loader-face select-none text-[var(--text)] uppercase">{meta.name}</FitText>
-        <div className="absolute right-[4%] top-0 -translate-y-[88%] sm:-translate-y-1/2">
-          <Magnetic strength={14} radius={100}>
-            <a
-              href="#contact"
-              data-cursor="cta"
-              className="label grid h-[96px] w-[96px] place-items-center rounded-full bg-[var(--invert-bg)] text-center text-[var(--invert-text)] transition-transform hover:scale-105 active:scale-95 sm:h-[140px] sm:w-[140px]"
-            >
-              <span data-magnetic-inner className="inline-block">{meta.ctaRound} ↗</span>
-            </a>
-          </Magnetic>
+      {/* Strip: figures · socials · round CTA */}
+      <div className="shell mt-[var(--space-2xl)] pb-[var(--space-xl)] lg:mt-[var(--space-xl)]">
+        <div className="grid grid-cols-1 items-end gap-[var(--space-xl)] border-t border-[var(--line)] pt-[var(--space-lg)] lg:grid-cols-12 lg:gap-x-[var(--gap-columns)]">
+          <dl className="grid min-w-0 grid-cols-3 lg:col-span-7">
+            {heroStats.slice(0, 3).map((s, i) => (
+              <div
+                key={s.label}
+                className={`flex min-w-0 flex-col-reverse justify-end gap-1 pr-3 sm:pr-6 ${i > 0 ? "border-l border-[var(--line)] pl-3 sm:pl-6" : ""}`}
+              >
+                <dt className="label text-[var(--text-muted)]">
+                  <Rich>{s.label}</Rich>
+                </dt>
+                <dd className="display m-0 text-[length:var(--text-2xl)] text-[var(--text)] sm:text-[length:var(--text-3xl)]">{s.value}</dd>
+              </div>
+            ))}
+          </dl>
+          <div className="flex items-center justify-between gap-6 lg:col-span-4 lg:col-start-9">
+            <div className="flex items-center gap-1">
+              <ul className="flex items-center gap-1">
+                {socials.map((s) => (
+                  <li key={s.label}>
+                    <Magnetic strength={8} radius={50}>
+                      <a
+                        href={s.url}
+                        target={s.icon === "email" ? undefined : "_blank"}
+                        rel="noopener"
+                        aria-label={s.label}
+                        className="grid h-11 w-11 place-items-center rounded-[var(--radius-input)] text-[var(--text-muted)] transition-colors duration-[var(--dur-short)] hover:bg-[var(--surface)] hover:text-[var(--text)]"
+                      >
+                        <Icon name={s.icon} />
+                      </a>
+                    </Magnetic>
+                  </li>
+                ))}
+              </ul>
+              <a
+                href="#experience"
+                className="label link ml-3 hidden min-h-11 items-center text-[var(--text-muted)] lg:flex"
+              >
+                Scroll
+              </a>
+            </div>
+            <Magnetic strength={14} radius={100}>
+              <a
+                href="#contact"
+                className="display grid h-[104px] w-[104px] shrink-0 place-items-center rounded-full bg-[var(--invert-bg)] text-center text-[length:var(--text-md)] text-[var(--invert-text)] transition-transform duration-[var(--dur-short)] ease-[var(--ease-out)] hover:scale-[1.04] active:scale-[0.97] lg:-mt-[120px] lg:h-[128px] lg:w-[128px] lg:text-[length:var(--text-lg)]"
+              >
+                <span data-magnetic-inner className="inline-block">{meta.ctaRound}</span>
+              </a>
+            </Magnetic>
+          </div>
         </div>
+        <p className="mt-[var(--space-lg)] text-[var(--text-muted)]">
+          <Rich>{meta.humanLine}</Rich>
+        </p>
       </div>
-      <p className="display relative z-10 mb-6 mt-3 text-xl italic text-[var(--text-muted)] sm:text-2xl">
-        <Rich>{meta.humanLine}</Rich>
-      </p>
     </section>
   );
 }

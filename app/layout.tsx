@@ -2,10 +2,10 @@ import type { Metadata, Viewport } from "next";
 import { Analytics } from "@vercel/analytics/next";
 import { portfolio } from "@/content/portfolio";
 import { plain } from "@/lib/text";
+import { palette } from "@/lib/palette";
 import { body, display, loader, mono } from "./fonts";
 import { SiteProvider, bootScript } from "@/components/SiteProvider";
 import { SmoothScroll } from "@/components/SmoothScroll";
-import { Cursor } from "@/components/Cursor";
 import { Nav } from "@/components/Nav";
 import { Footer } from "@/components/Footer";
 import { Terminal } from "@/components/Terminal";
@@ -30,8 +30,8 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: dark)", color: "#1c1c1b" },
-    { media: "(prefers-color-scheme: light)", color: "#f1efeb" },
+    { media: "(prefers-color-scheme: dark)", color: palette.charcoal900 },
+    { media: "(prefers-color-scheme: light)", color: palette.grey50 },
   ],
 };
 
@@ -41,7 +41,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="en"
       data-theme="dark"
       suppressHydrationWarning
-      className={`${display.variable} ${body.variable} ${mono.variable} ${loader.variable} antialiased`}
+      className={`${display.variable} ${body.variable} ${mono.variable} ${loader.variable}`}
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: bootScript }} />
@@ -55,10 +55,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <Nav />
           <main id="main">{children}</main>
           <Footer />
-          <Cursor />
           <Terminal />
           <ShatterLayer />
-          <div aria-hidden className="grain" />
         </SiteProvider>
         <Analytics />
       </body>

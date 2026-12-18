@@ -32,28 +32,37 @@ export function Nav() {
 
   return (
     <header
-      className={`fixed inset-x-0 top-0 z-50 transition-[background,border-color] duration-300 ${
-        scrolled ? "border-b border-[var(--line)] bg-[color-mix(in_srgb,var(--surface)_82%,transparent)] backdrop-blur-md" : "border-b border-transparent"
+      className={`fixed inset-x-0 top-0 z-50 h-[var(--nav-h)] border-b bg-[var(--bg)] transition-[border-color] duration-[var(--dur-short)] ${
+        scrolled ? "border-[var(--line)]" : "border-transparent"
       }`}
     >
-      <a href="#main" className="label sr-only z-50 bg-[var(--invert-bg)] px-3 py-2 text-[var(--invert-text)] focus:not-sr-only focus:absolute focus:left-4 focus:top-3">
+      <a
+        href="#main"
+        className="label sr-only z-50 rounded-[var(--radius-input)] bg-[var(--invert-bg)] px-3 py-2 text-[var(--invert-text)] focus:not-sr-only focus:absolute focus:left-4 focus:top-3"
+      >
         Skip to content
       </a>
-      <nav aria-label="Primary" className="mx-auto flex h-16 items-center gap-6 pl-5 pr-16 sm:pl-8 sm:pr-20">
-        <Link href="/" className="group flex items-center gap-3" aria-label={`${meta.name} — home`}>
-          <span className="grid h-8 w-8 place-items-center border border-[var(--text)] font-[family-name:var(--font-mono)] text-[12px] transition-colors group-hover:bg-[var(--invert-bg)] group-hover:text-[var(--invert-text)]">
+      <nav
+        aria-label="Primary"
+        className="mx-auto flex h-full max-w-[var(--container)] items-center gap-6 pl-[var(--gutter)] pr-[max(var(--gutter),76px)] lg:pr-[var(--gutter)]"
+      >
+        <Link href="/" className="group flex shrink-0 items-center gap-3" aria-label={`${meta.name} — home`}>
+          <span className="grid h-9 w-9 place-items-center rounded-[var(--radius-input)] border border-[var(--line-2)] font-[family-name:var(--font-display)] text-[13px] font-semibold tracking-[-0.01em] transition-colors duration-[var(--dur-short)] group-hover:border-[var(--text)] group-hover:bg-[var(--invert-bg)] group-hover:text-[var(--invert-text)]">
             {meta.monogram}
           </span>
-          <span className="label hidden whitespace-nowrap text-[var(--text-muted)] xl:inline">{meta.name}</span>
+          <span className="label hidden whitespace-nowrap text-[var(--text)] xl:inline">{meta.name}</span>
         </Link>
 
         <ul className="mx-auto hidden items-center gap-1 lg:flex">
           {links.map((l) => (
             <li key={l.id}>
               <Magnetic strength={6} radius={40}>
-                <a href={href(l.id)} className="label block whitespace-nowrap px-3 py-2 text-[var(--text-muted)] transition-colors hover:text-[var(--text)]">
-                  <span data-magnetic-inner className="inline-block">
-                    <span className="text-[var(--text-faint)]">{l.numeral}.</span> {l.label}
+                <a
+                  href={href(l.id)}
+                  className="label flex min-h-11 items-center whitespace-nowrap rounded-[var(--radius-input)] px-3 text-[var(--text-muted)] transition-colors duration-[var(--dur-short)] hover:bg-[var(--surface)] hover:text-[var(--text)]"
+                >
+                  <span data-magnetic-inner className="inline-flex items-baseline gap-1.5">
+                    <span className="num text-[var(--text-faint)]">{l.numeral}.</span> {l.label}
                   </span>
                 </a>
               </Magnetic>
@@ -61,24 +70,23 @@ export function Nav() {
           ))}
         </ul>
 
-        <div className="ml-auto flex items-center gap-3 lg:ml-0">
-          <a href={meta.resumeUrl} target="_blank" rel="noopener" className="label hidden px-2 py-2 text-[var(--text-muted)] underline-offset-4 hover:text-[var(--text)] hover:underline sm:block">
+        <div className="ml-auto flex items-center gap-2 lg:ml-0">
+          <a
+            href={meta.resumeUrl}
+            target="_blank"
+            rel="noopener"
+            className="label link hidden min-h-11 items-center px-3 text-[var(--text-muted)] sm:flex"
+          >
             Resume
           </a>
           <Magnetic strength={8}>
-            <a
-              href={href("contact")}
-              className="label group hidden items-center border border-[var(--text)] text-[var(--text)] transition-colors hover:bg-[var(--invert-bg)] hover:text-[var(--invert-text)] sm:flex"
-            >
-              <span data-magnetic-inner className="whitespace-nowrap px-3 py-2">Let&apos;s talk</span>
-              <span className="grid h-[34px] w-[34px] place-items-center bg-[var(--invert-bg)] text-[var(--invert-text)]" aria-hidden>
-                ↗
-              </span>
+            <a href={href("contact")} className="key key--sm hidden sm:inline-flex">
+              <span data-magnetic-inner className="inline-block">Let&apos;s talk</span>
             </a>
           </Magnetic>
           <button
             type="button"
-            className="label border border-[var(--line)] px-3 py-2 lg:hidden"
+            className="key key--sm lg:hidden"
             aria-expanded={open}
             aria-controls="mobile-menu"
             onClick={() => setOpen((o) => !o)}
@@ -90,22 +98,29 @@ export function Nav() {
       <LightSwitch />
 
       {open && (
-        <div id="mobile-menu" className="fixed inset-0 top-16 z-40 flex flex-col bg-[var(--bg)] px-6 pb-10 pt-8 lg:hidden">
-          <ul className="flex flex-col gap-2">
+        <div
+          id="mobile-menu"
+          className="fixed inset-0 top-[var(--nav-h)] z-40 flex flex-col border-t border-[var(--line)] bg-[var(--bg)] px-[var(--gutter)] pb-10 pt-6 lg:hidden"
+        >
+          <ul className="flex flex-col">
             {links.map((l) => (
-              <li key={l.id}>
-                <a href={href(l.id)} onClick={() => setOpen(false)} className="display block py-2 text-5xl">
-                  <span className="label mr-3 align-middle text-[var(--text-faint)]">{l.numeral}.</span>
+              <li key={l.id} className="border-b border-[var(--line)]">
+                <a
+                  href={href(l.id)}
+                  onClick={() => setOpen(false)}
+                  className="display flex items-baseline gap-4 py-4 text-[length:var(--text-3xl)] transition-colors duration-[var(--dur-short)] hover:text-[var(--text-muted)]"
+                >
+                  <span className="label num w-8 text-[var(--text-faint)]">{l.numeral}.</span>
                   {l.label}
                 </a>
               </li>
             ))}
           </ul>
           <div className="mt-auto flex flex-wrap gap-3">
-            <a href={meta.resumeUrl} target="_blank" rel="noopener" className="label border border-[var(--text)] px-4 py-3">
-              Resume ↗
+            <a href={meta.resumeUrl} target="_blank" rel="noopener" className="key">
+              Resume
             </a>
-            <button type="button" className="label border border-[var(--line)] px-4 py-3" onClick={() => setRecruiter(!recruiter)} aria-pressed={recruiter}>
+            <button type="button" className="key" onClick={() => setRecruiter(!recruiter)} aria-pressed={recruiter}>
               Recruiter mode: {recruiter ? "On" : "Off"}
             </button>
           </div>

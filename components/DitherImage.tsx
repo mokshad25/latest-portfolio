@@ -76,7 +76,8 @@ export function DitherImage({
           src={src}
           alt=""
           aria-hidden
-          loading="lazy"
+          loading={priority ? "eager" : "lazy"}
+          fetchPriority={priority ? "high" : "auto"}
           className={`absolute inset-0 h-full w-full ${fit === "cover" ? "object-cover" : "object-contain"} opacity-0 transition-opacity duration-500 ease-[var(--ease-out-expo)] group-hover:opacity-100 group-focus-within:opacity-100`}
         />
       )}

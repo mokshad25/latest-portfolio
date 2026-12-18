@@ -1,23 +1,22 @@
-import { Instrument_Serif, Big_Shoulders, Hanken_Grotesk } from "next/font/google";
+import { Familjen_Grotesk, IBM_Plex_Sans, Big_Shoulders } from "next/font/google";
 import localFont from "next/font/local";
 
 /**
- * Type system (see Master prompt → Typography).
- * Display: Instrument Serif (free fallback for PP Editorial New)
- * Body:    Hanken Grotesk — temporary stand-in for General Sans (Fontshare, not on npm).
- *          To switch: drop GeneralSans-Variable.woff2 in app/fonts/ and swap this for localFont.
- * Mono:    Departure Mono (free fallback for PP Fraktion Mono)
- * Loader:  Big Shoulders Display, opsz 72 / weight 900 (fallback for PP Formula Condensed)
+ * Type system (Hallmark · Cobalt, monochrome):
+ * Display: Familjen Grotesk 600 — heads, figures, labels (never mono for labels)
+ * Body:    IBM Plex Sans 400/500
+ * Outlier: Departure Mono — only where mono is the material: the ASCII loader/veil field, terminal, graph labels
+ * Loader:  Big Shoulders (opsz 72 / 900) — used only to draw the glyph-art name on canvas
  */
-export const display = Instrument_Serif({
-  weight: "400",
-  style: ["normal", "italic"],
+export const display = Familjen_Grotesk({
+  weight: ["500", "600"],
   subsets: ["latin"],
   variable: "--font-display",
   display: "swap",
 });
 
-export const body = Hanken_Grotesk({
+export const body = IBM_Plex_Sans({
+  weight: ["400", "500"],
   subsets: ["latin"],
   variable: "--font-body",
   display: "swap",

@@ -135,10 +135,10 @@ export function LightSwitch() {
           if (performance.now() - s.current.dragEnd < 400) return;
           toggle();
         }}
-        className="pointer-events-auto absolute left-[12px] top-0 flex h-6 w-6 touch-none items-start justify-center rounded-full"
+        className="pointer-events-auto absolute left-[12px] top-0 flex h-6 w-6 touch-none items-start justify-center rounded-full before:absolute before:-inset-[10px] before:content-['']"
         style={{ transform: `translate3d(0, ${REST}px, 0)` }}
       >
-        <span className="mt-0 block h-4 w-4 rounded-full border border-[var(--text-muted)] bg-[var(--invert-bg)] shadow-[0_0_18px_rgba(242,240,235,.25)]" />
+        <span className="mt-0 block h-4 w-4 rounded-full border border-[var(--line-2)] bg-[var(--invert-bg)]" />
       </button>
     </div>
   );
