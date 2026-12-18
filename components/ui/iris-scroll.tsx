@@ -18,6 +18,8 @@ type Props = {
   reveal?: ReactNode;
   /** Shown over the opened view once it fills the screen. */
   children?: ReactNode;
+  /** Drawn on the ground, behind the line (such as an animated background). */
+  backdrop?: ReactNode;
   /** How much page scroll the opening takes, in screen heights. */
   length?: number;
   /** The plain ground behind the text, and the text colour. */
@@ -40,7 +42,7 @@ const smooth = (t: number) => t * t * (3 - 2 * t);
  * pinned frame grows to fit it, and it only takes clicks once the circle has fully opened. Reduced motion and
  * recruiter mode skip the opening entirely (CSS, so there is no flash before hydration).
  */
-export function IrisScroll({ text, at, image, reveal, children, length = 2, ground = "var(--bg)", ink = "var(--text)", weight = 500, className = "" }: Props) {
+export function IrisScroll({ text, at, image, reveal, children, backdrop, length = 2, ground = "var(--bg)", ink = "var(--text)", weight = 500, className = "" }: Props) {
   const { motionOff } = useSite();
   const host = useRef<HTMLElement>(null);
   const frameRef = useRef<HTMLDivElement>(null);
@@ -238,6 +240,7 @@ export function IrisScroll({ text, at, image, reveal, children, length = 2, grou
       {/* Where "home" lands: the fully opened view, not the line */}
       <div id="top" aria-hidden className="iris-home pointer-events-none absolute inset-x-0 h-px" />
       <div ref={frameRef} className="iris-frame sticky top-0 min-h-svh overflow-hidden">
+        {backdrop && <div aria-hidden className="iris-backdrop pointer-events-none absolute inset-x-0 top-0 h-svh">{backdrop}</div>}
         {line(0)}
         <div ref={layer} className="iris-layer iris-open relative min-h-svh" style={{ clipPath: "circle(0px at 50% 50%)" }}>
           {reveal ? (
