@@ -1,5 +1,5 @@
 import { portfolio } from "@/content/portfolio";
-import { Rich } from "@/lib/text";
+import { Rich, SHOW_MARKS } from "@/lib/text";
 import { DitherImage } from "../DitherImage";
 import { Icon } from "../Icons";
 import { Magnetic } from "../Magnetic";
@@ -19,7 +19,7 @@ export function Hero() {
       <div data-ascii-box aria-hidden className="pointer-events-none absolute left-[var(--gutter)] top-[calc(var(--nav-h)+var(--space-xl))] h-[40svh] w-[calc(100%-2*var(--gutter))] opacity-35 md:w-[56%] lg:top-[calc(var(--nav-h)+var(--space-2xl))] lg:h-[56svh]" />
       <div className="shell grid flex-1 grid-cols-1 items-center gap-x-[var(--gap-columns)] gap-y-[var(--space-xl)] md:grid-cols-12">
         <div className="min-w-0 md:col-span-8 lg:col-span-7">
-          <p className="label inline-flex items-center gap-2.5 text-[var(--text-muted)]">
+          <p className="label inline-flex items-center gap-2 text-[var(--text-muted)]">
             <span aria-hidden className="inline-block h-2 w-2 rounded-full bg-[var(--text)]" />
             <Rich>{meta.label}</Rich>
           </p>
@@ -40,11 +40,6 @@ export function Hero() {
                 <span data-magnetic-inner className="inline-block">View my work</span>
               </a>
             </Magnetic>
-            <Magnetic>
-              <a href={meta.resumeUrl} target="_blank" rel="noopener" className="key">
-                <span data-magnetic-inner className="inline-block">Resume</span>
-              </a>
-            </Magnetic>
           </div>
         </div>
 
@@ -60,8 +55,8 @@ export function Hero() {
                 fit="contain"
                 priority
               />
-              {!meta.portrait && (
-                <span className="tbd absolute left-3 top-3" title="Placeholder — set meta.portrait">
+              {!meta.portrait && SHOW_MARKS && (
+                <span className="tbd absolute left-3 top-3" title="Placeholder: set meta.portrait">
                   TBD photo
                 </span>
               )}
@@ -105,26 +100,17 @@ export function Hero() {
                   </li>
                 ))}
               </ul>
-              <a
-                href="#experience"
-                className="label link ml-3 hidden min-h-11 items-center text-[var(--text-muted)] lg:flex"
-              >
-                Scroll
-              </a>
             </div>
             <Magnetic strength={14} radius={100}>
               <a
                 href="#contact"
-                className="display grid h-[104px] w-[104px] shrink-0 place-items-center rounded-full bg-[var(--invert-bg)] text-center text-[length:var(--text-md)] text-[var(--invert-text)] transition-transform duration-[var(--dur-short)] ease-[var(--ease-out)] hover:scale-[1.04] active:scale-[0.97] lg:-mt-[120px] lg:h-[128px] lg:w-[128px] lg:text-[length:var(--text-lg)]"
+                className="display grid h-[104px] w-[104px] shrink-0 place-items-center rounded-full bg-[var(--invert-bg)] text-center text-[length:var(--text-md)] text-[var(--invert-text)] transition-transform duration-[var(--dur-short)] ease-[var(--ease-out)] active:scale-[0.97] lg:-mt-[120px] lg:h-[128px] lg:w-[128px] lg:text-[length:var(--text-lg)]"
               >
                 <span data-magnetic-inner className="inline-block">{meta.ctaRound}</span>
               </a>
             </Magnetic>
           </div>
         </div>
-        <p className="mt-[var(--space-lg)] text-[var(--text-muted)]">
-          <Rich>{meta.humanLine}</Rich>
-        </p>
       </div>
     </section>
   );

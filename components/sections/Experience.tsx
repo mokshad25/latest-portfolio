@@ -1,5 +1,5 @@
 import { portfolio } from "@/content/portfolio";
-import { isReal, Rich } from "@/lib/text";
+import { isReal, keep, Rich } from "@/lib/text";
 import { DotLine } from "../DotLine";
 import { DitherImage } from "../DitherImage";
 import { Reveal } from "../Reveal";
@@ -10,23 +10,27 @@ export function Experience() {
   return (
     <section data-ascii="computer" id="experience" aria-labelledby="experience-title" className="iris-panel relative pt-[var(--section-gap)]">
       <div className="shell">
-        <SectionHeader id="experience" kicker="Experience" title={<>Real roles, <span>real</span> output.</>} />
+        <SectionHeader id="experience" kicker="Experience" title="From UI intern to AI team lead" />
         <div className="relative">
-          <div data-ascii-box aria-hidden className="pointer-events-none absolute -top-[13rem] left-0 h-[11rem] w-full opacity-35 md:top-[5.5rem] md:h-[10.5rem] md:w-[calc(25%-3.5rem)] md:opacity-100" />
+          <div data-ascii-box aria-hidden className="pointer-events-none absolute -top-[13rem] left-0 h-[11rem] w-full opacity-35 md:top-[7.5rem] md:h-[10.5rem] md:w-[calc(25%-3.5rem)] md:opacity-100" />
           <DotLine />
           <Reveal as="ol" className="flex flex-col gap-[var(--space-2xl)]">
             {experience.map((job) => (
               <li key={job.role + job.company} className="relative grid gap-x-[var(--gap-columns)] gap-y-[var(--space-sm)] pl-12 md:grid-cols-12 md:pl-0">
-                <div className="label flex flex-col gap-1 text-[var(--text-muted)] md:col-span-3 md:pr-10 md:pt-1.5 md:text-right">
-                  <span className="num text-[var(--text)]">
-                    <Rich>{`${job.start} – ${job.end}`}</Rich>
-                  </span>
+                <div className="label flex flex-col gap-1 text-[var(--text-muted)] md:col-span-3 md:pr-10 md:pt-2 md:text-right">
+                  {keep(job.start) || keep(job.end) ? (
+                    <span className="num text-[var(--text)]">
+                      <Rich>{`${job.start} – ${job.end}`}</Rich>
+                    </span>
+                  ) : null}
                   <span>
                     <Rich>{job.type}</Rich>
                   </span>
-                  <span>
-                    <Rich>{job.location}</Rich>
-                  </span>
+                  {keep(job.location) ? (
+                    <span>
+                      <Rich>{job.location}</Rich>
+                    </span>
+                  ) : null}
                 </div>
                 {/* node on the line: logo dithered, or a monogram */}
                 <div className="absolute left-0 top-0 h-8 w-8 overflow-hidden rounded-[var(--radius-input)] border border-[var(--line-2)] bg-[var(--bg)] md:left-[25%]">
@@ -51,8 +55,8 @@ export function Experience() {
                       job.company
                     )}
                   </p>
-                  <ul className="mt-[var(--space-lg)] flex max-w-[68ch] flex-col gap-2.5">
-                    {job.bullets.map((b) => (
+                  <ul className="mt-[var(--space-lg)] flex max-w-[68ch] flex-col gap-3">
+                    {job.bullets.filter(keep).map((b) => (
                       <li key={b} className="flex gap-3">
                         <span aria-hidden className="mt-[0.75em] h-px w-3 shrink-0 bg-[var(--text-muted)]" />
                         <span>
@@ -62,7 +66,7 @@ export function Experience() {
                     ))}
                   </ul>
                   <ul className="mt-[var(--space-lg)] flex flex-wrap gap-2" aria-label="Tech">
-                    {job.tech.map((t) => (
+                    {job.tech.filter(keep).map((t) => (
                       <li key={t} className="tag">
                         <Rich>{t}</Rich>
                       </li>

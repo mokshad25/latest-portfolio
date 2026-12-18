@@ -11,29 +11,29 @@ export const portfolio: Portfolio = {
   meta: {
     name: "Mokshad Kanaujia",
     monogram: "MK",
-    label: "AI Team Lead @ icebrkr — Open to internships",
+    label: "AI Team Lead at icebrkr, open to internships",
     headline: [
       { text: "Building AI", strong: true },
       { text: " that " },
       { text: "ships", strong: true, italic: true },
-      { text: " to real users." },
+      { text: " to real users" },
     ],
-    headlinePlain: "Building AI that ships to real users.",
+    headlinePlain: "Building AI that ships to real users",
     subline:
-      "CS student specialising in Cybersecurity. I take AI ideas from problem statement to working product — the model, the backend and the interface.",
-    humanLine: "AI engineer — where models meet real products.",
+      "CS student specialising in cybersecurity. I take AI ideas from problem statement to working product: the model, the backend and the interface.",
+    humanLine: "AI engineer, where models meet real products",
     ctaRound: "Let's talk",
     currentRole: "AI Team Lead @ icebrkr",
     location: "Mumbai – Bangalore [confirm]",
     email: "mokshadkanaujia@gmail.com",
     resumeUrl: "/resume-placeholder.pdf",
-    availability: "Open to ML/AI and backend internships from [TBD].",
+    availability: "Open to ML/AI and backend internships [TBD start date]",
     bookingUrl: undefined,
     siteUrl: "https://example.com",
     description:
-      "Mokshad Kanaujia — AI/ML engineer who ships: on-device models, agents and the backends behind them. AI Team Lead at icebrkr.",
+      "Mokshad Kanaujia, AI/ML engineer who ships: on-device models, agents and the backends behind them. AI Team Lead at icebrkr.",
     lastUpdated: "2026-12-18",
-    closingLine: "Building something with AI? Let's talk.",
+    closingLine: "Building something with AI? Let's talk",
     portrait: undefined, // [TBD] photo — procedural placeholder until supplied
   },
 
@@ -72,7 +72,7 @@ export const portfolio: Portfolio = {
       end: "Jul 2026",
       location: "[confirm]",
       bullets: [
-        "Designed and built 6–7 websites — frontend plus backend prototypes — for cafés, schools and EvoDoc itself.",
+        "Designed and built 6 to 7 websites, frontend plus backend prototypes, for cafés, schools and EvoDoc itself.",
         "[TBD] result-focused bullet with a number.",
       ],
       tech: ["Figma", "React", "Next.js", "Node.js"],
@@ -99,7 +99,7 @@ export const portfolio: Portfolio = {
       category: ["AI/ML"],
       role: "Solo [confirm]",
       problem:
-        "Binary 'AI or human' detectors are brittle and overconfident — a single wrong label can hurt a real person.",
+        "Binary 'AI or human' detectors are brittle and overconfident, and a single wrong label can hurt a real person.",
       solution:
         "Combined TF-IDF and stylometric features (burstiness, sentence variation) with BERT/DistilBERT, returning a calibrated probability score served in real time through a FastAPI backend and React UI.",
       metric: "[TBD accuracy]",
@@ -142,7 +142,7 @@ export const portfolio: Portfolio = {
       role: "Solo [confirm]",
       problem: "Productivity apps send your browsing data to the cloud and still can't tell you why your focus breaks.",
       solution:
-        "Classifies browser history into productive vs distracting, detects behaviour patterns with ML, and surfaces insights in a local Streamlit dashboard — nothing leaves the machine.",
+        "Classifies browser history into productive vs distracting, detects behaviour patterns with ML, and surfaces insights in a local Streamlit dashboard. Nothing leaves the machine.",
       metric: "[TBD]",
       stack: ["Python", "Pandas", "scikit-learn", "SQLite", "Streamlit"],
       links: { github: "[TBD]" },
@@ -368,9 +368,9 @@ export const portfolio: Portfolio = {
       { label: "Reading", value: "[TBD]" },
     ],
     facets: [
-      { style: "ordered", label: "AI", text: "Models that run where users are — on-device, in real time, with honest probabilities instead of false certainty." },
+      { style: "ordered", label: "AI", text: "Models that run where users are: on-device, in real time, with honest probabilities instead of false certainty." },
       { style: "halftone", label: "Backend", text: "The API, database and queue behind the model. A demo is a notebook; a product has a backend." },
-      { style: "stipple", label: "Security", text: "Cybersecurity training means asking where a system breaks — auth, access levels, logs — before it ships." },
+      { style: "stipple", label: "Security", text: "Cybersecurity training means asking where a system breaks (auth, access levels, logs) before it ships." },
       { style: "glyph", label: "Design", text: "An interface people enjoy using. Six-plus sites designed and built end to end at EvoDoc." },
     ],
   },
@@ -384,14 +384,14 @@ export const portfolio: Portfolio = {
       date: "Sep 2026",
     },
     {
-      title: "Razorpay AI Buildathon — StockGuard",
+      title: "StockGuard at Razorpay AI Buildathon",
       event: "Razorpay AI Buildathon",
       organiser: "Razorpay",
       result: "[TBD]",
       date: "[TBD]",
     },
     {
-      title: "Acentra Health Build to Care — TREMOR",
+      title: "TREMOR at Acentra Health Build to Care",
       event: "Build to Care",
       organiser: "Acentra Health",
       result: "[TBD]",

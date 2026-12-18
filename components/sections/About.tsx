@@ -1,5 +1,5 @@
 import { portfolio } from "@/content/portfolio";
-import { Rich } from "@/lib/text";
+import { keep, Rich } from "@/lib/text";
 import { AboutFacets } from "../AboutFacets";
 import { Reveal } from "../Reveal";
 import { SectionHeader } from "../SectionHeader";
@@ -11,7 +11,7 @@ export function About() {
     <section data-ascii="portrait" id="about" aria-labelledby="about-title" className="relative pt-[var(--section-gap)]">
       <div data-ascii-box aria-hidden className="pointer-events-none absolute left-[var(--gutter)] right-[var(--gutter)] top-[calc(var(--section-gap)+var(--space-lg))] h-[10rem] opacity-35 md:left-auto md:right-[max(var(--gutter),calc(50%-720px+var(--gutter)))] md:top-[calc(var(--section-gap)+3.5rem)] md:h-[18rem] md:w-[34%]" />
       <div className="shell">
-        <SectionHeader id="about" kicker="About" title={<>One engineer, <span>four</span> ways.</>} />
+        <SectionHeader id="about" kicker="About" title={<>One engineer, <span>four</span> ways</>} />
         <div className="grid grid-cols-1 gap-x-[var(--gap-columns)] gap-y-[var(--space-2xl)] md:grid-cols-12">
           <div className="min-w-0 md:col-span-5">
             <AboutFacets facets={about.facets} photo={photo} alt={about.photo || meta.portrait ? `Portrait of ${meta.name}` : "Portrait placeholder"} />
@@ -38,7 +38,7 @@ export function About() {
               <div className="mt-[var(--space-2xl)]">
                 <h3 className="mb-[var(--space-md)] text-[length:var(--text-title)]">Currently</h3>
                 <ul className="flex flex-col divide-y divide-[var(--line)] border-y border-[var(--line)]">
-                  {about.currently.map((c) => (
+                  {about.currently.filter((c) => keep(c.value)).map((c) => (
                     <li key={c.label} className="grid gap-1 py-[var(--space-md)] sm:grid-cols-[8rem_minmax(0,1fr)] sm:gap-6">
                       <span className="label pt-0.5 text-[var(--text-muted)]">{c.label}</span>
                       <span>

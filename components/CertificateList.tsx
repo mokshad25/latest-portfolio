@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import type { Certificate } from "@/content/types";
 import { getLenis } from "@/lib/lenis";
-import { isReal, Rich } from "@/lib/text";
+import { isReal, Rich, SHOW_MARKS } from "@/lib/text";
 
 export function CertificateList({ items }: { items: Certificate[] }) {
   const [all, setAll] = useState(false);
@@ -43,9 +43,9 @@ export function CertificateList({ items }: { items: Certificate[] }) {
                   <a href={c.verifyUrl} target="_blank" rel="noopener" className="label link inline-flex min-h-11 items-center">
                     Verify
                   </a>
-                ) : (
+                ) : SHOW_MARKS ? (
                   <span className="tbd">verify link TBD</span>
-                )}
+                ) : null}
               </p>
             </div>
           </li>

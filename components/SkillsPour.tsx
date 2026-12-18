@@ -123,7 +123,7 @@ export function SkillsPour({ groups, titles }: { groups: SkillGroup[]; titles: R
         {groups.map((g, gi) => (
           <li key={g.category} ref={(n) => { cards.current[gi] = n; }} className="relative flex min-h-[240px] flex-col bg-[color-mix(in_srgb,var(--surface)_92%,transparent)] p-[var(--space-lg)]">
             <h3 className="mb-[var(--space-md)] text-[length:var(--text-lg)] font-semibold">{g.category}</h3>
-            <ul className="flex flex-wrap gap-1.5">
+            <ul className="flex flex-wrap gap-2">
               {g.items.map((s) => {
                 const key = `${g.category}:${s.name}`;
                 const used = s.projects ?? [];
@@ -137,12 +137,12 @@ export function SkillsPour({ groups, titles }: { groups: SkillGroup[]; titles: R
                       onMouseLeave={() => setOpen((o) => (o === key ? null : o))}
                       onFocus={() => used.length && setOpen(key)}
                       onClick={() => setOpen(isOpen ? null : key)}
-                      className={`relative z-10 inline-flex min-h-8 items-center rounded-[4px] border px-2.5 text-[length:var(--text-sm)] transition-colors duration-[var(--dur-short)] ${
+                      className={`relative z-10 inline-flex min-h-8 items-center rounded-[4px] border px-3 text-[length:var(--text-sm)] transition-colors duration-[var(--dur-short)] ${
                         isOpen ? "border-[var(--invert-bg)] bg-[var(--invert-bg)] text-[var(--invert-text)]" : "border-[var(--line)] bg-[var(--bg)] hover:border-[var(--text-muted)]"
                       } ${s.level === "familiar" && !isOpen ? "text-[var(--text-muted)]" : ""}`}
                     >
                       {s.name}
-                      {s.level === "daily" ? <span aria-label="daily use" className="ml-1.5 inline-block h-1 w-1 translate-y-[-2px] bg-current" /> : null}
+                      {s.level === "daily" ? <span aria-label="daily use" className="ml-2 inline-block h-1 w-1 self-center bg-current" /> : null}
                     </button>
                   </li>
                 );
@@ -170,8 +170,8 @@ export function SkillsPour({ groups, titles }: { groups: SkillGroup[]; titles: R
           </li>
         ))}
         <li className="flex flex-col justify-end bg-[var(--surface)] p-[var(--space-lg)] text-[length:var(--text-sm)] text-[var(--text-muted)]">
-          <p className="label">
-            <span className="mr-1.5 inline-block h-1 w-1 translate-y-[-2px] bg-current" /> daily use
+          <p className="label flex items-center">
+            <span className="mr-2 inline-block h-1 w-1 bg-current" /> daily use
           </p>
           <p className="label mt-1 text-[var(--text-muted)]">dim = familiar</p>
         </li>

@@ -27,9 +27,8 @@ export function SkillsView({
     return () => cancelAnimationFrame(id);
   }, [view]);
 
-  return (
-    <div>
-      <div role="group" aria-label="Skills view" className="seg mb-[var(--space-lg)] hidden md:inline-flex">
+  const toggle = (
+      <div role="group" aria-label="Skills view" className="seg hidden md:inline-flex">
         <button type="button" aria-pressed={view === "graph"} onClick={() => setView("graph")}>
           Graph
         </button>
@@ -37,7 +36,15 @@ export function SkillsView({
           Grid
         </button>
       </div>
-      {view === "graph" ? <SkillGraph groups={groups} projects={projects} /> : null}
+  );
+
+  return (
+    <div>
+      {view === "graph" ? (
+        <SkillGraph groups={groups} projects={projects} toolbar={toggle} />
+      ) : (
+        <div className="mb-[var(--space-md)] hidden md:block">{toggle}</div>
+      )}
       <div className={view === "graph" ? "md:hidden" : ""}>
         <SkillsPour groups={groups} titles={titles} />
       </div>
