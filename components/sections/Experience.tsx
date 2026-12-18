@@ -8,7 +8,7 @@ import { SectionHeader } from "../SectionHeader";
 export function Experience() {
   const { experience } = portfolio;
   return (
-    <section id="experience" aria-labelledby="experience-title" className="relative pt-[var(--section-gap)]">
+    <section id="experience" aria-labelledby="experience-title" className="iris-panel relative pt-[var(--section-gap)]">
       <div className="shell">
         <SectionHeader id="experience" kicker="Experience" title={<>Real roles, <span>real</span> output.</>} />
         <div className="relative">

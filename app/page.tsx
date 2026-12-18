@@ -1,6 +1,6 @@
 import { portfolio } from "@/content/portfolio";
-import { Intro } from "@/components/Intro";
 import { ProgressRail } from "@/components/ProgressRail";
+import { IrisScroll } from "@/components/ui/iris-scroll";
 import { Hero } from "@/components/sections/Hero";
 import { Experience } from "@/components/sections/Experience";
 import { Projects } from "@/components/sections/Projects";
@@ -14,9 +14,16 @@ export default function Home() {
   const s = portfolio.sections;
   return (
     <>
-      <Intro />
       <ProgressRail />
-      <Hero />
+      <IrisScroll
+        text="Big systems are just small decisions, made well."
+        at={5}
+        length={2}
+        ground="var(--bg)"
+        ink="var(--text)"
+        weight={500}
+        reveal={<Hero />}
+      />
       {s.experience && <Experience />}
       {s.projects && <Projects />}
       {s.skills && <Skills />}

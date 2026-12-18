@@ -12,7 +12,6 @@ export function Hero() {
   const { meta, heroStats, socials } = portfolio;
   return (
     <section
-      id="top"
       aria-labelledby="hero-title"
       className="relative flex flex-col pt-[calc(var(--nav-h)+var(--space-xl))] md:pt-[calc(var(--nav-h)+var(--space-2xl))] lg:min-h-[100svh]"
     >

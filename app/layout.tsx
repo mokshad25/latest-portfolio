@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import { Suspense } from "react";
 import { Analytics } from "@vercel/analytics/next";
 import { portfolio } from "@/content/portfolio";
 import { plain } from "@/lib/text";
@@ -45,13 +46,12 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: bootScript }} />
-        <noscript>
-          <style>{`#intro-cover{display:none!important}`}</style>
-        </noscript>
       </head>
       <body>
         <SiteProvider>
-          <SmoothScroll />
+          <Suspense fallback={null}>
+            <SmoothScroll />
+          </Suspense>
           <Nav />
           <main id="main">{children}</main>
           <Footer />

@@ -29,7 +29,7 @@ export function ProgressRail() {
   }, []);
 
   return (
-    <nav aria-label="Section progress" className="fixed right-5 top-1/2 z-40 hidden -translate-y-1/2 xl:block">
+    <nav aria-label="Section progress" data-iris-chrome className="fixed right-5 top-1/2 z-40 hidden -translate-y-1/2 xl:block">
       <div className="relative flex flex-col items-end gap-5 pr-4">
         <div aria-hidden className="absolute bottom-0 right-0 top-0 w-px bg-[var(--line)]">
           <div ref={fill} className="h-full w-full origin-top bg-[var(--text)]" style={{ transform: "scaleY(0)" }} />

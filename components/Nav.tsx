@@ -5,6 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { portfolio } from "@/content/portfolio";
 import { NAV_SECTIONS } from "@/lib/sections";
+import { getLenis, pauseLenis, resumeLenis, scrollToTarget } from "@/lib/lenis";
 import { LightSwitch } from "./LightSwitch";
 import { Magnetic } from "./Magnetic";
 import { useSite } from "./SiteProvider";
@@ -27,11 +28,22 @@ export function Nav() {
   }, []);
 
   useEffect(() => {
-    document.body.style.overflow = open ? "hidden" : "";
+    if (open) {
+      pauseLenis("nav-menu");
+      if (!getLenis()) document.body.style.overflow = "hidden";
+    } else {
+      resumeLenis("nav-menu");
+      document.body.style.overflow = "";
+    }
+    return () => {
+      resumeLenis("nav-menu");
+      document.body.style.overflow = "";
+    };
   }, [open]);
 
   return (
     <header
+      data-iris-chrome
       className={`fixed inset-x-0 top-0 z-50 h-[var(--nav-h)] border-b bg-[var(--bg)] transition-[border-color] duration-[var(--dur-short)] ${
         scrolled ? "border-[var(--line)]" : "border-transparent"
       }`}
@@ -46,7 +58,16 @@ export function Nav() {
         aria-label="Primary"
         className="mx-auto flex h-full max-w-[var(--container)] items-center gap-6 pl-[var(--gutter)] pr-[max(var(--gutter),76px)] lg:pr-[var(--gutter)]"
       >
-        <Link href="/" className="group flex shrink-0 items-center gap-3" aria-label={`${meta.name} — home`}>
+        <Link
+          href="/#top"
+          scroll={false}
+          onClick={(e) => {
+            // On the home page, "home" is the fully opened hero, not the line before it
+            if (!home) return;
+            e.preventDefault();
+            scrollToTarget("#top");
+          }}
+          className="group flex shrink-0 items-center gap-3" aria-label={`${meta.name} — home`}>
           <span className="grid h-9 w-9 place-items-center rounded-[var(--radius-input)] border border-[var(--line-2)] font-[family-name:var(--font-display)] text-[13px] font-semibold tracking-[-0.01em] transition-colors duration-[var(--dur-short)] group-hover:border-[var(--text)] group-hover:bg-[var(--invert-bg)] group-hover:text-[var(--invert-text)]">
             {meta.monogram}
           </span>
@@ -100,7 +121,8 @@ export function Nav() {
       {open && (
         <div
           id="mobile-menu"
-          className="fixed inset-0 top-[var(--nav-h)] z-40 flex flex-col border-t border-[var(--line)] bg-[var(--bg)] px-[var(--gutter)] pb-10 pt-6 lg:hidden"
+          data-lenis-prevent
+          className="fixed inset-0 top-[var(--nav-h)] z-40 flex flex-col overflow-y-auto overscroll-contain border-t border-[var(--line)] bg-[var(--bg)] px-[var(--gutter)] pb-10 pt-6 lg:hidden"
         >
           <ul className="flex flex-col">
             {links.map((l) => (

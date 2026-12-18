@@ -14,9 +14,6 @@ interface SiteState {
   reducedMotion: boolean;
   /** true when any heavy motion should be skipped (reduced motion OR recruiter mode) */
   motionOff: boolean;
-  /** Flashlight veil currently covering the hero */
-  torch: boolean;
-  setTorch: (on: boolean) => void;
   terminalOpen: boolean;
   setTerminalOpen: (on: boolean) => void;
 }
@@ -40,7 +37,6 @@ export function SiteProvider({ children }: { children: React.ReactNode }) {
   const [theme, setThemeState] = useState<Theme>("dark");
   const [recruiter, setRecruiterState] = useState(false);
   const [reducedMotion, setReduced] = useState(false);
-  const [torch, setTorch] = useState(false);
   const [terminalOpen, setTerminalOpen] = useState(false);
 
   useEffect(() => {
@@ -101,16 +97,14 @@ export function SiteProvider({ children }: { children: React.ReactNode }) {
       setRecruiter,
       reducedMotion,
       motionOff: reducedMotion || recruiter,
-      torch,
-      setTorch,
       terminalOpen,
       setTerminalOpen,
     }),
-    [theme, setTheme, recruiter, setRecruiter, reducedMotion, torch, terminalOpen]
+    [theme, setTheme, recruiter, setRecruiter, reducedMotion, terminalOpen]
   );
 
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>;
 }
 
-/** Inline, render-blocking: theme + recruiter + intro mode set before first paint (no flash). */
-export const bootScript = `(function(){try{var d=document.documentElement;var t=localStorage.getItem('theme');if(t!=='light'&&t!=='dark'){t=matchMedia('(prefers-color-scheme: light)').matches?'light':'dark'}d.setAttribute('data-theme',t);var r=localStorage.getItem('recruiter')==='on';d.setAttribute('data-recruiter',r?'on':'off');var rm=matchMedia('(prefers-reduced-motion: reduce)').matches;var seen=sessionStorage.getItem('intro-seen');d.setAttribute('data-intro',(r||rm)?'fade':(seen?'return':'loader'))}catch(e){}})();`;
+/** Inline, render-blocking: theme + recruiter set before first paint (no flash). */
+export const bootScript = `(function(){try{var d=document.documentElement;var t=localStorage.getItem('theme');if(t!=='light'&&t!=='dark'){t=matchMedia('(prefers-color-scheme: light)').matches?'light':'dark'}d.setAttribute('data-theme',t);var r=localStorage.getItem('recruiter')==='on';d.setAttribute('data-recruiter',r?'on':'off')}catch(e){}})();`;

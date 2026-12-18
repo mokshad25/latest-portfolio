@@ -5,7 +5,7 @@ import localFont from "next/font/local";
  * Type system (Hallmark · Cobalt, monochrome):
  * Display: Familjen Grotesk 600 — heads, figures, labels (never mono for labels)
  * Body:    IBM Plex Sans 400/500
- * Outlier: Departure Mono — only where mono is the material: the ASCII loader/veil field, terminal, graph labels
+ * Outlier: Departure Mono — only where mono is the material: terminal, graph labels
  * Loader:  Big Shoulders (opsz 72 / 900) — used only to draw the glyph-art name on canvas
  */
 export const display = Familjen_Grotesk({
