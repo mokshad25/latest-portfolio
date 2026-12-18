@@ -29,7 +29,7 @@ export function SectionHeader({
         {n ? <span className="num text-[var(--text)]">{n}. </span> : null}
         {kicker}
       </p>
-      {intro ? <p className="lead max-w-[52ch] text-[var(--text-muted)] md:col-span-7">{intro}</p> : null}
+      {intro ? <p className="lead max-w-[48ch] text-[var(--text-muted)] md:col-span-6">{intro}</p> : null}
     </header>
   );
 }

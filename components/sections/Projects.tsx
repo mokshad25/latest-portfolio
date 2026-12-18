@@ -1,5 +1,5 @@
 import { portfolio } from "@/content/portfolio";
-import { Rich } from "@/lib/text";
+import { keep, Rich } from "@/lib/text";
 import { DitherImage } from "../DitherImage";
 import { ShatterLink } from "../GlassShatter";
 import { ProjectLinks } from "../ProjectLinks";
@@ -22,9 +22,9 @@ export function Projects() {
       <div className="shell">
         <SectionHeader
           id="projects"
-          kicker="Selected work"
-          title={<>Shipped, <span>not</span> sketched.</>}
-          intro="Flagship builds first — the problem, what I built, my role and the number that matters. Hover to bring them into colour."
+          kicker="Work"
+          title={<>Shipped, <span>not</span> sketched</>}
+          intro="Flagship builds first. Each shows the problem, what I built, my role and the number that matters"
         />
 
         <div className="flex flex-col">
@@ -59,9 +59,11 @@ export function Projects() {
                 <p className="lead mt-[var(--space-sm)] text-[var(--text-muted)]">
                   <Rich>{p.tagline}</Rich>
                 </p>
-                <p className="label mt-[var(--space-md)] text-[var(--text-muted)]">
-                  Role: <span className="text-[var(--text)]"><Rich>{p.role}</Rich></span>
-                </p>
+                {keep(p.role) ? (
+                  <p className="label mt-[var(--space-md)] text-[var(--text-muted)]">
+                    Role: <span className="text-[var(--text)]"><Rich>{p.role}</Rich></span>
+                  </p>
+                ) : null}
                 <dl className="mt-[var(--space-lg)] grid gap-[var(--space-md)] border-t border-[var(--line)] pt-[var(--space-lg)]">
                   <div className="grid gap-1 sm:grid-cols-[8rem_minmax(0,1fr)] sm:gap-4">
                     <dt className="label pt-0.5 text-[var(--text-muted)]">Problem</dt>
@@ -72,12 +74,14 @@ export function Projects() {
                     <dd className="m-0"><Rich>{p.solution}</Rich></dd>
                   </div>
                 </dl>
-                <p className="mt-[var(--space-lg)] flex flex-col gap-1 border-l-2 border-[var(--text)] pl-4">
-                  <span className="label text-[var(--text-muted)]">Result</span>
-                  <span className="display text-[length:var(--text-2xl)]"><Rich>{p.metric}</Rich></span>
-                </p>
+                {keep(p.metric) ? (
+                  <p className="mt-[var(--space-lg)] flex flex-col gap-1 border-l-2 border-[var(--text)] pl-4">
+                    <span className="label text-[var(--text-muted)]">Result</span>
+                    <span className="display text-[length:var(--text-2xl)]"><Rich>{p.metric}</Rich></span>
+                  </p>
+                ) : null}
                 <ul className="mt-[var(--space-lg)] flex flex-wrap gap-2" aria-label="Stack">
-                  {p.stack.map((s) => (
+                  {p.stack.filter(keep).map((s) => (
                     <li key={s} className="tag"><Rich>{s}</Rich></li>
                   ))}
                 </ul>

@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { type ReactNode, useEffect, useMemo, useRef, useState } from "react";
 import { forceCollide, forceLink, forceManyBody, forceSimulation, forceX, forceY, type SimulationNodeDatum } from "d3-force";
 import type { Project, SkillGroup } from "@/content/types";
 import { cssVar } from "@/lib/dither";
@@ -11,7 +11,7 @@ type N = SimulationNodeDatum & { id: string; label: string; kind: "skill" | "pro
 type L = { source: N | string; target: N | string };
 
 /** Force-directed skill ↔ project graph on canvas. Hover a skill → its projects light up; click a project → scroll to it. */
-export function SkillGraph({ groups, projects }: { groups: SkillGroup[]; projects: Pick<Project, "slug" | "title">[] }) {
+export function SkillGraph({ groups, projects, toolbar }: { groups: SkillGroup[]; projects: Pick<Project, "slug" | "title">[]; toolbar?: ReactNode }) {
   const cv = useRef<HTMLCanvasElement>(null);
   const [cat, setCat] = useState<string>("All");
   const { motionOff, theme } = useSite();
@@ -66,9 +66,9 @@ export function SkillGraph({ groups, projects }: { groups: SkillGroup[]; project
     });
 
     const sim = forceSimulation<N>(nodes)
-      .force("charge", forceManyBody<N>().strength((n) => (n.kind === "project" ? -420 : -110)))
+      .force("charge", forceManyBody<N>().strength((n) => (n.kind === "project" ? -560 : -110)))
       .force("link", forceLink<N, L & { source: N; target: N }>(links as (L & { source: N; target: N })[]).id((n) => n.id).distance(95).strength(0.35))
-      .force("collide", forceCollide<N>().radius((n) => n.r + (n.kind === "project" ? 34 : 14)))
+      .force("collide", forceCollide<N>().radius((n) => n.r + (n.kind === "project" ? 52 : 14)))
       .force("x", forceX<N>(() => W / 2).strength(0.06))
       .force("y", forceY<N>(() => H / 2).strength(0.14))
       .alphaDecay(motionOff ? 0.2 : 0.02);
@@ -127,11 +127,11 @@ export function SkillGraph({ groups, projects }: { groups: SkillGroup[]; project
         }
         const showLabel = n.kind === "project" || (hover !== null && lit.has(n.id));
         if (showLabel) {
-          ctx.font = `${n.kind === "project" ? 12 : 10.5}px ${mono}, monospace`;
+          ctx.font = `13px ${mono}, monospace`;
           ctx.fillStyle = n.kind === "project" ? colors.text : colors.faint;
           if (hover && lit.has(n.id)) ctx.fillStyle = colors.text;
           ctx.textAlign = "center";
-          ctx.fillText(n.kind === "project" ? n.label.toUpperCase() : n.label, n.x!, n.y! + n.r + (n.kind === "project" ? 16 : 12));
+          ctx.fillText(n.kind === "project" ? n.label.toUpperCase() : n.label, n.x!, n.y! + n.r + (n.kind === "project" ? 18 : 15));
         }
       });
       ctx.globalAlpha = 1;
@@ -234,7 +234,7 @@ export function SkillGraph({ groups, projects }: { groups: SkillGroup[]; project
   return (
     <div className="hidden md:block">
       <div className="mb-[var(--space-md)] flex flex-wrap items-center justify-between gap-4">
-        <p className="label text-[var(--text-muted)]">Skill graph — hover a skill, drag nodes, click a project</p>
+        {toolbar}
         <div role="group" aria-label="Filter graph by category" className="seg">
           {cats.map((c) => (
             <button

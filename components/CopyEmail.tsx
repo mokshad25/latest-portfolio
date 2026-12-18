@@ -21,7 +21,7 @@ export function CopyEmail({ email }: { email: string }) {
         }}
         className="key"
       >
-        <span aria-live="polite">{copied ? "Copied ✓" : "Copy email"}</span>
+        <span aria-live="polite">{copied ? "Copied" : "Copy email"}</span>
       </button>
     </div>
   );

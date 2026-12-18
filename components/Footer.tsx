@@ -31,7 +31,7 @@ export function Footer() {
               aria-label={s.label}
               className="grid h-11 w-11 place-items-center rounded-[var(--radius-input)] border border-[var(--line)] text-[var(--text-muted)] transition-colors duration-[var(--dur-short)] hover:border-[var(--text-muted)] hover:text-[var(--text)]"
             >
-              <Icon name={s.icon} className="h-4 w-4" />
+              <Icon name={s.icon} />
             </a>
           ))}
           <button type="button" onClick={() => setRecruiter(!recruiter)} aria-pressed={recruiter} className="key key--sm min-h-11">

@@ -112,7 +112,7 @@
   display: inline-block;
   font-family: var(--font-body), ui-sans-serif, system-ui, sans-serif;
   font-weight: 500;
-  font-size: max(12px, 0.7em);
+  font-size: var(--text-xs);
   line-height: 1;
   border: 1px dashed var(--text-faint);
   color: var(--text-muted);

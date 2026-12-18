@@ -9,7 +9,7 @@ export function Achievements() {
   return (
     <section id="achievements" aria-labelledby="achievements-title" className="relative pt-[var(--section-gap)]">
       <div className="shell">
-        <SectionHeader id="achievements" numbered={false} kicker="Achievements & certificates" title={<>Built under <span>deadline.</span></>} />
+        <SectionHeader id="achievements" numbered={false} kicker="Achievements" title={<>Built under <span>deadline</span></>} />
         <Reveal as="ol" className="mb-[var(--space-3xl)] border-t border-[var(--line)]">
           {achievements.map((a) => (
             <li key={a.title} className="grid gap-x-[var(--gap-columns)] gap-y-1 border-b border-[var(--line)] py-[var(--space-lg)] md:grid-cols-12 md:items-baseline">

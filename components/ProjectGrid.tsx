@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import type { Project, ProjectCategory } from "@/content/types";
 import { getLenis } from "@/lib/lenis";
-import { Rich } from "@/lib/text";
+import { keep, Rich } from "@/lib/text";
 import { DitherImage } from "./DitherImage";
 import { ShatterLink } from "./GlassShatter";
 import { ProjectLinks } from "./ProjectLinks";
@@ -61,8 +61,8 @@ export function ProjectGrid({ projects }: { projects: Project[] }) {
             <p className={`mt-2 flex-1 text-[var(--text-muted)] ${idx === 0 && leadLg ? "lg:flex-none" : ""}`}>
               <Rich>{p.tagline}</Rich>
             </p>
-            <ul className="mt-[var(--space-md)] flex flex-wrap gap-1.5" aria-label="Stack">
-              {p.stack.map((s) => (
+            <ul className="mt-[var(--space-md)] flex flex-wrap gap-2" aria-label="Stack">
+              {p.stack.filter(keep).map((s) => (
                 <li key={s} className="tag"><Rich>{s}</Rich></li>
               ))}
             </ul>

@@ -11,7 +11,7 @@ const paths: Record<SocialIcon, string> = {
     "M13.48 2.5 6.3 9.98a4.6 4.6 0 0 0 0 6.36l3.86 4c1.7 1.76 4.47 1.76 6.17 0l1.7-1.77a1 1 0 0 0-1.44-1.39l-1.7 1.77c-.92.95-2.37.95-3.29 0l-3.86-4a2.6 2.6 0 0 1 0-3.58l3.6-3.75c.92-.95 2.37-.95 3.29 0l1.7 1.77a1 1 0 1 0 1.44-1.39l-1.7-1.77a4.27 4.27 0 0 0-3.45-1.3l1.76-1.83a1 1 0 0 0-1.44-1.39ZM11 13h9a1 1 0 1 1 0 2h-9a1 1 0 1 1 0-2Z",
 };
 
-export function Icon({ name, className = "h-5 w-5" }: { name: SocialIcon; className?: string }) {
+export function Icon({ name, className = "h-[18px] w-[18px]" }: { name: SocialIcon; className?: string }) {
   return (
     <svg viewBox="0 0 24 24" className={className} fill="currentColor" aria-hidden>
       <path d={paths[name]} />
