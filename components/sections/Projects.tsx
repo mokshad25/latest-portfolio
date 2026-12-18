@@ -17,7 +17,8 @@ export function Projects() {
   const rest = all.filter((p) => !flagship.includes(p));
 
   return (
-    <section id="projects" aria-labelledby="projects-title" className="relative pt-[var(--section-gap)]">
+    <section data-ascii="projects" id="projects" aria-labelledby="projects-title" className="relative pt-[var(--section-gap)]">
+      <div data-ascii-box aria-hidden className="pointer-events-none absolute left-[var(--gutter)] right-[var(--gutter)] top-[calc(var(--section-gap)+var(--space-lg))] h-[10rem] opacity-35 md:left-auto md:right-[max(var(--gutter),calc(50%-720px+var(--gutter)))] md:top-[calc(var(--section-gap)+3.5rem)] md:h-[9rem] md:w-[34%] md:opacity-100" />
       <div className="shell">
         <SectionHeader
           id="projects"
@@ -92,7 +93,10 @@ export function Projects() {
         </div>
 
         {rest.length > 0 && (
-          <div className="mt-[var(--space-3xl)] border-t border-[var(--line)] pt-[var(--space-lg)]">
+          <div data-ascii="more" className="mt-[var(--space-3xl)] border-t border-[var(--line)] pt-[var(--space-lg)]">
+            <div aria-hidden className="relative h-0">
+              <div data-ascii-box aria-hidden className="pointer-events-none absolute -top-[5rem] left-0 h-[7rem] w-full opacity-35 md:left-auto md:right-0 md:-top-[5.5rem] md:h-[9rem] md:w-[55%] md:opacity-100" />
+            </div>
             <h3 className="mb-[var(--space-xl)] text-[length:var(--text-title)]">More projects</h3>
             <ProjectGrid projects={rest} />
           </div>

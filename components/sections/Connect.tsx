@@ -9,7 +9,8 @@ import { SectionHeader } from "../SectionHeader";
 export function Connect() {
   const { meta, socials } = portfolio;
   return (
-    <section id="contact" aria-labelledby="contact-title" className="relative overflow-hidden pb-[var(--space-2xl)] pt-[var(--section-gap)]">
+    <section data-ascii="contact" id="contact" aria-labelledby="contact-title" className="relative overflow-hidden pb-[var(--space-2xl)] pt-[var(--section-gap)]">
+      <div data-ascii-box aria-hidden className="pointer-events-none absolute left-[var(--gutter)] right-[var(--gutter)] top-[calc(var(--section-gap)+var(--space-lg))] h-[10rem] opacity-35 md:left-auto md:right-[max(var(--gutter),calc(50%-720px+var(--gutter)))] md:top-[calc(var(--section-gap)+3.5rem)] md:h-[9rem] md:w-[34%] md:opacity-100" />
       <div className="shell">
         <SectionHeader id="contact" kicker="Connect" title={<Rich>{meta.closingLine}</Rich>} />
         <CopyEmail email={meta.email} />
