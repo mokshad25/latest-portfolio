@@ -138,7 +138,8 @@ export function AsciiSwarm({ portrait }: { portrait?: string }) {
         const r = shapes[k].box.getBoundingClientRect();
         const d = r.top + r.height / 2 - H / 2;
         ox[k] = r.left;
-        oy[k] = r.top + (RM ? 0 : Math.max(-40, Math.min(40, -d * 0.35)));
+        // the hero sits right above its links: no drift there, or glyphs would land on them
+        oy[k] = r.top + (RM || shapes[k].kind === "title" ? 0 : Math.max(-40, Math.min(40, -d * 0.35)));
       }
     };
     const OX = (k: number) => (k < 0 ? 0 : ox[k]);
@@ -251,7 +252,7 @@ export function AsciiSwarm({ portrait }: { portrait?: string }) {
       W = w;
       H = h;
       DPR = Math.min(2, devicePixelRatio || 1);
-      CW = W < 700 ? CELL - 1 : CELL;
+      CW = W < 700 ? 5 : CELL; // phones: fine enough cells for the hero headline to read
       CH = CW * 1.6;
       CAP = W < 700 ? 7000 : 14000;
       cv.width = W * DPR;
@@ -291,6 +292,8 @@ export function AsciiSwarm({ portrait }: { portrait?: string }) {
           started = true;
           if (!RM) sweepAt = now;
         }
+        // the hero's HTML fallback lines step aside once the swarm draws its shape
+        if (best >= 0 && shapes[best].kind === "title") root.dataset.swarm = "on";
         active = best;
       }
       offsets();
@@ -436,6 +439,7 @@ export function AsciiSwarm({ portrait }: { portrait?: string }) {
 
     return () => {
       alive = false;
+      delete root.dataset.swarm;
       cancelAnimationFrame(raf);
       clearTimeout(rt);
       clearTimeout(roT);
