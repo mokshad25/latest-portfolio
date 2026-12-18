@@ -9,6 +9,7 @@ import { About } from "@/components/sections/About";
 import { Achievements } from "@/components/sections/Achievements";
 import { Connect } from "@/components/sections/Connect";
 import { AsciiSwarm } from "@/components/ascii/ascii-swarm";
+import { AsciiField } from "@/components/ui/ascii-field";
 
 /** Section order is fixed by the spec (proof before story); visibility comes from `portfolio.sections`. */
 export default function Home() {
@@ -25,6 +26,7 @@ export default function Home() {
         ink="var(--text)"
         weight={500}
         reveal={<Hero />}
+        backdrop={<AsciiField />}
       />
       {s.experience && <Experience />}
       {s.projects && <Projects />}
