@@ -13,7 +13,7 @@ export function rasterizeViewport(root: HTMLElement = document.body, scale = 1):
   const ctx = c.getContext("2d")!;
   ctx.scale(scale, scale);
   const rootStyle = getComputedStyle(document.documentElement);
-  ctx.fillStyle = rootStyle.getPropertyValue("--bg").trim() || "#1c1c1b";
+  ctx.fillStyle = rootStyle.getPropertyValue("--bg").trim() || "transparent";
   ctx.fillRect(0, 0, W, H);
 
   const visible = (r: DOMRect) => r.bottom > 0 && r.top < H && r.right > 0 && r.left < W && r.width > 0 && r.height > 0;

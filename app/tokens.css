@@ -1,0 +1,173 @@
+/* Design tokens: strict monochrome (black, white, charcoal and grey only; zero chroma).
+ * Primitives → semantic per mode ([data-theme]) → Tailwind theme names.
+ * Components use the semantic/theme names only; no literal colours outside this file. */
+
+:root {
+  /* ── Primitives (neutral, no hue) ─────────────────────────── */
+  --white: #ffffff;
+  --grey-50: #f6f6f6;
+  --grey-100: #eeeeee;
+  --grey-200: #e1e1e1;
+  --grey-300: #c8c8c8;
+  --grey-400: #a0a0a0;
+  --grey-500: #7b7b7b;
+  --grey-600: #5c5c5c;
+  --charcoal-600: #3a3a3a;
+  --charcoal-700: #2b2b2b;
+  --charcoal-800: #212121;
+  --charcoal-900: #181818;
+  --black: #0e0e0e;
+
+  /* ── Scale (Hallmark shared scale) ────────────────────────── */
+  --space-3xs: 2px;
+  --space-2xs: 4px;
+  --space-xs: 8px;
+  --space-sm: 12px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 40px;
+  --space-2xl: 64px;
+  --space-3xl: 96px;
+  --space-4xl: 144px;
+  --dur-micro: 120ms;
+  --dur-short: 220ms;
+  --dur-long: 420ms;
+  --container: 1440px;
+  --gutter: 64px;
+  --gap-columns: 32px;
+  --section-gap-s: 120px;
+  --section-gap: 144px;
+  --section-gap-l: 176px;
+  --nav-h: 64px;
+  --z-base: 1;
+  --z-raised: 10;
+  --z-dropdown: 100;
+  --z-sticky: 200;
+  --z-sticky-nav: 300;
+  --z-modal: 400;
+  --cell-w: 8px;
+  --cell-h: 16px;
+  --cut: 8px;
+  --cut-l: 16px;
+  --rule-hair: 1px;
+  --display-weight: 600;
+  --tracking-display: -0.028em;
+}
+@media (max-width: 60rem) {
+  :root { --gutter: 24px; --section-gap-s: 80px; --section-gap: 96px; --section-gap-l: 120px; }
+}
+@media (max-width: 40rem) {
+  :root { --gutter: 20px; --section-gap-s: 56px; --section-gap: 72px; --section-gap-l: 96px; --gap-columns: 16px; }
+}
+
+/* ── Semantic: dark (default) — "lights off" ───────────────── */
+:root,
+[data-theme="dark"] {
+  --bg: var(--charcoal-900);
+  --surface: var(--charcoal-800);
+  --surface-2: var(--black);
+  --line: var(--charcoal-700);
+  --line-2: var(--charcoal-600);
+  --text: var(--grey-50);
+  --text-muted: var(--grey-300);
+  --text-faint: var(--grey-400);
+  --invert-bg: var(--grey-50);
+  --invert-text: var(--charcoal-900);
+  --veil: var(--black);
+  --focus: var(--white);
+  --key-face: var(--charcoal-800);
+  --key-edge: var(--black);
+  --key-hi: var(--charcoal-600);
+  --shadow-tint: var(--black);
+  --loader-a: var(--charcoal-700);
+  --loader-b: var(--black);
+  --loader-ink: var(--grey-50);
+  --loader-ghost: var(--grey-500);
+  --glass-edge: var(--grey-200);
+  color-scheme: dark;
+}
+
+/* ── Semantic: light — "lights on" ─────────────────────────── */
+[data-theme="light"] {
+  --bg: var(--grey-50);
+  --surface: var(--white);
+  --surface-2: var(--grey-100);
+  --line: var(--grey-200);
+  --line-2: var(--grey-300);
+  --text: var(--charcoal-900);
+  --text-muted: var(--charcoal-600);
+  --text-faint: var(--grey-600);
+  --invert-bg: var(--charcoal-900);
+  --invert-text: var(--grey-50);
+  --veil: var(--grey-50);
+  --focus: var(--black);
+  --key-face: var(--white);
+  --key-edge: var(--grey-300);
+  --key-hi: var(--white);
+  --shadow-tint: var(--charcoal-900);
+  --loader-a: var(--charcoal-700);
+  --loader-b: var(--black);
+  --loader-ink: var(--grey-50);
+  --loader-ghost: var(--grey-500);
+  --glass-edge: var(--charcoal-700);
+  color-scheme: light;
+}
+
+/* ── Tailwind theme (utilities: bg-bg, text-muted, font-display, …) ── */
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-line: var(--line);
+  --color-line-2: var(--line-2);
+  --color-text: var(--text);
+  --color-muted: var(--text-muted);
+  --color-faint: var(--text-faint);
+  --color-invert: var(--invert-bg);
+  --color-invert-text: var(--invert-text);
+
+  /* Hallmark/Cobalt names, mapped onto the monochrome semantics (accent = ink) */
+  --color-paper: var(--bg);
+  --color-paper-2: var(--surface);
+  --color-paper-3: var(--surface-2);
+  --color-ink: var(--text);
+  --color-ink-2: var(--text-muted);
+  --color-rule: var(--line);
+  --color-rule-2: var(--line-2);
+  --color-accent: var(--text);
+  --color-accent-ink: var(--bg);
+  --color-focus: var(--focus);
+
+  /* next/font sets --font-display (Familjen Grotesk), --font-body (IBM Plex Sans),
+     --font-mono (Departure Mono: the ASCII field, terminal, graph labels) and --font-loader */
+  --font-display: var(--font-display);
+  --font-body: var(--font-body);
+  --font-mono: var(--font-mono);
+  --font-loader: var(--font-loader);
+
+  --text-xs: 0.8125rem;
+  --text-sm: 0.875rem;
+  --text-md: 1rem;
+  --text-lg: 1.25rem;
+  --text-xl: 1.5625rem;
+  --text-2xl: 1.953rem;
+  --text-3xl: 2.441rem;
+  --text-display-s: clamp(2.25rem, 4vw + 0.5rem, 3.75rem);
+  --text-display: clamp(2.75rem, 5vw + 1rem, 5.25rem);
+  --text-section: clamp(2rem, 2.5vw + 1rem, 3.5rem);
+  --text-title: clamp(1.25rem, 0.75vw + 0.875rem, 1.625rem);
+  --text-lead: clamp(1.125rem, 0.35vw + 1rem, 1.375rem);
+
+  --radius-card: 8px;
+  --radius-input: 6px;
+
+  --shadow-card: 0 1px 2px color-mix(in srgb, var(--shadow-tint) 8%, transparent);
+  --shadow-key: 0 3px 0 0 var(--key-edge), 0 6px 8px -4px color-mix(in srgb, var(--shadow-tint) 30%, transparent), inset 0 1px 0 var(--key-hi);
+  --shadow-key-primary: 0 3px 0 0 var(--line-2), 0 6px 8px -4px color-mix(in srgb, var(--shadow-tint) 40%, transparent);
+  --shadow-key-press: inset 0 1px 2px color-mix(in srgb, var(--shadow-tint) 20%, transparent);
+
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in: cubic-bezier(0.7, 0, 0.84, 0);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}

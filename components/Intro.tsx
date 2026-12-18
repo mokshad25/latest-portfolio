@@ -76,7 +76,7 @@ export function Intro() {
 
     const css = (n: string) => getComputedStyle(root).getPropertyValue(n).trim();
     // colours cached per field build — never read computed styles inside per-cell loops
-    const C = { veil: css("--veil"), text: css("--text"), font: "" };
+    const C = { veil: css("--veil"), text: css("--text"), font: "", loaderA: css("--loader-a"), loaderB: css("--loader-b"), loaderInk: css("--loader-ink"), loaderGhost: css("--loader-ghost") };
 
     const size = () => {
       dpr = Math.min(devicePixelRatio || 1, 2);
@@ -212,6 +212,7 @@ export function Intro() {
         drawRing(mx, my, hole * 0.9, hole + 46, 1);
         ctx.globalCompositeOperation = "destination-out";
         const g = ctx.createRadialGradient(mx, my, hole * 0.55, mx, my, hole);
+        // alpha mask for destination-out (not a colour)
         g.addColorStop(0, "rgba(0,0,0,1)");
         g.addColorStop(1, "rgba(0,0,0,0)");
         ctx.fillStyle = g;
@@ -219,12 +220,14 @@ export function Intro() {
         ctx.arc(mx, my, hole, 0, Math.PI * 2);
         ctx.fill();
         ctx.globalCompositeOperation = "source-over";
-        // neutral warm-white light, no tint
+        // neutral light, no tint (ink at low alpha, fading to nothing)
         const glow = ctx.createRadialGradient(mx, my, 0, mx, my, hole);
-        glow.addColorStop(0, "rgba(255,250,240,0.045)");
-        glow.addColorStop(1, "rgba(255,250,240,0)");
+        glow.addColorStop(0, C.text);
+        glow.addColorStop(1, "transparent");
+        ctx.globalAlpha = 0.045;
         ctx.fillStyle = glow;
         ctx.fillRect(mx - hole, my - hole, hole * 2, hole * 2);
+        ctx.globalAlpha = 1;
       }
     };
 
@@ -414,8 +417,8 @@ export function Intro() {
     let start = performance.now();
     let pausedAt = -1;
 
-    const LOADER_BG_A = "#2b2b29";
-    const LOADER_BG_B = "#121211";
+    const LOADER_BG_A = C.loaderA;
+    const LOADER_BG_B = C.loaderB;
 
     const drawLoader = (t: number) => {
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -435,7 +438,7 @@ export function Intro() {
       if (t < 0.6) {
         const on = t > 0.05 && Math.floor(t * 14) % 2 === 0;
         if (on || t > 0.3) {
-          ctx.fillStyle = "#f2f0eb";
+          ctx.fillStyle = C.loaderInk;
           ctx.fillRect(ox - bw * 1.5, oy + wordH - bh * 0.6, bw * 0.6, bw * 0.6);
         }
       }
@@ -443,10 +446,12 @@ export function Intro() {
       if (t > 0.3) {
         const p = Math.min(1, (t - 0.3) / 0.3);
         const e = 1 - Math.pow(1 - p, 3);
-        ctx.fillStyle = "rgba(242,240,235,0.045)";
+        ctx.fillStyle = C.loaderInk;
+        ctx.globalAlpha = 0.045;
         ctx.fillRect(0, oy - bh, W * e, wordH + bh * 2);
-        ctx.fillStyle = "rgba(242,240,235,0.35)";
+        ctx.globalAlpha = 0.35;
         ctx.fillRect(W * e - 1, oy - bh, 1, wordH + bh * 2);
+        ctx.globalAlpha = 1;
       }
 
       // blocks with squash + glitch
@@ -464,12 +469,14 @@ export function Intro() {
         if (dt < 0) {
           // ghost block flickers ahead of the stroke
           if (Math.random() < 0.6) {
-            ctx.fillStyle = "rgba(138,136,131,0.55)";
+            ctx.fillStyle = C.loaderGhost;
+            ctx.globalAlpha = 0.55;
             ctx.fillRect(x + (Math.random() < 0.5 ? bw : 0), y, bw - 1, h - 1);
+            ctx.globalAlpha = 1;
           }
           continue;
         }
-        ctx.fillStyle = "#f2f0eb";
+        ctx.fillStyle = C.loaderInk;
         ctx.fillRect(x, y, bw - 1, h - 1);
       }
       // glitch slices

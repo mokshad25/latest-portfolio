@@ -37,6 +37,7 @@ export function ShatterLayer() {
       canvas.height = H * dpr;
       canvas.style.display = "block";
       const ctx = canvas.getContext("2d")!;
+      const edge = getComputedStyle(document.documentElement).getPropertyValue("--glass-edge").trim();
       ctx.drawImage(snap, 0, 0);
 
       // Polar mesh around the click → triangles
@@ -79,7 +80,8 @@ export function ShatterLayer() {
       const lines = () => {
         ctx.save();
         ctx.scale(dpr, dpr);
-        ctx.strokeStyle = "rgba(242,240,235,0.55)";
+        ctx.strokeStyle = edge;
+        ctx.globalAlpha = 0.55;
         ctx.lineWidth = 0.75;
         for (const s of shards) {
           ctx.beginPath();
@@ -119,7 +121,8 @@ export function ShatterLayer() {
             ctx.clip();
             ctx.drawImage(snap, 0, 0, W, H);
             ctx.restore();
-            ctx.strokeStyle = "rgba(242,240,235,0.35)";
+            ctx.strokeStyle = edge;
+            ctx.globalAlpha *= 0.35;
             ctx.lineWidth = 0.6;
             ctx.stroke();
             ctx.restore();
