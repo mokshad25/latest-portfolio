@@ -156,3 +156,7 @@
 
 .no-scrollbar::-webkit-scrollbar { display: none; }
 .no-scrollbar { scrollbar-width: none; }
+
+/* Hero: the HTML headline shows until the ASCII swarm draws it (recruiter mode, before load) */
+.hero-fallback { transition: opacity 0.4s var(--ease-out); }
+html[data-swarm="on"]:not([data-recruiter="on"]) .hero-fallback { opacity: 0; }

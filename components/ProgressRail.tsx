@@ -6,6 +6,8 @@ import { NAV_SECTIONS } from "@/lib/sections";
 /** Vertical progress rail on the right with section numerals. */
 export function ProgressRail() {
   const [active, setActive] = useState<string>("");
+  // hidden while the hero is on screen: until the first section reaches the middle of the screen
+  const [onHero, setOnHero] = useState(true);
   const fill = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -19,6 +21,8 @@ export function ProgressRail() {
       const max = document.documentElement.scrollHeight - innerHeight;
       if (fill.current) fill.current.style.transform = `scaleY(${max > 0 ? scrollY / max : 0})`;
       if (scrollY < innerHeight * 0.5) setActive("");
+      const first = els[0];
+      setOnHero(!!first && first.getBoundingClientRect().top > innerHeight * 0.5);
     };
     onScroll();
     addEventListener("scroll", onScroll, { passive: true });
@@ -29,7 +33,12 @@ export function ProgressRail() {
   }, []);
 
   return (
-    <nav aria-label="Section progress" data-iris-chrome className="fixed right-5 top-1/2 z-40 hidden -translate-y-1/2 xl:block">
+    <nav
+      aria-label="Section progress"
+      data-iris-chrome
+      aria-hidden={onHero || undefined}
+      className={`fixed right-5 top-1/2 z-40 hidden -translate-y-1/2 xl:block ${onHero ? "pointer-events-none invisible opacity-0" : ""}`}
+    >
       <div className="relative flex flex-col items-end gap-5 pr-4">
         <div aria-hidden className="absolute bottom-0 right-0 top-0 w-px bg-[var(--line)]">
           <div ref={fill} className="h-full w-full origin-top bg-[var(--text)]" style={{ transform: "scaleY(0)" }} />

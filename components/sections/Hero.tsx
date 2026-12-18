@@ -1,116 +1,63 @@
-import { portfolio } from "@/content/portfolio";
-import { Rich, SHOW_MARKS } from "@/lib/text";
-import { DitherImage } from "../DitherImage";
 import { Icon } from "../Icons";
 import { Magnetic } from "../Magnetic";
+import type { SocialIcon } from "@/content/types";
+
+const links: { icon: SocialIcon; label: string; url: string; external: boolean }[] = [
+  { icon: "github", label: "GitHub", url: "https://github.com/mokshad25", external: true },
+  { icon: "linkedin", label: "LinkedIn", url: "https://www.linkedin.com/in/mokshad-kanaujia/", external: true },
+  { icon: "email", label: "Email Mokshad", url: "mailto:mokshadkanaujia@gmail.com", external: false },
+];
 
 /**
- * Hero: text on seven columns, the dithered portrait in a cut panel on four,
- * a ruled strip of figures, socials and the round magnetic CTA beneath.
+ * Hero: one centred screen. The ASCII swarm draws the headline into the anchor box
+ * (tagline plus name); three icon links and the work button sit beneath it.
+ * The HTML lines inside the box show only while the swarm is not drawing.
  */
 export function Hero() {
-  const { meta, heroStats, socials } = portfolio;
   return (
     <section
       data-ascii="title"
       aria-labelledby="hero-title"
-      className="relative flex flex-col pt-[calc(var(--nav-h)+var(--space-xl))] md:pt-[calc(var(--nav-h)+var(--space-2xl))] lg:min-h-[100svh]"
+      className="relative flex min-h-[100svh] flex-col items-center justify-center bg-[var(--bg)] pb-[var(--space-lg)] pt-[var(--nav-h)]"
     >
-      <div data-ascii-box aria-hidden className="pointer-events-none absolute left-[var(--gutter)] top-[calc(var(--nav-h)+var(--space-xl))] h-[40svh] w-[calc(100%-2*var(--gutter))] opacity-35 md:w-[56%] lg:top-[calc(var(--nav-h)+var(--space-2xl))] lg:h-[56svh]" />
-      <div className="shell grid flex-1 grid-cols-1 items-center gap-x-[var(--gap-columns)] gap-y-[var(--space-xl)] md:grid-cols-12">
-        <div className="min-w-0 md:col-span-8 lg:col-span-7">
-          <p className="label inline-flex items-center gap-2 text-[var(--text-muted)]">
-            <span aria-hidden className="inline-block h-2 w-2 rounded-full bg-[var(--text)]" />
-            <Rich>{meta.label}</Rich>
-          </p>
-          <h1
-            id="hero-title"
-            className="mt-[var(--space-lg)] max-w-[14ch] text-[length:var(--text-display)] leading-[1.0] text-[var(--text)]"
-          >
-            {meta.headline.map((p, i) => (
-              <span key={i}>{p.text}</span>
-            ))}
-          </h1>
-          <p className="lead mt-[var(--space-lg)] max-w-[46ch] text-[var(--text-muted)]">
-            <Rich>{meta.subline}</Rich>
-          </p>
-          <div className="mt-[var(--space-xl)] flex flex-wrap items-center gap-3">
-            <Magnetic>
-              <a href="#projects" className="key key--primary">
-                <span data-magnetic-inner className="inline-block">View my work</span>
-              </a>
-            </Magnetic>
-          </div>
-        </div>
+      <h1 id="hero-title" className="sr-only">
+        Building AI that ships to real users. Mokshad Kanaujia.
+      </h1>
 
-        {/* Portrait: dithered, in a cut panel; the round CTA rides its lower edge */}
-        <div className="relative hidden min-w-0 md:col-span-4 md:col-start-9 md:block lg:-ml-8">
-          <div className="relative">
-            <div className="cut relative aspect-[4/5] w-full overflow-hidden">
-              <DitherImage
-                src={meta.portrait ?? "/media/portrait-placeholder.svg"}
-                alt={meta.portrait ? `Portrait of ${meta.name}` : "Portrait placeholder"}
-                style="ordered"
-                cell={3}
-                fit="contain"
-                priority
-              />
-              {!meta.portrait && SHOW_MARKS && (
-                <span className="tbd absolute left-3 top-3" title="Placeholder: set meta.portrait">
-                  TBD photo
-                </span>
-              )}
-            </div>
-          </div>
+      <div data-ascii-box className="relative h-[60svh] w-[min(1200px,92vw)] md:h-[52svh]">
+        <div aria-hidden className="hero-fallback absolute inset-0 flex flex-col items-center justify-center text-center">
+          <p className="display m-0 text-[length:var(--text-display)] uppercase leading-[0.98] text-[var(--text)]">
+            Building AI that
+            <br />
+            ships to real users
+          </p>
+          <p className="display m-0 mt-[0.6em] text-[calc(var(--text-display)*0.45)] uppercase leading-none text-[var(--text-muted)]">
+            Mokshad Kanaujia
+          </p>
         </div>
       </div>
 
-      {/* Strip: figures · socials · round CTA */}
-      <div className="shell mt-[var(--space-2xl)] pb-[var(--space-lg)] lg:mt-[var(--space-lg)]">
-        <div className="grid grid-cols-1 items-end gap-[var(--space-xl)] border-t border-[var(--line)] pt-[var(--space-lg)] lg:grid-cols-12 lg:gap-x-[var(--gap-columns)]">
-          <dl className="grid min-w-0 grid-cols-3 lg:col-span-7">
-            {heroStats.slice(0, 3).map((s, i) => (
-              <div
-                key={s.label}
-                className={`flex min-w-0 flex-col-reverse justify-end gap-1 pr-3 sm:pr-6 ${i > 0 ? "border-l border-[var(--line)] pl-3 sm:pl-6" : ""}`}
-              >
-                <dt className="label text-[var(--text-muted)]">
-                  <Rich>{s.label}</Rich>
-                </dt>
-                <dd className="display m-0 text-[length:var(--text-2xl)] text-[var(--text)] sm:text-[length:var(--text-3xl)]">{s.value}</dd>
-              </div>
-            ))}
-          </dl>
-          <div className="flex items-center justify-between gap-6 lg:col-span-4 lg:col-start-9">
-            <div className="flex items-center gap-1">
-              <ul className="flex items-center gap-1">
-                {socials.map((s) => (
-                  <li key={s.label}>
-                    <Magnetic strength={8} radius={50}>
-                      <a
-                        href={s.url}
-                        target={s.icon === "email" ? undefined : "_blank"}
-                        rel="noopener"
-                        aria-label={s.label}
-                        className="grid h-11 w-11 place-items-center rounded-[var(--radius-input)] text-[var(--text-muted)] transition-colors duration-[var(--dur-short)] hover:bg-[var(--surface)] hover:text-[var(--text)]"
-                      >
-                        <Icon name={s.icon} />
-                      </a>
-                    </Magnetic>
-                  </li>
-                ))}
-              </ul>
-            </div>
-            <Magnetic strength={14} radius={100}>
-              <a
-                href="#contact"
-                className="display grid h-[104px] w-[104px] shrink-0 place-items-center rounded-full bg-[var(--invert-bg)] text-center text-[length:var(--text-md)] text-[var(--invert-text)] transition-transform duration-[var(--dur-short)] ease-[var(--ease-out)] active:scale-[0.97] lg:-mt-[120px] lg:h-[128px] lg:w-[128px] lg:text-[length:var(--text-lg)]"
-              >
-                <span data-magnetic-inner className="inline-block">{meta.ctaRound}</span>
-              </a>
-            </Magnetic>
-          </div>
-        </div>
+      <ul className="mt-8 flex items-center gap-6">
+        {links.map((l) => (
+          <li key={l.icon}>
+            <a
+              href={l.url}
+              aria-label={l.label}
+              {...(l.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+              className="grid h-11 w-11 place-items-center rounded-[var(--radius-input)] text-[var(--text-muted)] transition-colors duration-[var(--dur-short)] hover:text-[var(--text)]"
+            >
+              <Icon name={l.icon} className="h-6 w-6" />
+            </a>
+          </li>
+        ))}
+      </ul>
+
+      <div className="mt-6">
+        <Magnetic>
+          <a href="#projects" className="key key--primary">
+            <span data-magnetic-inner className="inline-block">View my work</span>
+          </a>
+        </Magnetic>
       </div>
     </section>
   );

@@ -52,6 +52,71 @@ function words(g: G, w: number, h: number, lines: string[], sans: string) {
   lines.forEach((l, i) => g.fillText(l, w / 2, h / 2 + (i - (lines.length - 1) / 2) * s * 0.98));
 }
 
+type Group = { lines: string[]; scale: number };
+
+const LEAD = 1.06;
+
+const tallOf = (groups: Group[], gap: number) =>
+  groups.reduce((a, gr) => a + gr.lines.length * gr.scale * LEAD, 0) + gap * (groups.length - 1);
+
+/** Size that fits every group's lines (each at its own scale) into the box, with a gap between groups. */
+function stackSize(g: G, w: number, h: number, groups: Group[], sans: string, gap: number) {
+  g.font = `700 100px ${sans}`;
+  const m = Math.max(...groups.flatMap((gr) => gr.lines.map((l) => (g.measureText(l).width * gr.scale) / 100)));
+  return Math.min((w * 0.98) / m, (h * 0.92) / tallOf(groups, gap));
+}
+
+function stack(g: G, w: number, h: number, groups: Group[], sans: string, gap: number) {
+  const s = stackSize(g, w, h, groups, sans, gap);
+  g.textAlign = "center";
+  g.textBaseline = "middle";
+  let y = h / 2 - (tallOf(groups, gap) * s) / 2;
+  groups.forEach((gr, k) => {
+    const lh = gr.scale * s * LEAD;
+    g.font = `700 ${gr.scale * s}px ${sans}`;
+    gr.lines.forEach((l) => {
+      g.fillText(l, w / 2, y + lh / 2);
+      y += lh;
+    });
+    if (k < groups.length - 1) y += gap * s;
+  });
+}
+
+/**
+ * The hero: the tagline large, the name beneath it at about 45% of its size. The name never drops below
+ * five cell rows of capital height (any less and the glyph texture eats the letters), which can lift it
+ * above 45% on narrow screens. Wraps to more lines on narrow boxes; keeps the layout with the largest letters.
+ */
+function hero(g: G, w: number, h: number, sans: string, CH: number) {
+  g.font = `700 100px ${sans}`;
+  const cap = g.measureText("M").actualBoundingBoxAscent / 100 || 0.7;
+  const gap = 0.32;
+  const wide = w >= 640;
+  const tags = wide ? [["BUILDING AI THAT", "SHIPS TO REAL USERS"]] : [
+        ["BUILDING AI", "THAT SHIPS", "TO REAL USERS"],
+        ["BUILDING", "AI THAT", "SHIPS TO", "REAL USERS"],
+        ["BUILDING", "AI THAT", "SHIPS TO", "REAL", "USERS"],
+      ];
+  const names = wide ? [["MOKSHAD KANAUJIA"]] : [["MOKSHAD KANAUJIA"], ["MOKSHAD", "KANAUJIA"]];
+  let best: Group[] = [], bs = 0;
+  for (const t of tags)
+    for (const n of names) {
+      let k = 0.45, s = 0;
+      for (let i = 0; i < 6; i++) {
+        s = stackSize(g, w, h, [{ lines: t, scale: 1 }, { lines: n, scale: k }], sans, gap);
+        k = Math.min(1, Math.max(0.45, (5 * CH) / (cap * s)));
+      }
+      const gs = [{ lines: t, scale: 1 }, { lines: n, scale: k }];
+      s = stackSize(g, w, h, gs, sans, gap);
+      // judge a layout by its smallest letters: the name's
+      if (s * k > bs + 0.5) {
+        bs = s * k;
+        best = gs;
+      }
+    }
+  stack(g, w, h, best, sans, gap);
+}
+
 export type ShapeKind = "title" | "projects" | "more" | "contact" | "computer" | "graph" | "portrait";
 
 /** Context the prototype read from globals: the word font and the cell height. */
@@ -59,7 +124,7 @@ export type ShapeEnv = { sans: string; CH: number };
 
 export const SH: Record<ShapeKind, (g: G, w: number, h: number, env: ShapeEnv) => void> = {
   title(g, w, h, e) {
-    words(g, w, h, ["MOKSHAD", "KANAUJIA"], e.sans);
+    hero(g, w, h, e.sans, e.CH);
   },
   projects(g, w, h, e) {
     words(g, w, h, ["PROJECTS"], e.sans);
