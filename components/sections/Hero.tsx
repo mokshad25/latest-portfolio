@@ -12,9 +12,11 @@ export function Hero() {
   const { meta, heroStats, socials } = portfolio;
   return (
     <section
+      data-ascii="title"
       aria-labelledby="hero-title"
       className="relative flex flex-col pt-[calc(var(--nav-h)+var(--space-xl))] md:pt-[calc(var(--nav-h)+var(--space-2xl))] lg:min-h-[100svh]"
     >
+      <div data-ascii-box aria-hidden className="pointer-events-none absolute left-[var(--gutter)] top-[calc(var(--nav-h)+var(--space-xl))] h-[40svh] w-[calc(100%-2*var(--gutter))] opacity-35 md:w-[56%] lg:top-[calc(var(--nav-h)+var(--space-2xl))] lg:h-[56svh]" />
       <div className="shell grid flex-1 grid-cols-1 items-center gap-x-[var(--gap-columns)] gap-y-[var(--space-xl)] md:grid-cols-12">
         <div className="min-w-0 md:col-span-8 lg:col-span-7">
           <p className="label inline-flex items-center gap-2.5 text-[var(--text-muted)]">

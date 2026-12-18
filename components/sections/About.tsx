@@ -8,7 +8,8 @@ export function About() {
   const { about, meta } = portfolio;
   const photo = about.photo ?? meta.portrait ?? "/media/portrait-placeholder.svg";
   return (
-    <section id="about" aria-labelledby="about-title" className="relative pt-[var(--section-gap)]">
+    <section data-ascii="portrait" id="about" aria-labelledby="about-title" className="relative pt-[var(--section-gap)]">
+      <div data-ascii-box aria-hidden className="pointer-events-none absolute left-[var(--gutter)] right-[var(--gutter)] top-[calc(var(--section-gap)+var(--space-lg))] h-[10rem] opacity-35 md:left-auto md:right-[max(var(--gutter),calc(50%-720px+var(--gutter)))] md:top-[calc(var(--section-gap)+3.5rem)] md:h-[18rem] md:w-[34%]" />
       <div className="shell">
         <SectionHeader id="about" kicker="About" title={<>One engineer, <span>four</span> ways.</>} />
         <div className="grid grid-cols-1 gap-x-[var(--gap-columns)] gap-y-[var(--space-2xl)] md:grid-cols-12">
