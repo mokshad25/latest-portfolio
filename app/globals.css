@@ -80,6 +80,30 @@ html.lenis, html.lenis body { height: auto; }
   .cut { border-radius: var(--cut-l) 4px var(--cut-l) 4px; corner-shape: bevel round bevel round; }
 }
 
+/* Segmented control: options on a sunken tray, the chosen one inverted */
+.seg {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: var(--space-3xs);
+  padding: var(--space-2xs);
+  border: var(--rule-hair) solid var(--line);
+  border-radius: calc(var(--radius-input) + var(--space-2xs));
+  background: var(--surface-2);
+}
+.seg > button {
+  min-height: 40px;
+  padding: 0 var(--space-sm);
+  border-radius: 4px;
+  font-family: var(--font-display), ui-sans-serif, system-ui, sans-serif;
+  font-weight: 500;
+  font-size: var(--text-sm);
+  color: var(--text-muted);
+  transition: color var(--dur-short) var(--ease-out), background-color var(--dur-short) var(--ease-out);
+}
+.seg > button:hover { color: var(--text); background: var(--surface); }
+.seg > button[aria-pressed="true"],
+.seg > button[aria-selected="true"] { background: var(--invert-bg); color: var(--invert-text); }
+
 /* Text link with a hairline underline that firms on hover */
 .link {
   text-decoration: underline;
@@ -95,13 +119,13 @@ html.lenis, html.lenis body { height: auto; }
   font-family: var(--font-body), ui-sans-serif, system-ui, sans-serif;
   font-weight: 500;
   font-size: max(12px, 0.7em);
-  line-height: 1.35;
+  line-height: 1;
   border: 1px dashed var(--text-faint);
   color: var(--text-muted);
-  padding: 0 0.4em;
+  padding: var(--space-2xs) var(--space-xs);
   border-radius: 4px;
   white-space: nowrap;
-  vertical-align: 0.12em;
+  vertical-align: 0.08em;
   font-style: normal;
   letter-spacing: 0;
 }

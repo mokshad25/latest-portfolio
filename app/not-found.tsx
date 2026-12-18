@@ -2,17 +2,19 @@ import Link from "next/link";
 
 export default function NotFound() {
   return (
-    <section className="flex min-h-[80svh] flex-col items-start justify-center px-5 pt-24 sm:px-8">
-      <p className="label text-[var(--text-faint)]">Error 404 — no signal</p>
-      <h1 className="display mt-4 text-[clamp(3rem,10vw,10rem)]">
-        Just <em className="text-[var(--text-muted)]">noise</em> here.
-      </h1>
-      <pre aria-hidden className="mt-6 font-[family-name:var(--font-mono)] text-[12px] leading-4 text-[var(--text-faint)]">
-        {`.:-=+*#%@  4 0 4  @%#*+=-:.`}
-      </pre>
-      <Link href="/" className="label mt-10 bg-[var(--invert-bg)] px-5 py-3 text-[var(--invert-text)]">
-        ← Back to the signal
-      </Link>
+    <section className="flex min-h-[80svh] flex-col justify-center pt-[var(--nav-h)]">
+      <div className="shell">
+        <h1 className="text-[length:var(--text-display)]">
+          Just <span>noise</span> here.
+        </h1>
+        <p className="label mt-[var(--space-md)] text-[var(--text-muted)]">Error 404 — no signal</p>
+        <pre aria-hidden className="mt-[var(--space-lg)] font-[family-name:var(--font-mono)] text-[12px] leading-4 text-[var(--text-faint)]">
+          {`.:-=+*#%@  4 0 4  @%#*+=-:.`}
+        </pre>
+        <Link href="/" className="key key--primary mt-[var(--space-xl)]">
+          Back to the signal
+        </Link>
+      </div>
     </section>
   );
 }

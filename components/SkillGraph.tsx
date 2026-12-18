@@ -43,7 +43,7 @@ export function SkillGraph({ groups, projects }: { groups: SkillGroup[]; project
     const ctx = canvas.getContext("2d")!;
     const dpr = Math.min(devicePixelRatio || 1, 2);
     let W = 0, H = 0;
-    const colors = { text: cssVar("--text"), muted: cssVar("--text-muted"), faint: cssVar("--text-faint"), line: cssVar("--line"), bg: cssVar("--bg") };
+    const colors = { text: cssVar("--text"), muted: cssVar("--text-muted"), faint: cssVar("--text-faint"), line: cssVar("--line"), bg: cssVar("--surface") };
     const mono = cssVar("--font-mono");
     const nodes = data.nodes.map((n) => ({ ...n }));
     const links = data.links.map((l) => ({ ...l }));
@@ -232,19 +232,16 @@ export function SkillGraph({ groups, projects }: { groups: SkillGroup[]; project
   const cats = ["All", ...groups.filter((g) => g.items.some((i) => i.projects?.length)).map((g) => g.category)];
 
   return (
-    <div className="mt-16 hidden md:block">
-      <div className="mb-4 flex flex-wrap items-center justify-between gap-4">
-        <p className="label text-[var(--text-faint)]">Skill graph — hover a skill, drag nodes, click a project</p>
-        <div role="group" aria-label="Filter graph by category" className="flex flex-wrap gap-2">
+    <div className="hidden md:block">
+      <div className="mb-[var(--space-md)] flex flex-wrap items-center justify-between gap-4">
+        <p className="label text-[var(--text-muted)]">Skill graph — hover a skill, drag nodes, click a project</p>
+        <div role="group" aria-label="Filter graph by category" className="seg">
           {cats.map((c) => (
             <button
               key={c}
               type="button"
               aria-pressed={cat === c}
               onClick={() => setCat(c)}
-              className={`label border px-2.5 py-1.5 transition-colors ${
-                cat === c ? "border-[var(--text)] bg-[var(--invert-bg)] text-[var(--invert-text)]" : "border-[var(--line)] text-[var(--text-muted)] hover:text-[var(--text)]"
-              }`}
             >
               {c}
             </button>
@@ -256,7 +253,7 @@ export function SkillGraph({ groups, projects }: { groups: SkillGroup[]; project
         data-cursor="drag"
         role="img"
         aria-label="Graph linking skills to the projects that use them. The same information is available in the skill cards above."
-        className="h-[560px] w-full touch-none border border-[var(--line)]"
+        className="h-[600px] w-full touch-none rounded-[var(--radius-card)] border border-[var(--line)] bg-[var(--surface)]"
       />
     </div>
   );

@@ -39,7 +39,7 @@ export function ProgressRail() {
             key={s.id}
             href={`#${s.id}`}
             aria-current={active === s.id ? "true" : undefined}
-            className={`label transition-colors ${active === s.id ? "text-[var(--text)]" : "text-[var(--text-faint)] hover:text-[var(--text-muted)]"}`}
+            className={`label rounded-[4px] px-1.5 py-0.5 transition-colors ${active === s.id ? "text-[var(--text)]" : "text-[var(--text-faint)] hover:text-[var(--text)]"}`}
           >
             <span className="sr-only">{s.label} — </span>
             {s.numeral}
