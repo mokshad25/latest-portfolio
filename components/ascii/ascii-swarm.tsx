@@ -3,7 +3,9 @@
 import { useEffect, useRef, useState } from "react";
 import { useSite } from "@/components/SiteProvider";
 import { asciiMono, asciiSans } from "./fonts";
-import { hash, noise, SH, TONAL, type ShapeKind } from "./shapes";
+import { hash, noise, SH, TAU, TONAL, type ShapeKind } from "./shapes";
+import { mix } from "./colors";
+import { ring, RING_BAND, ringFresh } from "./ring-link";
 
 /**
  * ASCII swarm: one fixed canvas of grid-aligned characters that travel between one shape per section.
@@ -13,6 +15,10 @@ import { hash, noise, SH, TONAL, type ShapeKind } from "./shapes";
  * and whose computed opacity is the shape's strength (lets a box fall back to 35% where it must overlap copy).
  * The canvas sits over the page with a lighten (dark) / darken (light) blend, so it can never cover text.
  * Particles live in their section's local coordinates: they scroll with the page, and only travel on a switch.
+ *
+ * The hero's ASCII ring (components/hero/ascii-hero.tsx, shared through ring-link) is where the swarm comes from:
+ * leaving the hero, the particles start on the ring's cells and fly to the first shape while the hero's ring fades;
+ * coming back, they fly onto the ring and hand it back.
  */
 
 const RAMP = " .:-+x*#%@";
@@ -22,17 +28,6 @@ const CELL = 8;
 type Pt = [x: number, y: number, w: number];
 type Shape = { el: HTMLElement; box: HTMLElement; kind: ShapeKind; pts: Pt[]; w: number; h: number; alpha: number };
 
-const hex = (s: string) => {
-  const m = s.trim().match(/^#([0-9a-f]{3}|[0-9a-f]{6})$/i);
-  if (!m) return null;
-  const v = m[1].length === 3 ? m[1].replace(/./g, (c) => c + c) : m[1];
-  return [0, 2, 4].map((i) => parseInt(v.slice(i, i + 2), 16));
-};
-const mix = (a: string, b: string) => {
-  const x = hex(a), y = hex(b);
-  if (!x || !y) return a;
-  return `rgb(${x.map((v, i) => Math.round((v + y[i]) / 2)).join(",")})`;
-};
 
 export function AsciiSwarm({ portrait }: { portrait?: string }) {
   const { recruiter, reducedMotion } = useSite();
@@ -63,6 +58,8 @@ export function AsciiSwarm({ portrait }: { portrait?: string }) {
     let fs = new Int16Array(0), nts = fs, ts = fs;
     let active = -2, mx = -9999, my = -9999, last = performance.now() / 1000;
     let sweepAt = -1, started = false, raf = 0, alive = true;
+    // ring handoff: whether the swarm holds the ring (claim target), and when it started flying back onto it
+    let claimTo = 0, returnAt = -1;
     const ox: number[] = [], oy: number[] = [];
 
     const sample = (el: HTMLElement): Shape | null => {
@@ -70,7 +67,7 @@ export function AsciiSwarm({ portrait }: { portrait?: string }) {
       // the first box inside this section that does not belong to a nested shape section
       const own = [...el.querySelectorAll<HTMLElement>("[data-ascii-box]")].find((b) => b.closest("[data-ascii]") === el);
       if (!own || !SH[kind]) return null;
-      // layout size, not the rect: the hero box sits inside the iris view, which is scaled until it opens
+      // layout size, not the rect: a box can sit inside a scaled or transformed parent
       const bw = Math.max(1, own.offsetWidth | 0), bh = Math.max(1, own.offsetHeight | 0);
       const c = document.createElement("canvas");
       c.width = bw;
@@ -138,8 +135,7 @@ export function AsciiSwarm({ portrait }: { portrait?: string }) {
         const r = shapes[k].box.getBoundingClientRect();
         const d = r.top + r.height / 2 - H / 2;
         ox[k] = r.left;
-        // the hero sits right above its links: no drift there, or glyphs would land on them
-        oy[k] = r.top + (RM || shapes[k].kind === "title" ? 0 : Math.max(-40, Math.min(40, -d * 0.35)));
+        oy[k] = r.top + (RM ? 0 : Math.max(-40, Math.min(40, -d * 0.35)));
       }
     };
     const OX = (k: number) => (k < 0 ? 0 : ox[k]);
@@ -261,19 +257,46 @@ export function AsciiSwarm({ portrait }: { portrait?: string }) {
       rebuild();
     };
 
-    const irisOpen = () => {
-      const iris = document.querySelector<HTMLElement>("[data-iris]");
-      return !iris || iris.dataset.arrived === "true";
+    // a point on the hero's ring band for particle i (viewport px): spread round it by index, across it by hash
+    const ringPt = (i: number): [number, number] => {
+      const a = (i / Math.max(1, N)) * TAU;
+      const off = (hash(i * 1.31, 7.17) - 0.5) * RING_BAND * 1.2;
+      return [ring.gx + Math.cos(a) * (ring.rx + off), ring.gy + Math.sin(a) * (ring.ry + off)];
+    };
+    // leaving the hero: every particle starts on the ring, held in place until its flight begins
+    const seedFromRing = () => {
+      for (let i = 0; i < N; i++) {
+        const [x, y] = ringPt(i);
+        px[i] = tx[i] = x;
+        py[i] = ty[i] = y;
+        vx[i] = vy[i] = 0;
+        fs[i] = ts[i] = -1;
+        tw[i] = 0.3;
+        has[i] = 1;
+        vis[i] = Math.min(1, ring.on);
+      }
+    };
+    // back to the hero: fly onto the ring (targets follow it each frame), then fade as the ring takes over
+    const returnToRing = (now: number) => {
+      for (let i = 0; i < N; i++) {
+        const [x, y] = ringPt(i);
+        ntx[i] = x;
+        nty[i] = y;
+        ntw[i] = 0.3;
+        nhas[i] = vis[i] > 0.02 ? 1 : 0;
+        nts[i] = -1;
+        go[i] = now + Math.random() * 0.2;
+      }
+      returnAt = now;
     };
 
     // the last shape section in page order that contains the viewport centre: a nested one (More inside
-    // Projects) or one sliding over a pinned one (Experience over the hero) wins. None = the swarm fades out.
+    // Projects) wins. None = the swarm fades out.
     const pick = () => {
       const c = H / 2;
       let best = -1;
       for (let k = 0; k < shapes.length; k++) {
         const s = shapes[k];
-        if (s.kind === "title" && !irisOpen()) continue;
         const r = s.el.getBoundingClientRect();
         if (r.top <= c && r.bottom >= c) best = k;
       }
@@ -286,16 +309,48 @@ export function AsciiSwarm({ portrait }: { portrait?: string }) {
       last = now;
       const best = pick();
       if (best !== active) {
-        const first = !started && best >= 0;
-        retarget(best, first || RM);
-        if (first) {
+        const fromHero = best >= 0 && (active === -1 || !started) && !RM && ringFresh(now);
+        if (fromHero) {
+          // already flying back onto the ring: just turn round; otherwise start from the ring's cells
+          if (returnAt < 0) seedFromRing();
+          returnAt = -1;
+          retarget(best, false);
           started = true;
-          if (!RM) sweepAt = now;
+          claimTo = 1;
+        } else if (best < 0 && active >= 0 && !RM && ringFresh(now)) {
+          returnToRing(now);
+        } else {
+          const first = !started && best >= 0;
+          retarget(best, first || RM);
+          if (first) {
+            started = true;
+            if (!RM) sweepAt = now;
+          }
+          returnAt = -1;
+          if (best < 0) claimTo = 0;
         }
-        // the hero's HTML fallback lines step aside once the swarm draws its shape
-        if (best >= 0 && shapes[best].kind === "title") root.dataset.swarm = "on";
         active = best;
       }
+      if (returnAt >= 0) {
+        // the ring moves with the page: keep the targets on it; hand over once landed (or after 0.9s)
+        if (ringFresh(now)) {
+          for (let i = 0; i < N; i++)
+            if (ts[i] < 0 && has[i]) {
+              const [x, y] = ringPt(i);
+              tx[i] = x;
+              ty[i] = y;
+            }
+        }
+        if (now - returnAt > 0.9 || !ringFresh(now)) {
+          for (let i = 0; i < N; i++) {
+            has[i] = nhas[i] = 0;
+            go[i] = 0;
+          }
+          claimTo = 0;
+          returnAt = -1;
+        }
+      }
+      ring.claim += (claimTo - ring.claim) * Math.min(1, dt * 6);
       offsets();
       let sweep = 1e9;
       if (sweepAt >= 0) {
@@ -439,7 +494,7 @@ export function AsciiSwarm({ portrait }: { portrait?: string }) {
 
     return () => {
       alive = false;
-      delete root.dataset.swarm;
+      ring.claim = 0;
       cancelAnimationFrame(raf);
       clearTimeout(rt);
       clearTimeout(roT);
