@@ -277,7 +277,7 @@ export const portfolio: Portfolio = {
       items: [
         { name: "PyTorch", level: "daily", projects: ["ai-detector"] },
         { name: "TensorFlow", level: "familiar", projects: ["fakeshield"] },
-        { name: "Transformers (BERT)", level: "daily", projects: ["ai-detector"] },
+        { name: "Transformers (BERT)", short: "Transformers", level: "daily", projects: ["ai-detector"] },
         { name: "scikit-learn", level: "daily", projects: ["focuslens", "ai-detector", "tremor"] },
         { name: "OpenCV", level: "daily", projects: ["driver-mirror-ai"] },
         { name: "MediaPipe", level: "daily", projects: ["driver-mirror-ai"] },
@@ -310,7 +310,7 @@ export const portfolio: Portfolio = {
       items: [
         { name: "React", level: "daily", projects: ["ai-detector", "securecorp-dashboard", "ai-study-planner", "netarchitect"] },
         { name: "Next.js", level: "daily", projects: ["job-platform", "club-blog"] },
-        { name: "Tailwind CSS", level: "daily", projects: ["job-platform", "ai-study-planner"] },
+        { name: "Tailwind CSS", short: "Tailwind", level: "daily", projects: ["job-platform", "ai-study-planner"] },
         { name: "Streamlit", level: "familiar", projects: ["focuslens"] },
       ],
     },
@@ -329,10 +329,10 @@ export const portfolio: Portfolio = {
       category: "Security",
       items: [
         { name: "Kali Linux", level: "familiar" },
-        { name: "Role-based access", level: "daily", projects: ["securecorp-dashboard", "job-platform", "club-blog"] },
-        { name: "Auth & hashing", level: "daily", projects: ["securecorp-dashboard"] },
-        { name: "Network security", level: "familiar", projects: ["netarchitect"] },
-        { name: "Ethical hacking", level: "familiar", projects: ["fakeshield"] },
+        { name: "Role-based access", short: "RBAC", level: "daily", projects: ["securecorp-dashboard", "job-platform", "club-blog"] },
+        { name: "Auth & hashing", short: "Auth", level: "daily", projects: ["securecorp-dashboard"] },
+        { name: "Network security", short: "NetSec", level: "familiar", projects: ["netarchitect"] },
+        { name: "Ethical hacking", short: "Hacking", level: "familiar", projects: ["fakeshield"] },
       ],
     },
     {
@@ -342,7 +342,7 @@ export const portfolio: Portfolio = {
         { name: "GitHub", level: "daily" },
         { name: "Linux", level: "daily", projects: ["tremor"] },
         { name: "Vercel", level: "daily", projects: ["job-platform", "netarchitect"] },
-        { name: "Google Colab", level: "familiar", projects: ["ai-detector"] },
+        { name: "Google Colab", short: "Colab", level: "familiar", projects: ["ai-detector"] },
       ],
     },
   ],
