@@ -276,9 +276,9 @@ export const portfolio: Portfolio = {
       category: "AI / ML",
       items: [
         { name: "PyTorch", level: "daily", projects: ["ai-detector"] },
-        { name: "TensorFlow", level: "familiar" },
+        { name: "TensorFlow", level: "familiar", projects: ["fakeshield"] },
         { name: "Transformers (BERT)", level: "daily", projects: ["ai-detector"] },
-        { name: "scikit-learn", level: "daily", projects: ["focuslens", "ai-detector"] },
+        { name: "scikit-learn", level: "daily", projects: ["focuslens", "ai-detector", "tremor"] },
         { name: "OpenCV", level: "daily", projects: ["driver-mirror-ai"] },
         { name: "MediaPipe", level: "daily", projects: ["driver-mirror-ai"] },
         { name: "LLMs & SLMs", level: "daily", projects: ["stockguard", "ai-study-planner"] },
@@ -287,18 +287,18 @@ export const portfolio: Portfolio = {
     {
       category: "Languages",
       items: [
-        { name: "Python", level: "daily", projects: ["ai-detector", "driver-mirror-ai", "focuslens", "ai-study-planner"] },
+        { name: "Python", level: "daily", projects: ["ai-detector", "driver-mirror-ai", "focuslens", "ai-study-planner", "stockguard", "tremor", "fakeshield"] },
         { name: "C", level: "familiar" },
-        { name: "TypeScript", level: "daily", projects: ["job-platform"] },
-        { name: "JavaScript", level: "daily", projects: ["securecorp-dashboard", "club-blog"] },
-        { name: "SQL", level: "daily", projects: ["securecorp-dashboard", "focuslens"] },
+        { name: "TypeScript", level: "daily", projects: ["job-platform", "netarchitect"] },
+        { name: "JavaScript", level: "daily", projects: ["securecorp-dashboard", "club-blog", "fakeshield"] },
+        { name: "SQL", level: "daily", projects: ["securecorp-dashboard", "focuslens", "stockguard"] },
         { name: "Go", level: "familiar", projects: ["tremor"] },
       ],
     },
     {
       category: "Backend",
       items: [
-        { name: "FastAPI", level: "daily", projects: ["ai-detector", "ai-study-planner"] },
+        { name: "FastAPI", level: "daily", projects: ["ai-detector", "ai-study-planner", "stockguard"] },
         { name: "Flask", level: "daily", projects: ["driver-mirror-ai"] },
         { name: "Node.js", level: "daily", projects: ["securecorp-dashboard"] },
         { name: "Express", level: "familiar", projects: ["securecorp-dashboard"] },
@@ -308,7 +308,7 @@ export const portfolio: Portfolio = {
     {
       category: "Frontend",
       items: [
-        { name: "React", level: "daily", projects: ["ai-detector", "securecorp-dashboard", "ai-study-planner"] },
+        { name: "React", level: "daily", projects: ["ai-detector", "securecorp-dashboard", "ai-study-planner", "netarchitect"] },
         { name: "Next.js", level: "daily", projects: ["job-platform", "club-blog"] },
         { name: "Tailwind CSS", level: "daily", projects: ["job-platform", "ai-study-planner"] },
         { name: "Streamlit", level: "familiar", projects: ["focuslens"] },
@@ -320,9 +320,9 @@ export const portfolio: Portfolio = {
         { name: "MySQL", level: "familiar", projects: ["securecorp-dashboard"] },
         { name: "MongoDB", level: "familiar", projects: ["club-blog"] },
         { name: "SQLite", level: "daily", projects: ["driver-mirror-ai", "focuslens"] },
-        { name: "Supabase", level: "familiar", projects: ["job-platform"] },
+        { name: "Supabase", level: "familiar", projects: ["job-platform", "stockguard"] },
         { name: "Pandas", level: "daily", projects: ["focuslens", "ai-detector"] },
-        { name: "NumPy", level: "daily", projects: ["ai-detector"] },
+        { name: "NumPy", level: "daily", projects: ["ai-detector", "driver-mirror-ai"] },
       ],
     },
     {
@@ -338,10 +338,10 @@ export const portfolio: Portfolio = {
     {
       category: "Tools",
       items: [
-        { name: "Git", level: "daily" },
+        { name: "Git", level: "daily", projects: ["job-platform", "club-blog"] },
         { name: "GitHub", level: "daily" },
-        { name: "Linux", level: "daily" },
-        { name: "Vercel", level: "daily", projects: ["job-platform"] },
+        { name: "Linux", level: "daily", projects: ["tremor"] },
+        { name: "Vercel", level: "daily", projects: ["job-platform", "netarchitect"] },
         { name: "Google Colab", level: "familiar", projects: ["ai-detector"] },
       ],
     },
