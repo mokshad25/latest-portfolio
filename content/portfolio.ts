@@ -367,12 +367,6 @@ export const portfolio: Portfolio = {
       { label: "Learning", value: "[TBD]" },
       { label: "Reading", value: "[TBD]" },
     ],
-    facets: [
-      { style: "ordered", label: "AI", text: "Models that run where users are: on-device, in real time, with honest probabilities instead of false certainty." },
-      { style: "halftone", label: "Backend", text: "The API, database and queue behind the model. A demo is a notebook; a product has a backend." },
-      { style: "stipple", label: "Security", text: "Cybersecurity training means asking where a system breaks (auth, access levels, logs) before it ships." },
-      { style: "glyph", label: "Design", text: "An interface people enjoy using. Six-plus sites designed and built end to end at EvoDoc." },
-    ],
   },
 
   achievements: [

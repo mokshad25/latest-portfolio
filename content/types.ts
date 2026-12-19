@@ -102,19 +102,11 @@ export interface SkillGroup {
   items: SkillItem[];
 }
 
-export interface AboutFacet {
-  style: DitherStyle;
-  label: string; // e.g. "AI"
-  text: string;
-}
-
 export interface About {
   photo?: string;
   paragraphs: string[];
   facts: { label: string; value: string }[];
   currently?: { label: string; value: string }[];
-  /** "One engineer, four ways" — one dither style per side of him */
-  facets: AboutFacet[];
 }
 
 export interface Achievement {
