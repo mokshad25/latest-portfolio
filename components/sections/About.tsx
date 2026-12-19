@@ -1,12 +1,11 @@
 import { portfolio } from "@/content/portfolio";
 import { keep, Rich } from "@/lib/text";
-import { AboutFacets } from "../AboutFacets";
+import { AsciiPortrait } from "../AsciiPortrait";
 import { Reveal } from "../Reveal";
 import { SectionHeader } from "../SectionHeader";
 
 export function About() {
   const { about, meta } = portfolio;
-  const photo = about.photo ?? meta.portrait ?? "/media/portrait-placeholder.svg";
   return (
     <section data-ascii="portrait" id="about" aria-labelledby="about-title" className="relative pt-[var(--section-gap)]">
       <div data-ascii-box aria-hidden className="pointer-events-none absolute left-[var(--gutter)] right-[var(--gutter)] top-[calc(var(--section-gap)+var(--space-lg))] h-[10rem] opacity-35 md:left-auto md:right-[max(var(--gutter),calc(50%-720px+var(--gutter)))] md:top-[calc(var(--section-gap)+3.5rem)] md:h-[18rem] md:w-[34%]" />
@@ -14,7 +13,9 @@ export function About() {
         <SectionHeader id="about" kicker="About" title={<>One engineer, <span>four</span> ways</>} />
         <div className="grid grid-cols-1 gap-x-[var(--gap-columns)] gap-y-[var(--space-2xl)] md:grid-cols-12">
           <div className="min-w-0 md:col-span-5">
-            <AboutFacets facets={about.facets} photo={photo} alt={about.photo || meta.portrait ? `Portrait of ${meta.name}` : "Portrait placeholder"} />
+            <div className="cut relative aspect-[4/5] w-full max-w-[440px] overflow-hidden" style={{ background: "var(--charcoal-800)" }}>
+              <AsciiPortrait src="/about/portrait.jpg" alt={`Portrait of ${meta.name}`} />
+            </div>
           </div>
           <div className="min-w-0 md:col-span-7">
             <Reveal className="flex flex-col gap-[var(--space-md)] text-[length:var(--text-lead)] leading-[1.55]">
