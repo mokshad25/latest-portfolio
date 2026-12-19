@@ -20,8 +20,8 @@ const TAU = Math.PI * 2;
 const GAP = 1.4;
 const RAMP = ".:-+x*#%@";
 
-type Sk = { t: "s"; name: string; cat: string; links: Pj[]; w: number; ord: number; base: number; size: number; r: number; fa: number; lw: number };
-type Pj = { t: "p"; name: string; i: number; links: Sk[]; base: number; fa: number };
+type Sk = { t: "s"; name: string; full: string; cat: string; links: Pj[]; w: number; ord: number; base: number; size: number; r: number; fa: number; lw: number };
+type Pj = { t: "p"; name: string; full: string; i: number; links: Sk[]; base: number; fa: number };
 type Ed = { s: Sk; p: Pj; on: number };
 type Node = Sk | Pj;
 type Cat = { a0: number; a1: number; mid: number; a: number };
@@ -30,7 +30,7 @@ type IntroP = { a: number; r: number; edge?: Ed; t: number; sx: number; sy: numb
 
 function buildGraph(groups: SkillGroup[], projects: { slug: string; title: string }[]) {
   const S: Sk[] = [], E: Ed[] = [];
-  const P: Pj[] = projects.map((p, i) => ({ t: "p", name: p.title, i, links: [], base: 0, fa: 1 }));
+  const P: Pj[] = projects.map((p, i) => ({ t: "p", name: p.title, full: p.title, i, links: [], base: 0, fa: 1 }));
   const bySlug = Object.fromEntries(projects.map((p, i) => [p.slug, P[i]]));
   RING_ORDER.forEach((c) =>
     groups
@@ -39,7 +39,7 @@ function buildGraph(groups: SkillGroup[], projects: { slug: string; title: strin
         g.items.forEach((it) => {
           const ps = (it.projects ?? []).map((sl) => bySlug[sl]).filter(Boolean);
           if (!ps.length) return;
-          const s: Sk = { t: "s", name: it.name, cat: c, links: [], w: 0, ord: 0, base: 0, size: 15, r: 0, fa: 1, lw: 0 };
+          const s: Sk = { t: "s", name: it.short ?? it.name, full: it.name, cat: c, links: [], w: 0, ord: 0, base: 0, size: 15, r: 0, fa: 1, lw: 0 };
           S.push(s);
           ps.forEach((p) => {
             E.push({ s, p, on: 0 });
@@ -487,7 +487,7 @@ export function SkillRing({ groups, projects, mode }: { groups: SkillGroup[]; pr
       const cA = gA;
       if (focus) {
         g.fillStyle = col(255, cA);
-        const nm = focus.name;
+        const nm = focus.full;
         let fs = 28;
         g.font = DF(fs);
         while (g.measureText(nm).width > R0 * 1.45 && fs > 16) {

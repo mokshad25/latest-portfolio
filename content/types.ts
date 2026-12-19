@@ -93,6 +93,8 @@ export interface Project {
 export interface SkillItem {
   name: string;
   level?: "daily" | "familiar";
+  /** Shorter label for the skills ring (the full name is still shown in the Grid and on hover) */
+  short?: string;
   /** Project slugs that use this skill — drives the skill graph */
   projects?: string[];
 }
