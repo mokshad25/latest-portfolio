@@ -8,7 +8,6 @@ import { Skills } from "@/components/sections/Skills";
 import { About } from "@/components/sections/About";
 import { Achievements } from "@/components/sections/Achievements";
 import { Connect } from "@/components/sections/Connect";
-import { AsciiSwarm } from "@/components/ascii/ascii-swarm";
 import { AsciiField } from "@/components/ui/ascii-field";
 
 /** Section order is fixed by the spec (proof before story); visibility comes from `portfolio.sections`. */
@@ -17,7 +16,6 @@ export default function Home() {
   return (
     <>
       <ProgressRail />
-      <AsciiSwarm portrait={portfolio.about.photo ?? portfolio.meta.portrait} />
       <IrisScroll
         text="Big systems are just small decisions, made well."
         at={5}
