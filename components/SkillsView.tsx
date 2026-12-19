@@ -3,12 +3,12 @@
 import { useEffect, useState } from "react";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import type { SkillGroup } from "@/content/types";
-import { SkillGraph } from "./SkillGraph";
+import { RING_ORDER, SkillRing } from "./skills/SkillRing";
 import { SkillsPour } from "./SkillsPour";
 
 /**
- * Skills: the live graph is the main view (768px and up), with a Graph / Grid toggle.
- * Below 768px the graph can't be used, so the grid (with its pour) is always shown.
+ * Skills: the skills ring is the main view, with a Graph / Grid toggle and area filters.
+ * Under 600px it opens in the Grid view (the ring is still one click away).
  */
 export function SkillsView({
   groups,
@@ -20,34 +20,42 @@ export function SkillsView({
   titles: Record<string, string>;
 }) {
   const [view, setView] = useState<"graph" | "grid">("graph");
+  const [cat, setCat] = useState<string>("All");
 
-  // the grid was display:none while the graph showed: re-measure scroll triggers once it is back
+  // open in Grid on narrow screens (decided once, on mount)
+  useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- one-time viewport check after hydration
+    if (innerWidth < 600) setView("grid");
+  }, []);
+
+  // the grid was unmounted while the ring showed: re-measure scroll triggers once it is back
   useEffect(() => {
     const id = requestAnimationFrame(() => ScrollTrigger.refresh());
     return () => cancelAnimationFrame(id);
   }, [view]);
 
-  const toggle = (
-      <div role="group" aria-label="Skills view" className="seg hidden md:inline-flex">
-        <button type="button" aria-pressed={view === "graph"} onClick={() => setView("graph")}>
-          Graph
-        </button>
-        <button type="button" aria-pressed={view === "grid"} onClick={() => setView("grid")}>
-          Grid
-        </button>
-      </div>
-  );
+  const cats = ["All", ...RING_ORDER.filter((c) => groups.some((g) => g.category === c && g.items.some((i) => i.projects?.length)))];
 
   return (
     <div>
-      {view === "graph" ? (
-        <SkillGraph groups={groups} projects={projects} toolbar={toggle} />
-      ) : (
-        <div className="mb-[var(--space-md)] hidden md:block">{toggle}</div>
-      )}
-      <div className={view === "graph" ? "md:hidden" : ""}>
-        <SkillsPour groups={groups} titles={titles} />
+      <div className="mb-[var(--space-md)] flex flex-wrap items-center justify-between gap-4">
+        <div role="group" aria-label="Skills view" className="seg">
+          <button type="button" aria-pressed={view === "graph"} onClick={() => setView("graph")}>
+            Graph
+          </button>
+          <button type="button" aria-pressed={view === "grid"} onClick={() => setView("grid")}>
+            Grid
+          </button>
+        </div>
+        <div role="group" aria-label="Filter by area" className="seg" style={{ visibility: view === "graph" ? undefined : "hidden" }}>
+          {cats.map((c) => (
+            <button key={c} type="button" aria-pressed={cat === c} onClick={() => setCat(c)}>
+              {c}
+            </button>
+          ))}
+        </div>
       </div>
+      {view === "graph" ? <SkillRing groups={groups} projects={projects} mode={cat} /> : <SkillsPour groups={groups} titles={titles} />}
     </div>
   );
 }
