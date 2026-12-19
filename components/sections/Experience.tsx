@@ -8,11 +8,10 @@ import { SectionHeader } from "../SectionHeader";
 export function Experience() {
   const { experience } = portfolio;
   return (
-    <section data-ascii="computer" id="experience" aria-labelledby="experience-title" className="iris-panel relative pt-[var(--section-gap)]">
+    <section id="experience" aria-labelledby="experience-title" className="iris-panel relative pt-[var(--section-gap)]">
       <div className="shell">
         <SectionHeader id="experience" kicker="Experience" title="From UI intern to AI team lead" />
         <div className="relative">
-          <div data-ascii-box aria-hidden className="pointer-events-none absolute -top-[13rem] left-0 h-[11rem] w-full opacity-35 md:top-[7.5rem] md:h-[10.5rem] md:w-[calc(25%-3.5rem)] md:opacity-100" />
           <DotLine />
           <Reveal as="ol" className="flex flex-col gap-[var(--space-2xl)]">
             {experience.map((job) => (
