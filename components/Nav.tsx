@@ -68,10 +68,10 @@ export function Nav() {
             scrollToTarget("#top");
           }}
           className="group flex shrink-0 items-center gap-3" aria-label={`${meta.name} — home`}>
-          <span className="grid h-9 w-9 place-items-center rounded-[var(--radius-input)] border border-[var(--line-2)] font-[family-name:var(--font-display)] text-[13px] font-semibold tracking-[-0.01em] transition-colors duration-[var(--dur-short)] group-hover:border-[var(--text)] group-hover:bg-[var(--invert-bg)] group-hover:text-[var(--invert-text)]">
+          <span data-header-mark className="grid h-9 w-9 place-items-center rounded-[var(--radius-input)] border border-[var(--line-2)] font-[family-name:var(--font-display)] text-[13px] font-semibold tracking-[-0.01em] transition-colors duration-[var(--dur-short)] group-hover:border-[var(--text)] group-hover:bg-[var(--invert-bg)] group-hover:text-[var(--invert-text)]">
             {meta.monogram}
           </span>
-          <span className="label hidden whitespace-nowrap text-[var(--text)] xl:inline">{meta.name}</span>
+          <span data-header-name className="label hidden whitespace-nowrap text-[var(--text)] xl:inline">{meta.name}</span>
         </Link>
 
         <ul className="mx-auto hidden items-center gap-1 lg:flex">

@@ -26,7 +26,7 @@ export default function Home() {
         ink="var(--text)"
         weight={500}
         reveal={<AsciiHero />}
-        homeExtra="60svh"
+        homeExtra="calc(-1 * (var(--nav-h) + var(--space-lg)))"
         backdrop={<AsciiField />}
       />
       {s.experience && <Experience />}
