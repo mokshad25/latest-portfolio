@@ -4,7 +4,7 @@ import { Analytics } from "@vercel/analytics/next";
 import { portfolio } from "@/content/portfolio";
 import { plain } from "@/lib/text";
 import { palette } from "@/lib/palette";
-import { body, chalk, display, instrumentSerif, loader, mono } from "./fonts";
+import { body, display, loader, mono } from "./fonts";
 import { SiteProvider, bootScript } from "@/components/SiteProvider";
 import { SmoothScroll } from "@/components/SmoothScroll";
 import { Nav } from "@/components/Nav";
@@ -39,7 +39,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="en"
       data-theme="dark"
       suppressHydrationWarning
-      className={`${display.variable} ${body.variable} ${mono.variable} ${loader.variable} ${chalk.variable} ${instrumentSerif.variable}`}
+      className={`${display.variable} ${body.variable} ${mono.variable} ${loader.variable}`}
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: bootScript }} />

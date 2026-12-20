@@ -5,7 +5,6 @@ import { useEffect, useState } from "react";
 import { portfolio } from "@/content/portfolio";
 import { getLenis } from "@/lib/lenis";
 import { useSite } from "../SiteProvider";
-import { ChalkName } from "./ChalkName";
 import { RunnerGame } from "./RunnerGame";
 import s from "./footer.module.css";
 
@@ -23,7 +22,7 @@ function Clock() {
   return <span suppressHydrationWarning>{now}</span>;
 }
 
-/** Footer: chalk name with doodles, tagline, the runner game and the bottom bar. */
+/** Footer: the runner game and the bottom bar. */
 export function SiteFooter() {
   const { meta, socials } = portfolio;
   const { motionOff } = useSite();
@@ -41,8 +40,6 @@ export function SiteFooter() {
   return (
     <footer className={`${s.root} ${motionOff ? s.still : ""}`}>
       <div className="shell">
-        <ChalkName />
-        <p className={s.tag}>Building AI that ships to real users.</p>
         <div className={s.gamehead}>
           <span>Got a minute? Beat my score.</span>
         </div>
