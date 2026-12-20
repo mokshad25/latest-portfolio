@@ -116,37 +116,7 @@
   color: var(--f-mut);
 }
 
-.namewrap {
-  position: relative;
-  margin: 0 auto;
-  padding-top: 40px;
-}
-.namewrap canvas {
-  display: block;
-  width: 100%;
-}
-.doodles {
-  position: absolute;
-  left: 0;
-  top: 40px;
-  width: 100%;
-  height: calc(100% - 40px);
-  overflow: visible;
-  pointer-events: none;
-  color: var(--f-ink);
-}
-.tag {
-  text-align: center;
-  margin: 26px 0 0;
-  font-family: var(--font-serif), Georgia, serif;
-  font-weight: 400;
-  font-size: clamp(22px, 2.6vw, 34px);
-  line-height: 1.2;
-  color: var(--f-ink);
-}
-
 .gamehead {
-  margin-top: 64px;
   color: var(--f-mut);
 }
 .game {
@@ -213,10 +183,7 @@
   color: var(--f-bg);
 }
 
-/* doodle keyframes live in a <style> inside the doodle SVG (ChalkName.tsx), so the inline names stay unhashed */
-.doodles :global(.d-anim) { transform-box: fill-box; }
-.still .doodles :global(.d-anim),
 .still .dot { animation: none !important; }
 @media (prefers-reduced-motion: reduce) {
-  .doodles :global(.d-anim), .dot { animation: none !important; }
+  .dot { animation: none !important; }
 }
