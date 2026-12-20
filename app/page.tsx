@@ -8,7 +8,7 @@ import { Projects } from "@/components/sections/Projects";
 import { Skills } from "@/components/sections/Skills";
 import { About } from "@/components/sections/About";
 import { Achievements } from "@/components/sections/Achievements";
-import { Connect } from "@/components/sections/Connect";
+import { ContactSection } from "@/components/footer/ContactSection";
 import { LandingWallpaper } from "@/components/ui/landing-wallpaper";
 
 /** Section order is fixed by the spec (proof before story); visibility comes from `portfolio.sections`. */
@@ -34,7 +34,7 @@ export default function Home() {
       {s.skills && <Skills />}
       {s.about && <About />}
       {s.certificates && <Achievements />}
-      {s.connect && <Connect />}
+      {s.connect && <ContactSection />}
     </>
   );
 }

@@ -1,4 +1,4 @@
-import { Familjen_Grotesk, IBM_Plex_Sans, Big_Shoulders } from "next/font/google";
+import { Familjen_Grotesk, IBM_Plex_Sans, Big_Shoulders, Archivo_Black } from "next/font/google";
 import localFont from "next/font/local";
 
 /**
@@ -36,4 +36,21 @@ export const loader = Big_Shoulders({
   axes: ["opsz"],
   adjustFontFallback: false,
   display: "swap",
+});
+
+/** Footer: the chalk name (drawn to canvas) and the serif tagline */
+export const chalk = Archivo_Black({
+  weight: "400",
+  subsets: ["latin"],
+  variable: "--font-chalk",
+  display: "swap",
+  preload: false,
+});
+
+export const instrumentSerif = localFont({
+  src: "../node_modules/@fontsource/instrument-serif/files/instrument-serif-latin-400-normal.woff2",
+  variable: "--font-serif",
+  display: "swap",
+  preload: false,
+  fallback: ["Georgia", "serif"],
 });

@@ -4,11 +4,11 @@ import { Analytics } from "@vercel/analytics/next";
 import { portfolio } from "@/content/portfolio";
 import { plain } from "@/lib/text";
 import { palette } from "@/lib/palette";
-import { body, display, loader, mono } from "./fonts";
+import { body, chalk, display, instrumentSerif, loader, mono } from "./fonts";
 import { SiteProvider, bootScript } from "@/components/SiteProvider";
 import { SmoothScroll } from "@/components/SmoothScroll";
 import { Nav } from "@/components/Nav";
-import { Footer } from "@/components/Footer";
+import { SiteFooter } from "@/components/footer/SiteFooter";
 import { Terminal } from "@/components/Terminal";
 import { ShatterLayer } from "@/components/GlassShatter";
 import "./globals.css";
@@ -39,7 +39,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="en"
       data-theme="dark"
       suppressHydrationWarning
-      className={`${display.variable} ${body.variable} ${mono.variable} ${loader.variable}`}
+      className={`${display.variable} ${body.variable} ${mono.variable} ${loader.variable} ${chalk.variable} ${instrumentSerif.variable}`}
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: bootScript }} />
@@ -51,7 +51,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           </Suspense>
           <Nav />
           <main id="main">{children}</main>
-          <Footer />
+          <SiteFooter />
           <Terminal />
           <ShatterLayer />
         </SiteProvider>
