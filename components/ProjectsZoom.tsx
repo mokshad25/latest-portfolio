@@ -142,7 +142,7 @@ export default function ProjectsZoom({ main, rest }: { main: ZoomProject[]; rest
 
   return (
     <section ref={section} id="projects" aria-label="Work" style={{ position: "relative", height }}>
-      <div style={{ position: "sticky", top: 0, height: "100svh", overflow: "hidden", background: "#141414" }}>
+      <div style={{ position: "sticky", top: 0, height: "100svh", overflow: "hidden", background: "#000" }}>
         <div style={{ position: "absolute", left: 0, top: 0, width: VW, height: VH, transform: `scale(${fit})`, transformOrigin: "0 0",
           fontFamily: "var(--font-display), system-ui, sans-serif", color: "#f2f2f2" }}>
 
@@ -193,7 +193,7 @@ export default function ProjectsZoom({ main, rest }: { main: ZoomProject[]; rest
       </div>
 
       <style>{`
-        .pz-tile{display:block;width:100%;height:100%;background:#1c1c1c}
+        .pz-tile{display:block;width:100%;height:100%;background:#0d0d0d}
         a.pz-tile img{transition:filter .4s ease}
         a.pz-tile:hover img{filter:brightness(1.15)}
         a.pz-tile:focus-visible{outline:24px solid #f2f2f2;outline-offset:12px}
