@@ -107,4 +107,4 @@ export function SiteProvider({ children }: { children: React.ReactNode }) {
 }
 
 /** Inline, render-blocking: theme + recruiter set before first paint (no flash). */
-export const bootScript = `(function(){try{var d=document.documentElement;var t=localStorage.getItem('theme');if(t!=='light'&&t!=='dark'){t=matchMedia('(prefers-color-scheme: light)').matches?'light':'dark'}d.setAttribute('data-theme',t);var r=localStorage.getItem('recruiter')==='on';d.setAttribute('data-recruiter',r?'on':'off')}catch(e){}})();`;
+export const bootScript = `(function(){try{var d=document.documentElement;var t=localStorage.getItem('theme');if(t!=='light'&&t!=='dark'){t='dark'}d.setAttribute('data-theme',t);var r=localStorage.getItem('recruiter')==='on';d.setAttribute('data-recruiter',r?'on':'off')}catch(e){}})();`;

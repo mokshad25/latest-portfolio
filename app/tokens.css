@@ -17,6 +17,10 @@
   --charcoal-800: #212121;
   --charcoal-900: #181818;
   --black: #0e0e0e;
+  --void: #000000;
+  --void-900: #070707;
+  --void-800: #0d0d0d;
+  --void-700: #1a1a1a;
 
   /* ── Scale (Hallmark shared scale) ────────────────────────── */
   --space-3xs: 2px;
@@ -60,24 +64,24 @@
   :root { --gutter: 20px; --section-gap-s: 56px; --section-gap: 72px; --section-gap-l: 96px; --gap-columns: 16px; }
 }
 
-/* ── Semantic: dark (default) — "lights off" ───────────────── */
+/* ── Semantic: dark (default) — "lights off": true black, so the landing wallpaper fades into the page ── */
 :root,
 [data-theme="dark"] {
-  --bg: var(--charcoal-900);
-  --surface: var(--charcoal-800);
-  --surface-2: var(--black);
-  --line: var(--charcoal-700);
-  --line-2: var(--charcoal-600);
+  --bg: var(--void);
+  --surface: var(--void-800);
+  --surface-2: var(--void-900);
+  --line: var(--void-700);
+  --line-2: var(--charcoal-700);
   --text: var(--grey-50);
   --text-muted: var(--grey-300);
   --text-faint: var(--grey-400);
   --invert-bg: var(--grey-50);
-  --invert-text: var(--charcoal-900);
+  --invert-text: var(--void);
   --focus: var(--white);
-  --key-face: var(--charcoal-800);
-  --key-edge: var(--black);
-  --key-hi: var(--charcoal-600);
-  --shadow-tint: var(--black);
+  --key-face: var(--void-800);
+  --key-edge: var(--void);
+  --key-hi: var(--charcoal-700);
+  --shadow-tint: var(--void);
   --glass-edge: var(--grey-200);
   color-scheme: dark;
 }

@@ -9,4 +9,5 @@ export const palette = {
   grey400: "#a0a0a0",
   charcoal700: "#2b2b2b",
   charcoal900: "#181818",
+  void: "#000000",
 } as const;

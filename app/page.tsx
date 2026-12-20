@@ -8,7 +8,7 @@ import { Skills } from "@/components/sections/Skills";
 import { About } from "@/components/sections/About";
 import { Achievements } from "@/components/sections/Achievements";
 import { Connect } from "@/components/sections/Connect";
-import { AsciiField } from "@/components/ui/ascii-field";
+import { LandingWallpaper } from "@/components/ui/landing-wallpaper";
 
 /** Section order is fixed by the spec (proof before story); visibility comes from `portfolio.sections`. */
 export default function Home() {
@@ -25,7 +25,7 @@ export default function Home() {
         weight={500}
         reveal={<AsciiHero />}
         homeExtra="calc(-1 * (var(--nav-h) + var(--space-lg)))"
-        backdrop={<AsciiField />}
+        backdrop={<LandingWallpaper />}
       />
       {s.experience && <Experience />}
       {s.projects && <Projects />}
