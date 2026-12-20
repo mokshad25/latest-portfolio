@@ -83,6 +83,15 @@
   --key-hi: var(--charcoal-700);
   --shadow-tint: var(--void);
   --glass-edge: var(--grey-200);
+  /* landing ring hero (components/hero/RingHero.module.css): the prototype's greys with no match above */
+  --ring-back: #4c4c4c;
+  --ring-front: #e4e4e4;
+  --ring-dim: #8a8a8a;
+  --ring-faint: var(--grey-600);
+  --ring-mark: var(--charcoal-600);
+  --ring-node-edge: #444444;
+  --ring-btn-edge: #333333;
+  --ring-btn-edge-hover: var(--grey-500);
   color-scheme: dark;
 }
 
@@ -104,6 +113,14 @@
   --key-hi: var(--white);
   --shadow-tint: var(--charcoal-900);
   --glass-edge: var(--charcoal-700);
+  --ring-back: var(--grey-400);
+  --ring-front: var(--charcoal-900);
+  --ring-dim: var(--grey-600);
+  --ring-faint: var(--grey-500);
+  --ring-mark: var(--grey-300);
+  --ring-node-edge: var(--grey-300);
+  --ring-btn-edge: var(--grey-300);
+  --ring-btn-edge-hover: var(--charcoal-600);
   color-scheme: light;
 }
 

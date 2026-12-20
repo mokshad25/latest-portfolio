@@ -266,13 +266,13 @@ export function IrisScroll({ text, at, image, reveal, children, backdrop, length
           <div className="iris-outro pointer-events-none absolute inset-x-0 top-0 z-10 h-svh [&_a,&_button]:pointer-events-auto">{children}</div>
         )}
       </div>
-      {/* Scroll the opening takes, then (wide screens) a screen more for the next section to slide over it */}
+      {/* Scroll the opening takes, then (a view no taller than the screen) a screen more for the next section to slide over it */}
       <div ref={run} aria-hidden className="iris-run" />
       <div aria-hidden className="iris-hold" />
       <style>{`
         .iris-run { height: calc(var(--iris-len) * 100svh); }
         .iris-home { top: calc(var(--iris-len) * 100svh + var(--nav-h) + var(--space-lg) + var(--iris-home-extra, 0px)); }
-        @media (min-width: 1024px) { .iris:not([data-tall]) .iris-hold { height: 100svh; } }
+        .iris:not([data-tall]) .iris-hold { height: 100svh; }
         .iris-layer { pointer-events: none; }
         .iris[data-arrived="true"] .iris-layer { pointer-events: auto; }
         .iris-rise { animation: iris-up 1.1s cubic-bezier(0.22, 1, 0.36, 1) backwards; }

@@ -155,9 +155,9 @@
     border-top: 1px solid var(--line);
   }
 }
-/* Home: the header waits for the hero's name to dock into it (components/hero/ascii-hero.tsx) */
-body:has(.ascii-hero) [data-iris-chrome] { transition: opacity 0.4s var(--ease-out), visibility 0.4s, border-color var(--dur-short); }
-html:not([data-hero-docked]) body:has(.ascii-hero) [data-iris-chrome] { opacity: 0; visibility: hidden; }
+/* Home: the header waits until the ring hero is half scrolled away (components/hero/RingHero.tsx) */
+body:has([data-ring-hero]) [data-iris-chrome] { transition: opacity 0.4s var(--ease-out), visibility 0.4s, border-color var(--dur-short); }
+html:not([data-hero-docked]) body:has([data-ring-hero]) [data-iris-chrome] { opacity: 0; visibility: hidden; }
 
 .no-scrollbar::-webkit-scrollbar { display: none; }
 .no-scrollbar { scrollbar-width: none; }
