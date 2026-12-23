@@ -1,30 +1,56 @@
-import Image from "next/image";
 import { portfolio } from "@/content/portfolio";
+import { keep, Rich } from "@/lib/text";
+import { AsciiPortrait } from "../AsciiPortrait";
 import { Reveal } from "../Reveal";
-import s from "./sections.module.css";
+import { SectionHeader } from "../SectionHeader";
 
 export function About() {
   const { about, meta } = portfolio;
   return (
-    <section id="about" aria-labelledby="about-title" className={`section shell ${s.about}`}>
-      <div className={s.portrait}>
-        <Image src="/about/portrait-trace.webp" alt={`Portrait of ${meta.name}, drawn in horizontal pen lines`} width={960} height={1200} sizes="(max-width: 900px) 90vw, 40vw" />
-      </div>
-      <div className={s.aboutText}>
-        <h2 id="about-title" className="h-section" data-quake="0.4">I think about how it fails first</h2>
-        <Reveal className={s.paras}>
-          {about.paragraphs.map((p) => (
-            <p key={p} className="lead">{p}</p>
-          ))}
-        </Reveal>
-        <dl className={s.aboutFacts}>
-          {about.facts.map((f) => (
-            <div key={f.label}>
-              <dt className="muted">{f.label}</dt>
-              <dd>{f.value}</dd>
+    <section id="about" aria-labelledby="about-title" className="relative pt-[var(--section-gap)]">
+      <div className="shell">
+        <SectionHeader id="about" kicker="About" title={<>One engineer, <span>four</span> ways</>} />
+        <div className="grid grid-cols-1 gap-x-[var(--gap-columns)] gap-y-[var(--space-2xl)] md:grid-cols-12">
+          <div className="min-w-0 md:col-span-5">
+            <div className="cut relative aspect-[4/5] w-full max-w-[440px] overflow-hidden" style={{ background: "var(--charcoal-800)" }}>
+              <AsciiPortrait src="/about/portrait.jpg" alt={`Portrait of ${meta.name}`} />
             </div>
-          ))}
-        </dl>
+          </div>
+          <div className="min-w-0 md:col-span-7">
+            <Reveal className="flex flex-col gap-[var(--space-md)] text-[length:var(--text-lead)] leading-[1.55]">
+              {about.paragraphs.map((p) => (
+                <p key={p} className="max-w-[60ch]">
+                  <Rich>{p}</Rich>
+                </p>
+              ))}
+            </Reveal>
+            <dl className="mt-[var(--space-2xl)] grid grid-cols-2 gap-px overflow-hidden rounded-[var(--radius-card)] border border-[var(--line)] bg-[var(--line)] lg:grid-cols-3">
+              {about.facts.map((f) => (
+                <div key={f.label} className="flex flex-col gap-1 bg-[var(--surface)] p-[var(--space-md)]">
+                  <dt className="label text-[var(--text-muted)]">{f.label}</dt>
+                  <dd className="m-0">
+                    <Rich>{f.value}</Rich>
+                  </dd>
+                </div>
+              ))}
+            </dl>
+            {about.currently?.length ? (
+              <div className="mt-[var(--space-2xl)]">
+                <h3 className="mb-[var(--space-md)] text-[length:var(--text-title)]">Currently</h3>
+                <ul className="flex flex-col divide-y divide-[var(--line)] border-y border-[var(--line)]">
+                  {about.currently.filter((c) => keep(c.value)).map((c) => (
+                    <li key={c.label} className="grid gap-1 py-[var(--space-md)] sm:grid-cols-[8rem_minmax(0,1fr)] sm:gap-6">
+                      <span className="label pt-0.5 text-[var(--text-muted)]">{c.label}</span>
+                      <span>
+                        <Rich>{c.value}</Rich>
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ) : null}
+          </div>
+        </div>
       </div>
     </section>
   );
