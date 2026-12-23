@@ -200,7 +200,7 @@ export function IrisScroll({ text, at, image, reveal, children, backdrop, length
         lines.current[copy] = el;
       }}
       aria-hidden={copy === 1}
-      className="iris-line pointer-events-none absolute inset-x-0 top-0 flex h-svh items-center justify-center px-[6vw] text-center font-[family-name:var(--font-body)]"
+      className="iris-line pointer-events-none absolute inset-x-0 top-0 flex h-svh items-center justify-center px-[6vw] text-center font-[family-name:var(--font-display)]"
       style={{ color: ink }}
     >
       <span className="max-w-[15ch] text-[clamp(2.6rem,7vw,7rem)] leading-[0.98] tracking-[-0.05em] text-balance" style={{ fontWeight: weight }}>
@@ -258,7 +258,7 @@ export function IrisScroll({ text, at, image, reveal, children, backdrop, length
           {line(1)}
         </div>
         <div className="iris-hint pointer-events-none absolute inset-x-0 top-0 h-svh">
-          <p ref={hint} aria-hidden="true" className="absolute bottom-[5vh] left-1/2 -translate-x-1/2 font-[family-name:var(--font-body)] text-[14px] font-medium" style={{ color: ink, opacity: 0.75 }}>
+          <p ref={hint} aria-hidden="true" className="absolute bottom-[5vh] left-1/2 -translate-x-1/2 font-[family-name:var(--font-body)] text-[15px] font-medium" style={{ color: ink, opacity: 0.75 }}>
             Scroll
           </p>
         </div>

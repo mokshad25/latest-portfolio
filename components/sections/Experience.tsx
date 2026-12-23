@@ -17,7 +17,7 @@ export function Experience() {
             {experience.map((job) => (
               <li key={job.role + job.company} className="relative grid gap-x-[var(--gap-columns)] gap-y-[var(--space-sm)] pl-12 md:grid-cols-12 md:pl-0">
                 <div className="label flex flex-col gap-1 text-[var(--text-muted)] md:col-span-3 md:pr-10 md:pt-2 md:text-right">
-                  {keep(job.start) || keep(job.end) ? (
+                  {job.start && job.end ? (
                     <span className="num text-[var(--text)]">
                       <Rich>{`${job.start} – ${job.end}`}</Rich>
                     </span>
@@ -25,7 +25,7 @@ export function Experience() {
                   <span>
                     <Rich>{job.type}</Rich>
                   </span>
-                  {keep(job.location) ? (
+                  {job.location ? (
                     <span>
                       <Rich>{job.location}</Rich>
                     </span>
@@ -36,13 +36,13 @@ export function Experience() {
                   {job.logo ? (
                     <DitherImage src={job.logo} alt={`${job.company} logo`} cell={2} fit="contain" />
                   ) : (
-                    <span aria-hidden className="grid h-full w-full place-items-center font-[family-name:var(--font-display)] text-xs font-semibold">
+                    <span aria-hidden className="grid h-full w-full place-items-center text-sm font-semibold text-[var(--text)]">
                       {job.company.slice(0, 1).toUpperCase()}
                     </span>
                   )}
                 </div>
                 <div className="min-w-0 md:col-span-9 md:pl-16">
-                  <h3 className="text-[length:var(--text-2xl)] font-semibold tracking-[var(--tracking-display)] md:text-[length:var(--text-3xl)]">
+                  <h3 className="text-[length:var(--text-3xl)] md:text-[2.75rem]">
                     <Rich>{job.role}</Rich>
                   </h3>
                   <p className="mt-1 text-[length:var(--text-lg)] text-[var(--text-muted)]">

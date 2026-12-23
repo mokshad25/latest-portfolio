@@ -1,40 +1,23 @@
-import { Familjen_Grotesk, IBM_Plex_Sans, Big_Shoulders } from "next/font/google";
+import { Hanken_Grotesk, Martian_Mono, Redaction } from "next/font/google";
 import localFont from "next/font/local";
 
 /**
- * Type system (Hallmark · Cobalt, monochrome):
- * Display: Familjen Grotesk 600 — heads, figures, labels (never mono for labels)
- * Body:    IBM Plex Sans 400/500
- * Outlier: Departure Mono — only where mono is the material: terminal, graph labels
- * Loader:  Big Shoulders (opsz 72 / 900) — used only to draw the glyph-art name on canvas
+ * The whole type system. Everything reads these four variables; nothing loads its own font.
+ * Display: Redaction 400. Headings and project names only, never small text.
+ * Pixel:   Redaction's bitmap cuts, for one expressive word per section. 35 and 20 are the steps a name
+ *          passes through when it sharpens on hover (see .pixel in globals.css).
+ * Body:    Hanken Grotesk (variable). Reading text, links, buttons, labels.
+ * Mono:    Martian Mono (variable). Numbers, short labels and ASCII art, never sentences.
+ * Licences: all SIL OFL 1.1 (app/_fonts/OFL-Redaction.txt for the files kept here).
  */
-export const display = Familjen_Grotesk({
-  weight: ["500", "600"],
-  subsets: ["latin"],
-  variable: "--font-display",
-  display: "swap",
-});
+export const display = Redaction({ weight: "400", subsets: ["latin"], variable: "--font-display", display: "swap", adjustFontFallback: false, fallback: ["Georgia", "serif"] });
 
-export const body = IBM_Plex_Sans({
-  weight: ["400", "500"],
-  subsets: ["latin"],
-  variable: "--font-body",
-  display: "swap",
-});
+export const body = Hanken_Grotesk({ subsets: ["latin"], variable: "--font-body", display: "swap" });
 
-export const mono = localFont({
-  src: "../node_modules/@fontsource/departure-mono/files/departure-mono-latin-400-normal.woff2",
-  variable: "--font-mono",
-  display: "swap",
-  adjustFontFallback: "Arial",
-  fallback: ["ui-monospace", "Menlo", "monospace"],
-});
+export const mono = Martian_Mono({ subsets: ["latin"], axes: ["wdth"], variable: "--font-mono", display: "swap" });
 
-export const loader = Big_Shoulders({
-  subsets: ["latin"],
-  variable: "--font-loader",
-  axes: ["opsz"],
-  adjustFontFallback: false,
-  display: "swap",
-});
+const pixel = localFont({ src: "./_fonts/redaction-50.woff2", variable: "--font-pixel", display: "swap", preload: false });
+const pixel35 = localFont({ src: "./_fonts/redaction-35.woff2", variable: "--font-pixel-35", display: "swap", preload: false });
+const pixel20 = localFont({ src: "./_fonts/redaction-20.woff2", variable: "--font-pixel-20", display: "swap", preload: false });
 
+export const fontVariables = [display, body, mono, pixel, pixel35, pixel20].map((f) => f.variable).join(" ");

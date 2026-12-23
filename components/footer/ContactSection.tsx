@@ -2,12 +2,10 @@
 
 import { useEffect, useRef, useState } from "react";
 import { portfolio } from "@/content/portfolio";
-import { Rich } from "@/lib/text";
-import { SectionHeader } from "../SectionHeader";
 import { useSite } from "../SiteProvider";
 import s from "./footer.module.css";
 
-/** V. Contact: big mailto, copy button, links, availability line. */
+/** Contact: the closing line, email with a copy button, links, availability. */
 export function ContactSection() {
   const { meta, socials } = portfolio;
   const { motionOff } = useSite();
@@ -15,10 +13,8 @@ export function ContactSection() {
   const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
   useEffect(() => () => clearTimeout(timer.current), []);
 
-  // "Open to ... internships [TBD start date]" → sentence + dashed pill
-  const m = meta.availability.match(/^(.*?)\s*\[([^\]]+)\]\s*$/);
-  const availText = m ? m[1] : meta.availability;
-  const availPill = m ? m[2] : null;
+  // the closing line's one expressive word
+  const [before, after] = meta.closingLine.split("fail?");
 
   const copy = async () => {
     let ok = false;
@@ -48,7 +44,15 @@ export function ContactSection() {
   return (
     <section id="contact" aria-labelledby="contact-title" className={`${s.contact} ${motionOff ? s.still : ""}`}>
       <div className="shell">
-        <SectionHeader id="contact" kicker="Contact" title={<Rich>{meta.closingLine}</Rich>} />
+        <h2 id="contact-title" className={s.closing}>
+          {before}
+          {after !== undefined && (
+            <>
+              <span className="pixel">fail?</span>
+              {after}
+            </>
+          )}
+        </h2>
         <div className={s.mailrow}>
           <a className={s.mail} href={`mailto:${meta.email}`}>
             {meta.email}
@@ -69,8 +73,7 @@ export function ContactSection() {
         </div>
         <div className={s.avail}>
           <i className={s.dot} aria-hidden />
-          <span>{availText}</span>
-          {availPill ? <span className={s.pill}>{availPill}</span> : null}
+          <span>{meta.availability}</span>
         </div>
       </div>
     </section>

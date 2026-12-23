@@ -68,7 +68,7 @@ export function Nav() {
             scrollToTarget("#top");
           }}
           className="group flex shrink-0 items-center gap-3" aria-label={`${meta.name} — home`}>
-          <span data-header-mark className="grid h-9 w-9 place-items-center rounded-[var(--radius-input)] border border-[var(--line-2)] font-[family-name:var(--font-display)] text-[13px] font-semibold tracking-[-0.01em] transition-colors duration-[var(--dur-short)] group-hover:border-[var(--text)] group-hover:bg-[var(--invert-bg)] group-hover:text-[var(--invert-text)]">
+          <span data-header-mark className="grid h-9 w-9 place-items-center rounded-[var(--radius-input)] border border-[var(--line-2)] text-[14px] font-semibold transition-colors duration-[var(--dur-short)] group-hover:border-[var(--text)] group-hover:bg-[var(--invert-bg)] group-hover:text-[var(--invert-text)]">
             {meta.monogram}
           </span>
           <span data-header-name className="label whitespace-nowrap text-[var(--text)]">{meta.name}</span>
@@ -82,8 +82,8 @@ export function Nav() {
                   href={href(l.id)}
                   className="label flex min-h-11 items-center whitespace-nowrap rounded-[var(--radius-input)] px-3 text-[var(--text-muted)] transition-colors duration-[var(--dur-short)] hover:bg-[var(--surface)] hover:text-[var(--text)]"
                 >
-                  <span data-magnetic-inner className="inline-flex items-baseline gap-1.5">
-                    <span className="num text-[var(--text-faint)]">{l.numeral}.</span> {l.label}
+                  <span data-magnetic-inner className="inline-block">
+                    {l.label}
                   </span>
                 </a>
               </Magnetic>
@@ -130,9 +130,8 @@ export function Nav() {
                 <a
                   href={href(l.id)}
                   onClick={() => setOpen(false)}
-                  className="display flex items-baseline gap-4 py-4 text-[length:var(--text-3xl)] transition-colors duration-[var(--dur-short)] hover:text-[var(--text-muted)]"
+                  className="display block py-4 text-[length:var(--text-3xl)] transition-colors duration-[var(--dur-short)] hover:text-[var(--text-muted)]"
                 >
-                  <span className="label num w-8 text-[var(--text-faint)]">{l.numeral}.</span>
                   {l.label}
                 </a>
               </li>

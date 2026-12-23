@@ -9,8 +9,6 @@
     "lint": "eslint"
   },
   "dependencies": {
-    "@fontsource/departure-mono": "^5.2.2",
-    "@fontsource/instrument-serif": "^5.3.1",
     "@vercel/analytics": "^2.0.1",
     "d3-force": "^3.0.1",
     "gsap": "^3.15.1",

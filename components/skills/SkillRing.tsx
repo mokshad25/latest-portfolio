@@ -1,9 +1,8 @@
 "use client";
 
-import { type CSSProperties, useEffect, useMemo, useRef } from "react";
+import { useEffect, useMemo, useRef } from "react";
 import type { SkillGroup } from "@/content/types";
 import { cssVar } from "@/lib/dither";
-import { asciiMono } from "@/components/ascii/fonts";
 import { useSite } from "@/components/SiteProvider";
 import st from "./SkillRing.module.css";
 
@@ -138,10 +137,10 @@ export function SkillRing({ groups, projects, mode }: { groups: SkillGroup[]; pr
     const g = cv.getContext("2d")!;
     const RM = motionOff;
     const { S, P, PL, E, CAT, cats, slot } = graph;
-    const mono = asciiMono.style.fontFamily;
-    const disp = `${cssVar("--font-display") || "ui-sans-serif"}, ui-sans-serif, system-ui, sans-serif`;
-    const MF = (px: number, w = 600) => `${w} ${px}px ${mono}, ui-monospace, monospace`;
-    const DF = (px: number) => `600 ${px}px ${disp}`;
+    const mono = cssVar("--font-mono") || "monospace";
+    const disp = `${cssVar("--font-display") || "serif"}, ui-serif, Georgia, serif`;
+    const MF = (px: number, w = 600) => `${w} condensed ${px}px ${mono}, ui-monospace, monospace`;
+    const DF = (px: number) => `400 ${px}px ${disp}`;
     // prototype grey v (0..255 on a #161616 page) at alpha a, in the current theme
     const col = (v: number, a: number) => {
       const f = (v - 22) / 233, { ink, bg } = pal.current;
@@ -168,7 +167,7 @@ export function SkillRing({ groups, projects, mode }: { groups: SkillGroup[]; pr
       CY = H / 2;
       let maxL = 0;
       S.forEach((s) => {
-        g.font = MF(s.size);
+        g.font = MF(s.size, 700);
         s.lw = g.measureText(s.name).width;
         maxL = Math.max(maxL, s.lw);
       });
@@ -367,7 +366,7 @@ export function SkillRing({ groups, projects, mode }: { groups: SkillGroup[]; pr
         g.fillStyle = col(225, C.a * gA);
         g.textAlign = "center";
         g.textBaseline = "middle";
-        const rr = R - 36, mid = C.mid + rot, cw = 9.4 / rr;
+        const rr = R - 36, mid = C.mid + rot, cw = (g.measureText("M").width + 1) / rr;
         const m = Math.atan2(Math.sin(mid), Math.cos(mid));
         const bottom = m > 0;
         [...txt].forEach((ch, i) => {
@@ -573,7 +572,7 @@ export function SkillRing({ groups, projects, mode }: { groups: SkillGroup[]; pr
     };
 
     let alive = true;
-    document.fonts.load(MF(15)).catch(() => {}).finally(() => {
+    Promise.all([document.fonts.load(MF(15)), document.fonts.load(DF(52))]).catch(() => {}).finally(() => {
       if (!alive) return;
       layout();
       io.observe(stage);
@@ -595,10 +594,10 @@ export function SkillRing({ groups, projects, mode }: { groups: SkillGroup[]; pr
   }, [graph, motionOff]);
 
   return (
-    <div style={{ "--ring-mono": `${asciiMono.style.fontFamily}, ui-monospace, monospace` } as CSSProperties}>
+    <div>
       <div className={st.wrap}>
         <div>
-          <div className={st.label}>PROJECTS</div>
+          <div className={st.label}>Projects</div>
           <ul className={st.plist}>
             {graph.P.map((p) => (
               <li

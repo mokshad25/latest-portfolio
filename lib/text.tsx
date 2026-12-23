@@ -45,5 +45,3 @@ export function Rich({ children }: { children: string }): ReactNode {
   if (last < children.length) parts.push(<Fragment key={i++}>{children.slice(last)}</Fragment>);
   return <>{parts}</>;
 }
-
-export const ROMAN = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X"];

@@ -122,7 +122,7 @@ export function SkillsPour({ groups, titles }: { groups: SkillGroup[]; titles: R
       <ul className="relative grid gap-px overflow-hidden rounded-[var(--radius-card)] border border-[var(--line)] bg-[var(--line)] sm:grid-cols-2 lg:grid-cols-4">
         {groups.map((g, gi) => (
           <li key={g.category} ref={(n) => { cards.current[gi] = n; }} className="relative flex min-h-[240px] flex-col bg-[color-mix(in_srgb,var(--surface)_92%,transparent)] p-[var(--space-lg)]">
-            <h3 className="mb-[var(--space-md)] text-[length:var(--text-lg)] font-semibold">{g.category}</h3>
+            <h3 className="mb-[var(--space-md)] text-[length:var(--text-2xl)]">{g.category}</h3>
             <ul className="flex flex-wrap gap-2">
               {g.items.map((s) => {
                 const key = `${g.category}:${s.name}`;

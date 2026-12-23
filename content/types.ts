@@ -31,7 +31,6 @@ export interface Meta {
   email: string;
   resumeUrl: string;
   availability: string;
-  bookingUrl?: string;
   siteUrl: string;
   ogImage?: string;
   description: string;
@@ -47,47 +46,57 @@ export interface Social {
   icon: SocialIcon;
 }
 
-export interface Stat {
-  value: string;
-  label: string;
-}
-
 export interface Experience {
   role: string;
   company: string;
   companyUrl?: string;
   type: "Full-time" | "Internship" | "Part-time" | string;
-  start: string;
-  end: string;
-  location: string;
+  start?: string;
+  end?: string;
+  location?: string;
   bullets: string[];
   tech: string[];
   /** Optional logo; a monogram is drawn when omitted */
   logo?: string;
 }
 
-export interface ProjectMedia {
-  type: "image" | "video" | "diagram";
+export interface Fact {
+  value: string;
+  label: string;
+}
+
+export interface Shot {
   src: string;
   alt: string;
+  caption: string;
+  width: number;
+  height: number;
 }
+
+/** A plotted figure inside a case study */
+export type Figure = "incident";
 
 export interface Project {
   slug: string;
   title: string;
+  /** One line: what it is */
   tagline: string;
+  /** Flagships only: the one-line hook under the name */
+  claim?: string;
   featured: boolean;
   order: number;
   category: ProjectCategory[];
+  /** Who did what */
   role: string;
   problem: string;
   solution: string;
-  metric: string;
+  /** Measured or countable results, each checkable at `source` */
+  facts?: Fact[];
+  source?: { label: string; url: string };
   stack: string[];
-  links: { live?: string; github?: string; caseStudy?: string; video?: string };
-  media: ProjectMedia;
-  /** Optional longer case-study body (paragraphs) for /projects/[slug] */
-  caseStudy?: { heading: string; body: string }[];
+  links: { live?: string; github?: string };
+  shots?: Shot[];
+  caseStudy?: { heading: string; body: string; figure?: Figure; shot?: number }[];
 }
 
 export interface SkillItem {
@@ -115,8 +124,8 @@ export interface Achievement {
   title: string;
   event: string;
   organiser: string;
-  result: string;
-  date: string;
+  result?: string;
+  date?: string;
   link?: string;
 }
 
@@ -132,7 +141,6 @@ export interface Certificate {
 export interface Portfolio {
   meta: Meta;
   socials: Social[];
-  heroStats: Stat[];
   experience: Experience[];
   projects: Project[];
   skills: SkillGroup[];

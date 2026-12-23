@@ -9,7 +9,7 @@ export function About() {
   return (
     <section id="about" aria-labelledby="about-title" className="relative pt-[var(--section-gap)]">
       <div className="shell">
-        <SectionHeader id="about" kicker="About" title={<>One engineer, <span>four</span> ways</>} />
+        <SectionHeader id="about" kicker="About" title={"One engineer, four ways"} />
         <div className="grid grid-cols-1 gap-x-[var(--gap-columns)] gap-y-[var(--space-2xl)] md:grid-cols-12">
           <div className="min-w-0 md:col-span-5">
             <div className="cut relative aspect-[4/5] w-full max-w-[440px] overflow-hidden" style={{ background: "var(--charcoal-800)" }}>

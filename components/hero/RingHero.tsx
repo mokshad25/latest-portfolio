@@ -4,7 +4,6 @@ import { useEffect, useRef, type MouseEvent } from "react";
 import { portfolio } from "@/content/portfolio";
 import { scrollToTarget } from "@/lib/lenis";
 import { useSite } from "@/components/SiteProvider";
-import { ringBody, ringMono, ringName } from "./fonts";
 import s from "./RingHero.module.css";
 
 /** The résumé the hero's download button serves. Set in content/portfolio.ts (also used by /resume). */
@@ -33,12 +32,17 @@ const cph = Array.from({ length: NPH }, (_, j) => Math.cos((2 * Math.PI * j) / N
 const sph = Array.from({ length: NPH }, (_, j) => Math.sin((2 * Math.PI * j) / NPH));
 
 type Box = { left: number; top: number; right: number; bottom: number };
-const hits = (a: Box, b: Box) => a.left < b.right && a.right > b.left && a.top < b.bottom && a.bottom > b.top;
+/** True when two boxes come within `gap` pixels of each other. */
+const hits = (a: Box, b: Box, gap = 0) => a.left - gap < b.right && a.right + gap > b.left && a.top - gap < b.bottom && a.bottom + gap > b.top;
+
+/** The ring is empty within CLEAR px of the name, the line above it and the buttons, and full FADE px further out. */
+const CLEAR = 12;
+const FADE = 90;
 
 /**
- * The landing: MOKSHAD KANAUJIA inside a tilted ASCII torus that turns slowly, drawn as two <pre> layers so
- * the near half of the ring passes in front of the name. Three skill nodes ride the ring; the two CTAs are
- * docked at its front. Reduced motion and recruiter mode get one still frame. The loop sleeps off-screen.
+ * The landing: the name inside a tilted ASCII torus that turns slowly. Two <pre> layers give the near half of
+ * the ring a brighter tone; both sit behind the name, and the ring thins out around the text and buttons.
+ * Three skill nodes ride the ring; the two CTAs are docked at its front. Reduced motion and recruiter mode get one still frame. The loop sleeps off-screen.
  */
 export function RingHero() {
   const { motionOff } = useSite();
@@ -56,13 +60,14 @@ export function RingHero() {
     const name = nameRef.current!, sub = subRef.current!;
     const nodes = nodeRefs.current.filter((n): n is HTMLDivElement => !!n);
     const labels = nodes.map((n) => n.querySelector("span")!);
+    const dots = nodes.map((n) => n.querySelector("i")!);
     const root = document.documentElement;
     const iris = hero.closest<HTMLElement>("[data-iris]");
     const measure = document.createElement("canvas").getContext("2d")!;
 
     let W = 0, H = 0, CW = 6.62, LH = 13, cols = 0, rows = 0;
     let cx = 0, cy = 0, R = 0, r = 0;
-    let B = new Float32Array(0), Z = new Float32Array(0), stars = new Uint8Array(0);
+    let B = new Float32Array(0), Z = new Float32Array(0), fade = new Float32Array(0), stars = new Uint8Array(0);
     let narrow = false, tilt = TILT, ct = Math.cos(TILT), st = Math.sin(TILT);
     let off = 0, last = performance.now();
     let raf = 0, running = false, onScreen = true, alive = true;
@@ -92,7 +97,26 @@ export function RingHero() {
       stars = new Uint8Array(cols * rows);
       for (let i = 0; i < stars.length; i++) stars[i] = Math.random() < 0.0035 ? 1 + Math.floor(Math.random() * 3) : 0;
       dock.style.top = `${cy + R * Math.sin(-tilt)}px`;
-      if (!narrow) for (const n of nodes) n.removeAttribute("data-clash");
+      clear();
+    };
+
+    // how much of the ring shows in each cell: nothing next to the text and buttons, all of it further out
+    const clear = () => {
+      const h = hero.getBoundingClientRect(), k = W / (h.width || 1); // the opening may be scaling the hero
+      const boxes = [name, sub, dock].map((el) => {
+        const b = el.getBoundingClientRect();
+        return { left: (b.left - h.left) * k, right: (b.right - h.left) * k, top: (b.top - h.top) * k, bottom: (b.bottom - h.top) * k };
+      });
+      const reach = Math.min(FADE, W * 0.055);
+      fade = new Float32Array(cols * rows);
+      for (let ro = 0; ro < rows; ro++)
+        for (let c = 0; c < cols; c++) {
+          const l = c * CW, t = ro * LH;
+          let d = Infinity;
+          for (const b of boxes) d = Math.min(d, Math.hypot(Math.max(b.left - l - CW, 0, l - b.right), Math.max(b.top - t - LH, 0, t - b.bottom)));
+          const q = Math.min(1, Math.max(0, (d - CLEAR) / reach));
+          fade[ro * cols + c] = q * q * (3 - 2 * q);
+        }
     };
 
     // a point on the ring's centreline → screen x, y and depth
@@ -127,43 +151,29 @@ export function RingHero() {
           B[k] = (0.15 + 0.85 * d) * (0.35 + 0.65 * depth) * (0.72 + 0.28 * band);
         }
       }
-      // back layer: far half + stars as plain text; front layer: near half as <b> runs (they mask the name)
+      // back layer: far half + stars as plain text; front layer: near half, both faded near the text
       let bs = "", fsOut = "";
       for (let ro = 0; ro < rows; ro++) {
-        let bl = "", fl = "", run = "";
+        let bl = "", fl = "";
         for (let c = 0; c < cols; c++) {
           const k = ro * cols + c, v = B[k];
-          if (v > 0) {
-            let q = v + (Math.random() - 0.5) * 0.12;
+          if (v > 0 && fade[k] > 0) {
+            let q = (v + (Math.random() - 0.5) * 0.12) * fade[k];
             q = q < 0 ? 0 : q > 0.999 ? 0.999 : q;
             const ch = RAMP[(q * RAMP.length) | 0];
-            if (Z[k] > 0) {
-              run += ch;
-              bl += " ";
-            } else {
-              if (run) {
-                fl += `<b>${run}</b>`;
-                run = "";
-              }
-              fl += " ";
-              bl += ch;
-            }
+            const near = Z[k] > 0;
+            fl += near ? ch : " ";
+            bl += near ? " " : ch;
           } else {
-            if (run) {
-              fl += `<b>${run}</b>`;
-              run = "";
-            }
             fl += " ";
-            bl += stars[k] ? (Math.random() < 0.02 ? " " : ".·+"[stars[k] - 1]) : " ";
+            bl += v <= 0 && stars[k] && fade[k] > 0.5 ? (Math.random() < 0.02 ? " " : ".·+"[stars[k] - 1]) : " ";
           }
         }
-        if (run) fl += `<b>${run}</b>`;
         bs += bl + "\n";
         fsOut += fl + "\n";
       }
       back.textContent = bs;
-      // the string holds only ramp characters, spaces and <b> tags
-      front.innerHTML = fsOut;
+      front.textContent = fsOut;
 
       nodes.forEach((n, i) => {
         const a = NODES[i].a + off * 0.55 + 1.2;
@@ -172,18 +182,22 @@ export function RingHero() {
         n.style.transform = `translate(${x}px,${y}px) scale(${0.75 + 0.25 * f})`;
         n.style.opacity = String(z < 0 ? 0.18 + 0.3 * f : 0.55 + 0.45 * f);
         n.toggleAttribute("data-behind", z < 0);
+        n.toggleAttribute("data-flip", x > W * 0.6);
       });
-      if (narrow) clashCheck();
+      clashCheck();
     };
 
-    // narrow screens: hide a node's label where it runs into the dock, the name, the sub line or a nearer label
+    // labels show on the near side only; hide a node or its label before it reaches the name, the line above it, the buttons or the edge
     const clashCheck = () => {
       const fixed = [dock, name, sub].map((el) => el.getBoundingClientRect());
+      const h = hero.getBoundingClientRect();
       const order = nodes.map((n, i) => i).sort((a, b) => Number(nodes[a].hasAttribute("data-behind")) - Number(nodes[b].hasAttribute("data-behind")));
       const shown: Box[] = [];
       for (const i of order) {
-        const b = labels[i].getBoundingClientRect();
-        const clash = fixed.some((f) => hits(b, f)) || shown.some((o) => hits(b, o));
+        const b = labels[i].getBoundingClientRect(), dot = dots[i].getBoundingClientRect();
+        const covered = fixed.some((f) => hits(dot, f, 14));
+        const clash = covered || nodes[i].hasAttribute("data-behind") || fixed.some((f) => hits(b, f, 14)) || shown.some((o) => hits(b, o, 6)) || b.left < h.left + 8 || b.right > h.right - 8;
+        nodes[i].toggleAttribute("data-covered", covered);
         nodes[i].toggleAttribute("data-clash", clash);
         if (!clash) shown.push(b);
       }
@@ -220,7 +234,8 @@ export function RingHero() {
       size();
       if (!running) frame(performance.now());
     });
-    ro.observe(hero);
+    // the text and buttons too: they change size when their fonts arrive, and the ring clears around them
+    for (const el of [hero, name, sub, dock]) ro.observe(el);
 
     /* ───────── The header shows once the hero is half scrolled away ───────── */
     const run = iris?.querySelector<HTMLElement>(".iris-run");
@@ -266,17 +281,19 @@ export function RingHero() {
       id="hero"
       data-ring-hero
       aria-labelledby="hero-title"
-      className={`${s.hero} ${ringName.variable} ${ringMono.variable} ${ringBody.variable}`}
+      className={s.hero}
     >
       <pre ref={backRef} aria-hidden="true" className={`${s.layer} ${s.back}`} />
       <div aria-hidden="true" className={s.glow} />
-      <h1 ref={nameRef} id="hero-title" className={s.name} data-trail-dim>
-        {portfolio.meta.name}
-      </h1>
       <pre ref={frontRef} aria-hidden="true" className={`${s.layer} ${s.front}`} />
-      <p ref={subRef} className={`${s.sub} ${s.mono}`}>
-        Builds on-device AI &nbsp;—&nbsp; and the backend that ships it
-      </p>
+      <div className={s.title}>
+        <h1 ref={nameRef} id="hero-title" className={s.name} data-trail-dim>
+          {portfolio.meta.name}
+        </h1>
+        <p ref={subRef} className={s.sub}>
+          Builds on-device AI, and the backend that ships it
+        </p>
+      </div>
       {NODES.map((n, i) => (
         <div
           key={n.title}
@@ -314,10 +331,8 @@ export function RingHero() {
       </div>
       <div aria-hidden="true" className={`${s.rule} ${s.ruleTop}`} />
       <div aria-hidden="true" className={`${s.rule} ${s.ruleBot}`} />
-      <div aria-hidden="true" className={`${s.bot} ${s.mono}`}>
-        <div>(00) — Index</div>
-        <div>SCROLL ↓</div>
-        <div>Portfolio — 2026</div>
+      <div aria-hidden="true" className={s.bot}>
+        Scroll
       </div>
       <div aria-hidden="true" className={`${s.mark} ${s.markTL}`} />
       <div aria-hidden="true" className={`${s.mark} ${s.markTR}`} />

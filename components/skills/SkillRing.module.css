@@ -10,9 +10,8 @@
 }
 
 .label {
-  font: 500 13px/1 var(--ring-mono);
-  color: color-mix(in srgb, var(--text) 51%, var(--bg));
-  letter-spacing: 0.04em;
+  font: 500 13px/1 var(--font-mono), ui-monospace, monospace;
+  color: color-mix(in srgb, var(--text) 65%, var(--bg));
   margin-bottom: 14px;
 }
 
@@ -38,13 +37,12 @@
 .plist li:first-child { border-top: 1px solid color-mix(in srgb, var(--text) 6%, var(--bg)); }
 .plist li:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
 .i, .c {
-  font: 600 13px/1 var(--ring-mono);
-  color: color-mix(in srgb, var(--text) 57%, var(--bg));
+  font: 600 13px/1 var(--font-mono), ui-monospace, monospace;
+  color: color-mix(in srgb, var(--text) 65%, var(--bg));
 }
 .n {
-  font-family: var(--font-display), ui-sans-serif, system-ui, sans-serif;
-  font-size: 16px;
-  font-weight: 600;
+  font-size: 17px;
+  font-weight: 500;
 }
 .plist li.dim { opacity: 0.35; }
 .plist li.on { color: var(--text); }
@@ -70,8 +68,9 @@
   flex-wrap: wrap;
   gap: 8px 24px;
   margin-top: 8px;
-  font: 500 13px/1.4 var(--ring-mono);
-  color: color-mix(in srgb, var(--text) 51%, var(--bg));
+  font-size: 15px;
+  line-height: 1.5;
+  color: color-mix(in srgb, var(--text) 65%, var(--bg));
 }
 .replay {
   background: none;
@@ -79,7 +78,7 @@
   padding: 6px 0;
   color: inherit;
   cursor: pointer;
-  font: 500 13px/1 var(--ring-mono);
+  font: inherit;
   text-decoration: underline;
   text-underline-offset: 4px;
 }

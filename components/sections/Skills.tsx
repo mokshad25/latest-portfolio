@@ -11,8 +11,8 @@ export function Skills() {
         <SectionHeader
           id="skills"
           kicker="Skills"
-          title="Mostly AI, with the backend to ship it"
-          intro="Grouped by what they're for, each linked to the projects that used it"
+          title={<><span className="pixel">Mostly AI,</span> with the backend to ship it</>}
+          intro="Grouped by what they're for, each linked to the projects that used it."
         />
         <SkillsView groups={skills} projects={projects.map((p) => ({ slug: p.slug, title: p.title }))} titles={titles} />
       </div>

@@ -2,7 +2,6 @@
 
 import { useEffect, useRef } from "react";
 import { useSite } from "@/components/SiteProvider";
-import { asciiMono } from "@/components/ascii/fonts";
 import { glyphColors } from "@/components/ascii/colors";
 
 const RAMP = " .:-+x*#%@";
@@ -29,7 +28,7 @@ export function AsciiTrail() {
     if (motionOff) return;
     const cv = cvRef.current!, ctx = cv.getContext("2d")!;
     const root = document.documentElement;
-    const monoFam = asciiMono.style.fontFamily;
+    const monoFam = getComputedStyle(root).getPropertyValue("--font-mono").trim() || "monospace";
 
     let W = 0, H = 0, DPR = 1, CW = 8, CH = 12.8, cols = 0, rows = 0;
     let trail = new Float32Array(0);

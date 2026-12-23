@@ -1,10 +1,4 @@
-/* Hallmark · shape: Narrative Workflow (draw dc9434) · genre: modern-minimal · theme: Cobalt (deal 2/3, seed portfolio-engineer-backend-developer-5d4f·0cf80c24·2026-12-18·r0), accent and hue dropped: strict monochrome by request · redesign: full · copy: verbatim
- * hero: Banner · nav: slab · footer: statement · imagery: the product (project captures, dithered) · signature: a line whose inline dot opens, on scroll, into the landing page
- * axes: dark+light/grotesk-sans/neutral · posture: restrained · contrast: pass · fold: pass · v2.0.0 */
-/* Hallmark · pre-emit critique: P3 H3 E3 S3 R2 V3 · weakest: R (range), the hero has no picture beyond a placeholder portrait, so the ASCII field and type carry it */
-/* Hallmark · waive 23 · accent token maps to ink, strict monochrome palette · the owner asked for black, white and greys only, so the portfolio's one signal is ink and its painted share is the type itself */
-/* Notes (not waivers): copy is verbatim by request, so dashes (19), the hero's three text blocks and per-screen word counts (58)
-   and the owner's hero figures stay as written; the magnetic buttons and pull cord are the owner's features, kept. */
+/* Shared styles. Type is set in app/fonts.ts and app/tokens.css; colours only in app/tokens.css. */
 @import "tailwindcss";
 @import "lenis/dist/lenis.css";
 @import "./tokens.css";
@@ -16,20 +10,25 @@
 @layer components {
 /* ───────────── Type roles ───────────── */
 .display {
-  font-family: var(--font-display), ui-sans-serif, system-ui, sans-serif;
+  font-family: var(--font-display), ui-serif, Georgia, serif;
   font-weight: var(--display-weight);
   letter-spacing: var(--tracking-display);
-  line-height: 1.02;
-  font-variant-numeric: tabular-nums;
+  line-height: 0.96;
+  color: var(--text);
 }
-/* Labels, meta, nav links, tags: the display face a step smaller, sentence case, untracked */
+/* Labels, meta, nav links: the body face, sentence case, untracked */
 .label {
-  font-family: var(--font-display), ui-sans-serif, system-ui, sans-serif;
+  font-family: var(--font-body), ui-sans-serif, system-ui, sans-serif;
   font-weight: 500;
   font-size: var(--text-sm);
   line-height: 1.4;
   letter-spacing: 0;
 }
+/* Section kickers, figures: mono, kept short */
+.mono { font-family: var(--font-mono), ui-monospace, monospace; font-stretch: 87.5%; }
+.kicker { font-family: var(--font-mono), ui-monospace, monospace; font-stretch: 87.5%; font-size: 0.875rem; line-height: 1.4; color: var(--text-faint); }
+/* The expressive moment: one bitmap word in a heading */
+.pixel { font-family: var(--font-pixel), var(--font-display), serif; letter-spacing: -0.02em; }
 .lead { font-size: var(--text-lead); line-height: 1.5; }
 
 /* ───────────── Controls: keycaps (Cobalt), monochrome ───────────── */
@@ -44,7 +43,7 @@
   border-radius: var(--radius-input);
   background: var(--key-face);
   color: var(--text);
-  font: 500 var(--text-md) / 1 var(--font-display), ui-sans-serif, system-ui, sans-serif;
+  font: 500 var(--text-md) / 1 var(--font-body), ui-sans-serif, system-ui, sans-serif;
   box-shadow: var(--shadow-key);
   transition: transform var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out), background-color var(--dur-short) var(--ease-out);
   white-space: nowrap;
@@ -92,7 +91,7 @@
   min-height: 40px;
   padding: 0 var(--space-sm);
   border-radius: 4px;
-  font-family: var(--font-display), ui-sans-serif, system-ui, sans-serif;
+  font-family: var(--font-body), ui-sans-serif, system-ui, sans-serif;
   font-weight: 500;
   font-size: var(--text-sm);
   color: var(--text-muted);
@@ -161,3 +160,13 @@ html:not([data-hero-docked]) body:has([data-ring-hero]) [data-iris-chrome] { opa
 
 .no-scrollbar::-webkit-scrollbar { display: none; }
 .no-scrollbar { scrollbar-width: none; }
+
+/* Project names: bitmap at rest, sharpening through finer cuts on hover or focus. One cut's widths differ slightly
+   from the next, so the element keeps its resting box and nothing around it moves. */
+.sharpen { font-family: var(--font-pixel), var(--font-display), serif; }
+.sharpen:is(:hover, :focus-visible) { font-family: var(--font-display), serif; animation: sharpen 0.32s step-end; }
+@keyframes sharpen {
+  0% { font-family: var(--font-pixel-35), var(--font-display), serif; }
+  50% { font-family: var(--font-pixel-20), var(--font-display), serif; }
+  100% { font-family: var(--font-display), serif; }
+}

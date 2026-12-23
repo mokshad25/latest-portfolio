@@ -11,12 +11,8 @@ export const contentType = "image/png";
 
 export default async function OG() {
   const { meta } = portfolio;
-  const fs = join(process.cwd(), "node_modules/@fontsource");
-  const [serif, serifItalic, mono] = await Promise.all([
-    readFile(join(fs, "instrument-serif/files/instrument-serif-latin-400-normal.woff")),
-    readFile(join(fs, "instrument-serif/files/instrument-serif-latin-400-italic.woff")),
-    readFile(join(fs, "departure-mono/files/departure-mono-latin-400-normal.woff")),
-  ]);
+  const dir = join(process.cwd(), "app/_fonts");
+  const [display, pixel] = await Promise.all([readFile(join(dir, "redaction-og.ttf")), readFile(join(dir, "redaction-50-og.woff"))]);
   const dots = Array.from({ length: 22 * 12 }, (_, i) => i);
   return new ImageResponse(
     (
@@ -26,25 +22,24 @@ export default async function OG() {
             <div key={i} style={{ width: 9, height: 9, borderRadius: 9, background: (i * 7919) % 5 < 2 ? P.grey50 : P.charcoal700 }} />
           ))}
         </div>
-        <div style={{ display: "flex", fontFamily: "Mono", fontSize: 22, color: P.grey400 }}>{plain(meta.label)}</div>
+        <div style={{ display: "flex", fontFamily: "Display", fontSize: 30, color: P.grey400 }}>{plain(meta.label)}</div>
         <div style={{ display: "flex", flexDirection: "column" }}>
-          <div style={{ fontFamily: "Serif", fontSize: 104, lineHeight: 0.95, display: "flex", flexWrap: "wrap", maxWidth: 900 }}>
+          <div style={{ fontFamily: "Display", fontSize: 112, lineHeight: 0.95, letterSpacing: -4, display: "flex", flexWrap: "wrap", maxWidth: 900 }}>
             {meta.headline.map((p, i) => (
               <span key={i} style={{ color: P.grey50, whiteSpace: "pre" }}>
                 {p.text}
               </span>
             ))}
           </div>
-          <div style={{ fontFamily: "Mono", fontSize: 26, marginTop: 36, color: P.grey50, letterSpacing: 4 }}>{meta.name.toUpperCase()}</div>
+          <div style={{ fontFamily: "Pixel", fontSize: 52, marginTop: 36, color: P.grey50 }}>{meta.name}</div>
         </div>
       </div>
     ),
     {
       ...size,
       fonts: [
-        { name: "Serif", data: serif, style: "normal" },
-        { name: "Serif", data: serifItalic, style: "italic" },
-        { name: "Mono", data: mono, style: "normal" },
+        { name: "Display", data: display, style: "normal" },
+        { name: "Pixel", data: pixel, style: "normal" },
       ],
     }
   );

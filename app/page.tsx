@@ -1,5 +1,4 @@
 import { portfolio } from "@/content/portfolio";
-import { ProgressRail } from "@/components/ProgressRail";
 import { IrisScroll } from "@/components/ui/iris-scroll";
 import { RingHero } from "@/components/hero/RingHero";
 import { AsciiTrail } from "@/components/AsciiTrail";
@@ -16,7 +15,6 @@ export default function Home() {
   const s = portfolio.sections;
   return (
     <>
-      <ProgressRail />
       <AsciiTrail />
       <IrisScroll
         text="Big systems are just small decisions, made well."
@@ -24,7 +22,7 @@ export default function Home() {
         length={2}
         ground="var(--bg)"
         ink="var(--text)"
-        weight={500}
+        weight={400}
         reveal={<RingHero />}
         homeExtra="calc(-1 * (var(--nav-h) + var(--space-lg)))"
         backdrop={<LandingWallpaper />}

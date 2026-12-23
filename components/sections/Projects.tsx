@@ -1,37 +1,50 @@
+import Link from "next/link";
 import { portfolio } from "@/content/portfolio";
-import { plain } from "@/lib/text";
-import ProjectsZoom, { type ZoomProject } from "../ProjectsZoom";
+import { ProjectFeature } from "../work/ProjectFeature";
+import s from "../work/work.module.css";
 
-/** AI/ML first, then by `order`. */
-export const sortProjects = <T extends { category: string[]; order: number }>(ps: T[]) =>
-  [...ps].sort((a, b) => Number(b.category.includes("AI/ML")) - Number(a.category.includes("AI/ML")) || a.order - b.order);
+export const orderedProjects = [...portfolio.projects].sort((a, b) => a.order - b.order);
+const LAYOUTS = ["wide", "right", "left"] as const;
 
-/** Photographic covers for the zoom stage; projects without one fall back to their `media.src`. */
-const COVERS: Record<string, string> = {
-  "ai-detector": "/media/zoom/ai-detector.jpg",
-  focuslens: "/media/zoom/focuslens.jpg",
-  stockguard: "/media/zoom/stockguard.jpg",
-  tremor: "/media/zoom/tremor.jpg",
-  fakeshield: "/media/zoom/fakeshield.jpg",
-  netarchitect: "/media/zoom/network.jpg",
-};
-
-/** Covers light enough that the hero title needs dark ink. */
-const DARK_INK = new Set(["stockguard"]);
-
-/** Work: a full-screen scroll zoom through the three flagship builds, ending on the grid of everything. */
+/** Work: three featured projects, then everything else as plain rows. */
 export function Projects() {
-  const all = sortProjects(portfolio.projects);
-  const flagship = all.filter((p) => p.featured).slice(0, 3);
-  const rest = all.filter((p) => !flagship.includes(p));
-
-  const toZoom = (p: (typeof all)[number]): ZoomProject => ({
-    slug: p.slug,
-    name: plain(p.title),
-    cover: COVERS[p.slug] ?? p.media.src,
-    href: `/projects/${p.slug}`,
-    darkInk: DARK_INK.has(p.slug),
-  });
-
-  return <ProjectsZoom main={flagship.map(toZoom)} rest={rest.map(toZoom)} />;
+  const featured = orderedProjects.filter((p) => p.featured);
+  const rest = orderedProjects.filter((p) => !p.featured);
+  return (
+    <section id="projects" aria-labelledby="projects-title" className="relative pt-[var(--section-gap)]">
+      <div className="shell">
+        <h2 id="projects-title" className={`kicker ${s.section}`}>
+          Selected work
+        </h2>
+        {featured.map((p, i) => (
+          <ProjectFeature key={p.slug} project={p} layout={LAYOUTS[i % LAYOUTS.length]} />
+        ))}
+        <div className={s.more}>
+          <h3 className={s.moreTitle}>Also built</h3>
+          <ul className={s.list}>
+            {rest.map((p) => (
+              <li key={p.slug} id={`project-${p.slug}`} className={s.item}>
+                <h4>
+                  <Link href={`/projects/${p.slug}`}>{p.title}</Link>
+                </h4>
+                <p>{p.tagline}</p>
+                <span className={s.itemLinks}>
+                  {p.links.live && (
+                    <a href={p.links.live} target="_blank" rel="noopener" className="link">
+                      Demo<span className="sr-only"> of {p.title}</span>
+                    </a>
+                  )}
+                  {p.links.github && (
+                    <a href={p.links.github} target="_blank" rel="noopener" className="link">
+                      Code<span className="sr-only"> for {p.title}</span>
+                    </a>
+                  )}
+                </span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </section>
+  );
 }

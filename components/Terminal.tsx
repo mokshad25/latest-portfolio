@@ -142,7 +142,7 @@ export function Terminal() {
       className="m-auto w-[min(720px,92vw)] overflow-hidden rounded-[var(--radius-card)] border border-[var(--line-2)] bg-[var(--surface)] p-0 text-[var(--text)] shadow-[var(--shadow-card)] backdrop:bg-[color-mix(in_srgb,var(--black)_72%,transparent)]"
     >
       <div className="flex items-center justify-between border-b border-[var(--line)] bg-[var(--surface-2)] px-4 py-2">
-        <span className="font-[family-name:var(--font-mono)] text-[12px] text-[var(--text-muted)]">~/signal — zsh</span>
+        <span className="font-[family-name:var(--font-mono)] text-[13px] text-[var(--text-muted)]">~/signal — zsh</span>
         <button type="button" className="label min-h-8 rounded-[4px] border border-[var(--line-2)] px-2 text-[var(--text-muted)] transition-colors hover:text-[var(--text)]" onClick={() => setOpen(false)}>
           Esc
         </button>
