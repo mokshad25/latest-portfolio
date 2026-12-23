@@ -1,17 +1,14 @@
 "use client";
 
-import { type CSSProperties, useEffect, useMemo, useRef } from "react";
+import { useEffect, useMemo, useRef } from "react";
 import type { SkillGroup } from "@/content/types";
-import { cssVar } from "@/lib/dither";
-import { asciiMono } from "@/components/ascii/fonts";
+import { cssVar } from "@/lib/css";
 import { useSite } from "@/components/SiteProvider";
 import st from "./SkillRing.module.css";
 
 /**
- * Skills ring: every linked skill on one circle, grouped into category arcs, with Bezier curves
- * running inward to the projects (diamonds on an inner ring) that used them.
- * Ported from references/skills-ring-prototype.html: same maths, values and timings.
- * Colours are the prototype's greys re-expressed as mixes of --text over --bg, so it inverts in light mode.
+ * Skills ring: every linked skill on one circle, grouped into category arcs, with curves running inward to
+ * the projects (diamonds on an inner ring) that used it. Ink on paper; whatever you trace turns pen red.
  */
 
 export const RING_ORDER = ["AI / ML", "Backend", "Data", "Tools", "Security", "Frontend", "Languages"];
@@ -101,17 +98,17 @@ function buildGraph(groups: SkillGroup[], projects: { slug: string; title: strin
   return { S, P, PL, E, CAT, cats, slot };
 }
 
-type Api = { setMode: (c: string) => void; hoverList: (i: number | null) => void; toggleList: (i: number) => void; replay: () => void };
+type Api = { setMode: (c: string) => void; hoverList: (i: number | null) => void; toggleList: (i: number) => void };
 
 export function SkillRing({ groups, projects, mode }: { groups: SkillGroup[]; projects: { slug: string; title: string }[]; mode: string }) {
-  const { motionOff, theme } = useSite();
+  const { motionOff } = useSite();
   const cvRef = useRef<HTMLCanvasElement>(null);
   const stageRef = useRef<HTMLDivElement>(null);
   const liRefs = useRef<(HTMLLIElement | null)[]>([]);
   const api = useRef<Api | null>(null);
   const modeRef = useRef(mode);
-  // ink and background as rgb, re-read on theme change
-  const pal = useRef({ ink: [237, 237, 237], bg: [22, 22, 22] });
+  // ink, paper and pen as rgb
+  const pal = useRef({ ink: [16, 22, 21], bg: [238, 242, 240], pen: [201, 36, 26] });
 
   const graph = useMemo(() => buildGraph(groups, projects), [groups, projects]);
 
@@ -125,8 +122,8 @@ export function SkillRing({ groups, projects, mode }: { groups: SkillGroup[]; pr
       const d = probe.getImageData(0, 0, 1, 1).data;
       return [d[0], d[1], d[2]];
     };
-    pal.current = { ink: rgb(cssVar("--text"), [237, 237, 237]), bg: rgb(cssVar("--bg"), [22, 22, 22]) };
-  }, [theme]);
+    pal.current = { ink: rgb(cssVar("--ink"), pal.current.ink), bg: rgb(cssVar("--paper"), pal.current.bg), pen: rgb(cssVar("--pen"), pal.current.pen) };
+  }, []);
 
   useEffect(() => {
     modeRef.current = mode;
@@ -138,16 +135,17 @@ export function SkillRing({ groups, projects, mode }: { groups: SkillGroup[]; pr
     const g = cv.getContext("2d")!;
     const RM = motionOff;
     const { S, P, PL, E, CAT, cats, slot } = graph;
-    const mono = asciiMono.style.fontFamily;
-    const disp = `${cssVar("--font-display") || "ui-sans-serif"}, ui-sans-serif, system-ui, sans-serif`;
-    const MF = (px: number, w = 600) => `${w} ${px}px ${mono}, ui-monospace, monospace`;
+    const mono = cssVar("--font-mono");
+    const disp = cssVar("--font-display");
+    const MF = (px: number, w = 600) => `${w} ${px}px ${mono}`;
     const DF = (px: number) => `600 ${px}px ${disp}`;
-    // prototype grey v (0..255 on a #161616 page) at alpha a, in the current theme
+    // v runs from 22 (paper) to 255 (ink), at alpha a
     const col = (v: number, a: number) => {
       const f = (v - 22) / 233, { ink, bg } = pal.current;
       const c = (k: number) => Math.round(bg[k] + (ink[k] - bg[k]) * f);
       return `rgba(${c(0)},${c(1)},${c(2)},${a})`;
     };
+    const penCol = (a: number) => `rgba(${pal.current.pen.join(",")},${a})`;
     const bgCol = () => `rgb(${pal.current.bg.join(",")})`;
 
     S.forEach((s) => (s.fa = 1));
@@ -362,7 +360,7 @@ export function SkillRing({ groups, projects, mode }: { groups: SkillGroup[]; pr
           g.lineTo(p2.x, p2.y);
           g.stroke();
         });
-        const txt = c.toUpperCase();
+        const txt = c;
         g.font = MF(14);
         g.fillStyle = col(225, C.a * gA);
         g.textAlign = "center";
@@ -389,7 +387,7 @@ export function SkillRing({ groups, projects, mode }: { groups: SkillGroup[]; pr
         const b = bez(e);
         const vis = (0.22 + 0.7 * e.on) * al * gA;
         if (vis < 0.005) return;
-        g.strokeStyle = col(237, vis);
+        g.strokeStyle = e.on > 0.5 ? penCol(vis) : col(237, vis);
         g.lineWidth = 1.3 + 0.9 * e.on;
         g.beginPath();
         g.moveTo(b[0].x, b[0].y);
@@ -419,15 +417,11 @@ export function SkillRing({ groups, projects, mode }: { groups: SkillGroup[]; pr
         }
         const q = bp(bez(p.e), p.t);
         const al = Math.sin(p.t * Math.PI) * Math.min(p.e.s.fa, p.e.p.fa) * gA;
-        g.fillStyle = col(255, al);
+        g.fillStyle = penCol(al);
         g.beginPath();
         g.arc(q.x, q.y, 2.6, 0, TAU);
         g.fill();
-        g.fillStyle = col(255, al * 0.2);
-        g.beginPath();
-        g.arc(q.x, q.y, 7, 0, TAU);
-        g.fill();
-      }
+              }
       // skills: dots and radial labels
       S.forEach((s) => {
         const a = s.base + rot, al = s.fa * gA;
@@ -498,7 +492,7 @@ export function SkillRing({ groups, projects, mode }: { groups: SkillGroup[]; pr
         g.font = MF(14);
         g.fillStyle = col(200, cA);
         g.fillText(
-          focus.t === "s" ? `${focus.cat.toUpperCase()} · ${focus.w} PROJECT${focus.w > 1 ? "S" : ""}` : `${focus.links.length} SKILLS`,
+          focus.t === "s" ? `${focus.cat} · ${focus.w} project${focus.w > 1 ? "s" : ""}` : `${focus.links.length} skills`,
           CX,
           CY + 28
         );
@@ -508,7 +502,7 @@ export function SkillRing({ groups, projects, mode }: { groups: SkillGroup[]; pr
         g.fillText(curMode === "All" ? String(S.length) : String(S.filter(inCat).length), CX, CY + 10);
         g.font = MF(14);
         g.fillStyle = col(200, cA);
-        g.fillText(curMode === "All" ? `SKILLS · ${PL.length} PROJECTS` : `${curMode.toUpperCase()} SKILLS`, CX, CY + 36);
+        g.fillText(curMode === "All" ? `skills · ${PL.length} projects` : `${curMode} skills`, CX, CY + 36);
       }
       // intro swarm
       if (intro) {
@@ -566,10 +560,6 @@ export function SkillRing({ groups, projects, mode }: { groups: SkillGroup[]; pr
       setMode,
       hoverList: (i) => (hoverL = i === null ? null : P[i]),
       toggleList: (i) => (sel = sel === P[i] ? null : P[i]),
-      replay: () => {
-        started = true;
-        startIntro();
-      },
     };
 
     let alive = true;
@@ -595,10 +585,10 @@ export function SkillRing({ groups, projects, mode }: { groups: SkillGroup[]; pr
   }, [graph, motionOff]);
 
   return (
-    <div style={{ "--ring-mono": `${asciiMono.style.fontFamily}, ui-monospace, monospace` } as CSSProperties}>
+    <div>
       <div className={st.wrap}>
         <div>
-          <div className={st.label}>PROJECTS</div>
+          <div className={st.label}>Projects, by number of skills used</div>
           <ul className={st.plist}>
             {graph.P.map((p) => (
               <li
@@ -627,16 +617,11 @@ export function SkillRing({ groups, projects, mode }: { groups: SkillGroup[]; pr
           </ul>
         </div>
         <div className={st.stage} ref={stageRef}>
-          <canvas ref={cvRef} role="img" aria-label="Ring of skills connected to projects. Use the Grid view for a text list." />
+          <canvas ref={cvRef} role="img" aria-label="Ring of skills connected to projects. A text list follows." />
         </div>
       </div>
       <div className={st.foot}>
-        <div>Hover a skill or a project to trace the connections. Click to pin.</div>
-        {!motionOff && (
-          <button type="button" className={st.replay} onClick={() => api.current?.replay()}>
-            Replay intro
-          </button>
-        )}
+        <div>Point at a skill or a project to trace the connections. Click to pin one.</div>
       </div>
     </div>
   );

@@ -1,39 +1,34 @@
+import Link from "next/link";
 import { portfolio } from "@/content/portfolio";
-import { isReal, Rich } from "@/lib/text";
-import { CertificateList } from "../CertificateList";
-import { Reveal } from "../Reveal";
-import { SectionHeader } from "../SectionHeader";
+import s from "./sections.module.css";
 
 export function Achievements() {
-  const { achievements, certificates } = portfolio;
+  const { achievements, certificates, projects } = portfolio;
+  const title = (slug?: string) => projects.find((p) => p.slug === slug)?.title;
   return (
-    <section id="achievements" aria-labelledby="achievements-title" className="relative pt-[var(--section-gap)]">
-      <div className="shell">
-        <SectionHeader id="achievements" numbered={false} kicker="Achievements" title={<>Built under <span>deadline</span></>} />
-        <Reveal as="ol" className="mb-[var(--space-3xl)] border-t border-[var(--line)]">
-          {achievements.map((a) => (
-            <li key={a.title} className="grid gap-x-[var(--gap-columns)] gap-y-1 border-b border-[var(--line)] py-[var(--space-lg)] md:grid-cols-12 md:items-baseline">
-              <span className="label num text-[var(--text-muted)] md:col-span-2">
-                <Rich>{a.date}</Rich>
-              </span>
-              <span className="block text-[length:var(--text-xl)] font-semibold leading-[1.2] tracking-[var(--tracking-display)] [font-family:var(--font-display)] md:col-span-5">
-                {isReal(a.link) ? (
-                  <a href={a.link} target="_blank" rel="noopener" className="link">
-                    <Rich>{a.title}</Rich>
-                  </a>
-                ) : (
-                  <Rich>{a.title}</Rich>
-                )}
-              </span>
-              <span className="text-[var(--text-muted)] md:col-span-3">{a.organiser}</span>
-              <span className="label md:col-span-2 md:text-right">
-                <Rich>{a.result}</Rich>
-              </span>
+    <section id="achievements" aria-labelledby="achievements-title" className="section shell">
+      <h2 id="achievements-title" className="h-section" data-quake="0.4">Built under deadline</h2>
+      <ul className={s.awards}>
+        {achievements.map((a) => (
+          <li key={a.title}>
+            <h3 className="h-title">{a.title}</h3>
+            <p className="muted">{[a.organiser, a.date].filter(Boolean).join(", ")}</p>
+            <p>
+              {a.result && <strong>{a.result} with </strong>}
+              <Link href={`/projects/${a.project}`} className="link tap">{title(a.project)}</Link>
+            </p>
+          </li>
+        ))}
+      </ul>
+      <div className={s.certs}>
+        <h3 className="h-title">Certificates</h3>
+        <ul>
+          {certificates.map((c) => (
+            <li key={c.title}>
+              {c.title} <span className="muted">{c.issuer}, {c.date}</span>
             </li>
           ))}
-        </Reveal>
-        <h3 className="mb-[var(--space-xl)] text-[length:var(--text-title)]">Certificates</h3>
-        <CertificateList items={certificates} />
+        </ul>
       </div>
     </section>
   );

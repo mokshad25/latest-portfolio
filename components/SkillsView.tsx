@@ -1,61 +1,55 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { useState } from "react";
 import type { SkillGroup } from "@/content/types";
 import { RING_ORDER, SkillRing } from "./skills/SkillRing";
-import { SkillsPour } from "./SkillsPour";
+import s from "./skills/skills.module.css";
 
 /**
- * Skills: the skills ring is the main view, with a Graph / Grid toggle and area filters.
- * Under 600px it opens in the Grid view (the ring is still one click away).
+ * The ring on wide screens, with area filters and a switch to a plain list. Phones get the list. The list is
+ * always in the page, so screen readers never depend on the canvas.
  */
-export function SkillsView({
-  groups,
-  projects,
-  titles,
-}: {
-  groups: SkillGroup[];
-  projects: { slug: string; title: string }[];
-  titles: Record<string, string>;
-}) {
-  const [view, setView] = useState<"graph" | "grid">("graph");
-  const [cat, setCat] = useState<string>("All");
-
-  // open in Grid on narrow screens (decided once, on mount)
-  useEffect(() => {
-    // eslint-disable-next-line react-hooks/set-state-in-effect -- one-time viewport check after hydration
-    if (innerWidth < 600) setView("grid");
-  }, []);
-
-  // the grid was unmounted while the ring showed: re-measure scroll triggers once it is back
-  useEffect(() => {
-    const id = requestAnimationFrame(() => ScrollTrigger.refresh());
-    return () => cancelAnimationFrame(id);
-  }, [view]);
-
-  const cats = ["All", ...RING_ORDER.filter((c) => groups.some((g) => g.category === c && g.items.some((i) => i.projects?.length)))];
-
+export function SkillsView({ groups, projects }: { groups: SkillGroup[]; projects: { slug: string; title: string }[] }) {
+  const [view, setView] = useState<"map" | "list">("map");
+  const [area, setArea] = useState("All");
+  const titles = Object.fromEntries(projects.map((p) => [p.slug, p.title]));
+  const areas = ["All", ...RING_ORDER.filter((c) => groups.some((g) => g.category === c && g.items.some((i) => i.projects?.length)))];
   return (
-    <div>
-      <div className="mb-[var(--space-md)] flex flex-wrap items-center justify-between gap-4">
-        <div role="group" aria-label="Skills view" className="seg">
-          <button type="button" aria-pressed={view === "graph"} onClick={() => setView("graph")}>
-            Graph
-          </button>
-          <button type="button" aria-pressed={view === "grid"} onClick={() => setView("grid")}>
-            Grid
-          </button>
-        </div>
-        <div role="group" aria-label="Filter by area" className="seg" style={{ visibility: view === "graph" ? undefined : "hidden" }}>
-          {cats.map((c) => (
-            <button key={c} type="button" aria-pressed={cat === c} onClick={() => setCat(c)}>
+    <div className={s.view} data-view={view}>
+      <div className={s.controls}>
+        <div role="group" aria-label="Filter the map by area" className={s.areas} data-off={view === "list" || undefined}>
+          {areas.map((c) => (
+            <button key={c} type="button" aria-pressed={area === c} onClick={() => setArea(c)}>
               {c}
             </button>
           ))}
         </div>
+        <button type="button" className="link link--strong" onClick={() => setView(view === "map" ? "list" : "map")}>
+          {view === "map" ? "Show as a list" : "Show as a map"}
+        </button>
       </div>
-      {view === "graph" ? <SkillRing groups={groups} projects={projects} mode={cat} /> : <SkillsPour groups={groups} titles={titles} />}
+      {view === "map" && (
+        <div className={s.map}>
+          <SkillRing groups={groups} projects={projects} mode={area} />
+        </div>
+      )}
+      <dl className={s.list}>
+        {groups.map((g) => (
+          <div key={g.category}>
+            <dt className="h-title">{g.category}</dt>
+            <dd>
+              <ul>
+                {g.items.map((i) => (
+                  <li key={i.name}>
+                    <strong>{i.name}</strong>
+                    {i.projects?.length ? <span className="small muted">{i.projects.map((p) => titles[p]).filter(Boolean).join(", ")}</span> : null}
+                  </li>
+                ))}
+              </ul>
+            </dd>
+          </div>
+        ))}
+      </dl>
     </div>
   );
 }
