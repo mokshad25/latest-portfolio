@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { useSite } from "../SiteProvider";
 import s from "./footer.module.css";
 
 /*
@@ -169,8 +170,10 @@ const HI_KEY = "runner-hi";
 type Ob = { k: string; x: number; y: number; w: number; h: number };
 
 export function RunnerGame() {
+  const { theme } = useSite();
   const boxRef = useRef<HTMLDivElement>(null);
   const cvRef = useRef<HTMLCanvasElement>(null);
+  const colorsRef = useRef<() => void>(() => {});
 
   useEffect(() => {
     const box = boxRef.current!;
@@ -190,10 +193,10 @@ export function RunnerGame() {
     let PX = 3;
     let GY = 0;
     const css = (n: string) => getComputedStyle(box).getPropertyValue(n).trim();
-    let INK = "#101615";
-    let BG = "#eef2f0";
-    let MUT = "#4a5653";
-    let LINE = "#a9b8b1";
+    let INK = "#EDEDED";
+    let BG = "#000000";
+    let MUT = "#7B7B7B";
+    let LINE = "#3A3A3A";
     let FONT = "13px monospace";
     function colors() {
       INK = css("--f-ink") || INK;
@@ -203,6 +206,7 @@ export function RunnerGame() {
       const fam = getComputedStyle(document.documentElement).getPropertyValue("--font-mono").trim();
       FONT = `13px ${fam || "monospace"}`;
     }
+    colorsRef.current = colors;
 
     const dot = (x: number, y: number, sz: number, c: string) => {
       m.fillStyle = c;
@@ -443,16 +447,6 @@ export function RunnerGame() {
     /* ---------- loop ---------- */
     let last = performance.now();
     let raf = 0;
-    let near = false; // drawn only while on screen
-    const drawIo = new IntersectionObserver(([e]) => {
-      near = e.isIntersecting;
-      if (near && !raf && ready) {
-        last = performance.now();
-        raf = requestAnimationFrame(frame);
-      }
-    });
-    let ready = false;
-    drawIo.observe(box);
     function frame(now: number) {
       const dt = Math.min(2.5, (now - last) / 16.667);
       last = now;
@@ -585,7 +579,7 @@ export function RunnerGame() {
         g.fillStyle = MUT;
         g.fillText(Math.floor(score) >= hi && hi > 0 ? "New high score. Space or tap to retry." : "Space or tap to retry", W / 2, H / 2 - 14);
       }
-      raf = near ? requestAnimationFrame(frame) : 0;
+      raf = requestAnimationFrame(frame);
     }
 
     let rt: ReturnType<typeof setTimeout>;
@@ -615,7 +609,6 @@ export function RunnerGame() {
         setTouch();
         ro.observe(box);
         last = performance.now();
-        ready = true;
         raf = requestAnimationFrame(frame);
       });
 
@@ -624,7 +617,6 @@ export function RunnerGame() {
       cancelAnimationFrame(raf);
       clearTimeout(rt);
       io.disconnect();
-      drawIo.disconnect();
       ro.disconnect();
       removeEventListener("keydown", onKeyDown);
       removeEventListener("keyup", onKeyUp);
@@ -634,6 +626,12 @@ export function RunnerGame() {
       removeEventListener("pointercancel", onUp);
     };
   }, []);
+
+  // theme change: re-read colours once the new [data-theme] applies (the loop redraws every frame)
+  useEffect(() => {
+    const id = requestAnimationFrame(() => colorsRef.current());
+    return () => cancelAnimationFrame(id);
+  }, [theme]);
 
   return (
     <div

@@ -1,6 +1,6 @@
 // Content snapshot for the redesign: visible text, links and images per route + the data file.
 // Usage: node scripts/content-snapshot.mjs [outfile] (dev server on :3000)
-import { writeFileSync } from "node:fs";
+import { writeFileSync, readFileSync } from "node:fs";
 
 const BASE = process.env.BASE ?? "http://localhost:3000";
 const out = process.argv[2] ?? "redesign-content-snapshot.md";
@@ -28,7 +28,10 @@ for (const r of routes) {
   json[r] = { status: res.status, text, links, imgs, labels };
   md += `\n## Route \`${r}\` (HTTP ${res.status})\n\n### Text runs (${text.length})\n\n${text.map((t) => `- ${t}`).join("\n")}\n\n### Links (${links.length})\n\n${links.map((l) => `- ${l}`).join("\n")}\n\n### Images (${imgs.length})\n\n${imgs.map((l) => `- ${l}`).join("\n") || "- (none)"}\n\n### Aria labels (${labels.length})\n\n${labels.map((l) => `- ${l}`).join("\n")}\n`;
 }
+const term = readFileSync(new URL("../components/Terminal.tsx", import.meta.url), "utf8");
+const termStrings = [...term.matchAll(/text: [`"]([^`"]+)[`"]/g)].map((m) => m[1]);
+md += `\n## Terminal (Ctrl+K) strings\n\n${termStrings.map((t) => `- ${t}`).join("\n")}\n`;
 md += `\n## Data file: content/portfolio.ts\n\n\`\`\`json\n${JSON.stringify(portfolio, null, 2)}\n\`\`\`\n`;
 writeFileSync(out, md);
-writeFileSync(out.replace(/\.md$/, ".json"), JSON.stringify({ routes: json, data: portfolio }, null, 2));
+writeFileSync(out.replace(/\.md$/, ".json"), JSON.stringify({ routes: json, terminal: termStrings, data: portfolio }, null, 2));
 console.log(`wrote ${out}`, Object.fromEntries(Object.entries(json).map(([k, v]) => [k, v.text.length])));

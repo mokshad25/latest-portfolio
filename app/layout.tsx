@@ -1,41 +1,59 @@
 import type { Metadata, Viewport } from "next";
+import { Suspense } from "react";
 import { Analytics } from "@vercel/analytics/next";
 import { portfolio } from "@/content/portfolio";
-import { RESUME_URL, SITE_URL } from "@/lib/site";
-import { archivo, sometype } from "./fonts";
-import { Nav } from "@/components/Nav";
-import { SiteProvider } from "@/components/SiteProvider";
+import { plain } from "@/lib/text";
+import { palette } from "@/lib/palette";
+import { body, display, loader, mono } from "./fonts";
+import { SiteProvider, bootScript } from "@/components/SiteProvider";
 import { SmoothScroll } from "@/components/SmoothScroll";
+import { Nav } from "@/components/Nav";
 import { SiteFooter } from "@/components/footer/SiteFooter";
+import { Terminal } from "@/components/Terminal";
+import { ShatterLayer } from "@/components/GlassShatter";
 import "./globals.css";
 
 const { meta } = portfolio;
-const title = `${meta.name}: AI and backend engineer`;
 
 export const metadata: Metadata = {
-  metadataBase: new URL(SITE_URL),
-  title: { default: title, template: `%s | ${meta.name}` },
-  description: meta.description,
-  alternates: { canonical: "./" },
-  openGraph: { title, description: meta.description, url: "./", siteName: meta.name, type: "website" },
-  twitter: { card: "summary_large_image", title, description: meta.description },
+  metadataBase: new URL(meta.siteUrl),
+  title: { default: `${meta.name}: ${plain(meta.headlinePlain)}`, template: `%s | ${meta.name}` },
+  description: plain(meta.description),
+  openGraph: {
+    title: `${meta.name}: AI/ML engineer`,
+    description: plain(meta.description),
+    url: meta.siteUrl,
+    siteName: meta.name,
+    type: "website",
+  },
+  twitter: { card: "summary_large_image", title: `${meta.name}: AI/ML engineer`, description: plain(meta.description) },
 };
 
-export const viewport: Viewport = { themeColor: "#eef2f0" };
+export const viewport: Viewport = {
+  themeColor: palette.void,
+};
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" suppressHydrationWarning className={`${archivo.variable} ${sometype.variable}`}>
+    <html
+      lang="en"
+      data-theme="dark"
+      suppressHydrationWarning
+      className={`${display.variable} ${body.variable} ${mono.variable} ${loader.variable}`}
+    >
       <head>
-        {/* set before first paint: entrances and the opening only exist when JS does */}
-        <script dangerouslySetInnerHTML={{ __html: "document.documentElement.dataset.js=''" }} />
+        <script dangerouslySetInnerHTML={{ __html: bootScript }} />
       </head>
       <body>
         <SiteProvider>
-          <SmoothScroll />
-          <Nav name={meta.name} resume={RESUME_URL} />
+          <Suspense fallback={null}>
+            <SmoothScroll />
+          </Suspense>
+          <Nav />
           <main id="main">{children}</main>
           <SiteFooter />
+          <Terminal />
+          <ShatterLayer />
         </SiteProvider>
         <Analytics />
       </body>

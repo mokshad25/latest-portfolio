@@ -1,28 +1,36 @@
 "use client";
 
-import { Children, cloneElement, isValidElement, useEffect, useRef, type CSSProperties, type ReactElement, type ReactNode } from "react";
+import { useEffect, useRef, type ReactNode } from "react";
+import { gsap } from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { useSite } from "./SiteProvider";
 
-/** Children rise in once, in order, as the group enters. Visible without JS and with reduced motion (globals.css). */
-export function Reveal({ children, className, as: Tag = "div" }: { children: ReactNode; className?: string; as?: "div" | "ul" | "ol" | "dl" }) {
+gsap.registerPlugin(ScrollTrigger);
+
+/** Fades + lifts direct children in as they enter (expo.out). Plain, visible content without JS or with motion off. */
+export function Reveal({ children, className = "", as: Tag = "div", stagger = 0.08 }: { children: ReactNode; className?: string; as?: "div" | "ul" | "ol"; stagger?: number }) {
   const ref = useRef<HTMLElement>(null);
+  const { motionOff } = useSite();
   useEffect(() => {
-    const el = ref.current!;
-    const io = new IntersectionObserver(
-      ([e]) => {
-        if (!e.isIntersecting && e.boundingClientRect.top > 0) return;
-        el.setAttribute("data-in", "");
-        io.disconnect();
-      },
-      { rootMargin: "0px 0px -12% 0px" }
-    );
-    io.observe(el);
-    return () => io.disconnect();
-  }, []);
+    const el = ref.current;
+    if (!el || motionOff) return;
+    const items = Array.from(el.children) as HTMLElement[];
+    const ctx = gsap.context(() => {
+      gsap.from(items, {
+        opacity: 0,
+        y: 28,
+        duration: 0.8,
+        ease: "expo.out",
+        stagger,
+        scrollTrigger: { trigger: el, start: "top 85%", toggleActions: "play none none reverse" },
+      });
+    }, el);
+    return () => ctx.revert();
+  }, [motionOff, stagger]);
   return (
-    <Tag ref={ref as never} data-reveal className={className}>
-      {Children.map(children, (c, i) =>
-        isValidElement(c) ? cloneElement(c as ReactElement<{ style?: CSSProperties }>, { style: { ...(c.props as { style?: CSSProperties }).style, "--i": i } as CSSProperties }) : c
-      )}
+    // @ts-expect-error polymorphic ref
+    <Tag ref={ref} className={className}>
+      {children}
     </Tag>
   );
 }

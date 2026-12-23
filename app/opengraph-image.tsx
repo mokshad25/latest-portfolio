@@ -1,31 +1,51 @@
 import { ImageResponse } from "next/og";
-import { readFileSync } from "node:fs";
+import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { portfolio } from "@/content/portfolio";
-import { burst } from "@/content/traces/tremor-burst";
+import { plain } from "@/lib/text";
+import { palette as P } from "@/lib/palette";
 
-const { meta } = portfolio;
-export const alt = `${meta.name}. ${meta.headline}`;
+export const alt = `${portfolio.meta.name}: AI/ML engineer`;
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
-// read once at load, which lets the image be built ahead instead of per request
-const font = readFileSync(join(process.cwd(), "app/_og/archivo-700.woff"));
-
-export default function OG() {
-  const d = burst.errors.map((e, i) => `${i ? "L" : "M"}${((i / 899) * 1200).toFixed(1)} ${(240 - (burst.lines[i] ? e / burst.lines[i] : 0) * 210).toFixed(1)}`).join("");
+export default async function OG() {
+  const { meta } = portfolio;
+  const fs = join(process.cwd(), "node_modules/@fontsource");
+  const [serif, serifItalic, mono] = await Promise.all([
+    readFile(join(fs, "instrument-serif/files/instrument-serif-latin-400-normal.woff")),
+    readFile(join(fs, "instrument-serif/files/instrument-serif-latin-400-italic.woff")),
+    readFile(join(fs, "departure-mono/files/departure-mono-latin-400-normal.woff")),
+  ]);
+  const dots = Array.from({ length: 22 * 12 }, (_, i) => i);
   return new ImageResponse(
     (
-      <div style={{ width: "100%", height: "100%", display: "flex", flexDirection: "column", justifyContent: "space-between", background: "#eef2f0", color: "#101615", fontFamily: "Archivo", paddingTop: 60 }}>
-        <div style={{ display: "flex", flexDirection: "column", padding: "0 64px" }}>
-          <div style={{ fontSize: 34 }}>{meta.name}</div>
-          <div style={{ fontSize: 88, lineHeight: 1, letterSpacing: -4, marginTop: 24, maxWidth: 960 }}>{meta.headline}</div>
+      <div style={{ width: "100%", height: "100%", display: "flex", flexDirection: "column", justifyContent: "space-between", background: P.charcoal900, color: P.grey50, padding: 64, position: "relative" }}>
+        <div style={{ position: "absolute", right: 40, top: 40, display: "flex", flexWrap: "wrap", width: 330, gap: 6, opacity: 0.5 }}>
+          {dots.map((i) => (
+            <div key={i} style={{ width: 9, height: 9, borderRadius: 9, background: (i * 7919) % 5 < 2 ? P.grey50 : P.charcoal700 }} />
+          ))}
         </div>
-        <svg width="1200" height="250" viewBox="0 0 1200 250">
-          <path d={d} fill="none" stroke="#c9241a" strokeWidth="2.5" />
-        </svg>
+        <div style={{ display: "flex", fontFamily: "Mono", fontSize: 22, color: P.grey400 }}>{plain(meta.label)}</div>
+        <div style={{ display: "flex", flexDirection: "column" }}>
+          <div style={{ fontFamily: "Serif", fontSize: 104, lineHeight: 0.95, display: "flex", flexWrap: "wrap", maxWidth: 900 }}>
+            {meta.headline.map((p, i) => (
+              <span key={i} style={{ color: P.grey50, whiteSpace: "pre" }}>
+                {p.text}
+              </span>
+            ))}
+          </div>
+          <div style={{ fontFamily: "Mono", fontSize: 26, marginTop: 36, color: P.grey50, letterSpacing: 4 }}>{meta.name.toUpperCase()}</div>
+        </div>
       </div>
     ),
-    { ...size, fonts: [{ name: "Archivo", data: font, style: "normal", weight: 700 }] }
+    {
+      ...size,
+      fonts: [
+        { name: "Serif", data: serif, style: "normal" },
+        { name: "Serif", data: serifItalic, style: "italic" },
+        { name: "Mono", data: mono, style: "normal" },
+      ],
+    }
   );
 }

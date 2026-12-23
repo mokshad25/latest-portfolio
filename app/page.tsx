@@ -1,44 +1,40 @@
 import { portfolio } from "@/content/portfolio";
-import { SITE_URL } from "@/lib/site";
-import { Opening } from "@/components/Opening";
-import { Rail } from "@/components/trace/Rail";
-import { Hero } from "@/components/sections/Hero";
-import { Work } from "@/components/sections/Work";
+import { ProgressRail } from "@/components/ProgressRail";
+import { IrisScroll } from "@/components/ui/iris-scroll";
+import { RingHero } from "@/components/hero/RingHero";
+import { AsciiTrail } from "@/components/AsciiTrail";
 import { Experience } from "@/components/sections/Experience";
+import { Projects } from "@/components/sections/Projects";
 import { Skills } from "@/components/sections/Skills";
 import { About } from "@/components/sections/About";
 import { Achievements } from "@/components/sections/Achievements";
-import { Contact } from "@/components/sections/Contact";
+import { ContactSection } from "@/components/footer/ContactSection";
+import { LandingWallpaper } from "@/components/ui/landing-wallpaper";
 
-const { meta, socials } = portfolio;
-const person = {
-  "@context": "https://schema.org",
-  "@type": "Person",
-  name: meta.name,
-  url: SITE_URL,
-  email: meta.email,
-  jobTitle: "AI Team Lead",
-  worksFor: { "@type": "Organization", name: "icebrkr" },
-  affiliation: { "@type": "CollegeOrUniversity", name: "SRM Institute of Science and Technology" },
-  sameAs: socials.filter((x) => x.icon !== "email").map((x) => x.url),
-};
-
+/** Section order is fixed by the spec (proof before story); visibility comes from `portfolio.sections`. */
 export default function Home() {
+  const s = portfolio.sections;
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(person).replace(/</g, "\\u003c") }} />
-      <Opening text={meta.opening} at={5}>
-        <Hero />
-      </Opening>
-      <div className="relative mx-auto max-w-[var(--container)]">
-        <Rail />
-        <Work />
-        <Experience />
-        <Skills />
-        <About />
-        <Achievements />
-        <Contact />
-      </div>
+      <ProgressRail />
+      <AsciiTrail />
+      <IrisScroll
+        text="Big systems are just small decisions, made well."
+        at={5}
+        length={2}
+        ground="var(--bg)"
+        ink="var(--text)"
+        weight={500}
+        reveal={<RingHero />}
+        homeExtra="calc(-1 * (var(--nav-h) + var(--space-lg)))"
+        backdrop={<LandingWallpaper />}
+      />
+      {s.experience && <Experience />}
+      {s.projects && <Projects />}
+      {s.skills && <Skills />}
+      {s.about && <About />}
+      {s.certificates && <Achievements />}
+      {s.connect && <ContactSection />}
     </>
   );
 }
