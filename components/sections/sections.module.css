@@ -1,0 +1,50 @@
+/* ── Hero ── */
+.hero { min-height: 100svh; display: flex; flex-direction: column; gap: clamp(24px, 3.4svh, 44px); padding-top: calc(var(--nav-h) + clamp(20px, 4svh, 56px)); padding-bottom: 20px; }
+.heroTop { display: grid; gap: clamp(20px, 3.4svh, 40px); }
+.heroName { display: block; font-size: clamp(1.25rem, 1.5vw, 1.625rem); font-weight: 600; letter-spacing: -0.015em; margin-bottom: clamp(12px, 1.8svh, 24px); }
+.heroLine { display: block; font-size: min(var(--t-hero), 14.5svh); max-width: 14.5ch; margin-left: -0.04em; }
+.heroFoot { display: flex; justify-content: space-between; align-items: end; gap: 24px 48px; flex-wrap: wrap; }
+.heroFoot p { max-width: 50ch; }
+.actions { display: flex; flex-wrap: wrap; gap: 12px; }
+.heroChart { flex: 1; display: flex; padding-left: calc(max(0px, (100% - var(--container)) / 2) + var(--rail)); }
+
+/* ── Experience ── */
+.jobs { margin-top: clamp(36px, 4.4vw, 72px); display: grid; gap: clamp(40px, 4.4vw, 72px); }
+.job { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 9fr); gap: 12px 32px; }
+.when { display: flex; flex-direction: column; padding-top: 4px; }
+.jobBody { display: grid; gap: 14px; max-width: 64ch; }
+.jobBody > .lead { margin-top: -10px; }
+.jobBody ul { display: grid; gap: 8px; }
+
+/* ── About ── */
+.about { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 48px 32px; align-items: start; }
+.portrait { grid-column: 1 / 6; background: var(--ink); }
+.portrait img { width: 100%; }
+.aboutText { grid-column: 6 / -1; padding-left: clamp(0px, 3vw, 48px); display: grid; gap: clamp(28px, 3vw, 48px); }
+.paras { display: grid; gap: 18px; max-width: 54ch; }
+.aboutFacts > div { display: grid; grid-template-columns: 8.5rem minmax(0, 1fr); gap: 16px; padding: 12px 0; border-top: 1px solid var(--rule-2); }
+
+/* ── Awards ── */
+.awards { margin-top: clamp(28px, 3vw, 48px); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; }
+.awards li { display: grid; gap: 8px; align-content: start; border-top: 1.5px solid var(--ink); padding-top: 18px; }
+.certs { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 12px 32px; margin-top: clamp(48px, 5vw, 80px); }
+.certs ul { display: grid; gap: 10px; padding-top: 4px; }
+
+/* ── Contact ── */
+.contact { display: grid; justify-items: start; gap: clamp(28px, 3vw, 44px); }
+.contactTitle { font-size: clamp(2.25rem, 5.6vw + 0.5rem, 6.5rem); max-width: 17ch; }
+.mail { font-size: clamp(1.25rem, 3.3vw, 3.25rem); font-weight: 500; letter-spacing: -0.03em; line-height: 1.2; text-decoration-color: var(--pen); text-decoration-thickness: 2px; text-underline-offset: 0.2em; overflow-wrap: anywhere; }
+.mail:hover { color: var(--pen); }
+
+@media (max-width: 900px) {
+  .about { grid-template-columns: minmax(0, 1fr); }
+  .portrait, .aboutText { grid-column: 1 / -1; padding-left: 0; }
+  .portrait { max-width: 480px; order: 2; }
+  .awards, .certs { grid-template-columns: 1fr; }
+}
+@media (max-width: 640px) {
+  .job { grid-template-columns: 1fr; }
+  .aboutFacts > div { grid-template-columns: 1fr; gap: 2px; }
+  .hero .actions { width: 100%; }
+  .hero .actions > a { flex: 1; }
+}

@@ -1,7 +1,7 @@
 import { redirect } from "next/navigation";
-import { portfolio } from "@/content/portfolio";
+import { RESUME_URL } from "@/lib/site";
 
-/** /resume → the resume PDF set in content/portfolio.ts */
+/** /resume opens the PDF, or the contact section until there is one. */
 export function GET() {
-  redirect(portfolio.meta.resumeUrl);
+  redirect(RESUME_URL ?? "/#contact");
 }
