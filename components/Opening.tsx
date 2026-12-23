@@ -30,11 +30,11 @@ export function Opening({ text, at, children }: { text: string; at: number; chil
       L.style.clipPath = "";
       return;
     }
-    let raf = 0;
+    let raf = 0, gone = false;
     // the line rises into place on load: follow it until it has settled
     const settled = performance.now() + 1100;
     const wake = () => {
-      if (!raf) raf = requestAnimationFrame(draw);
+      if (!raf && !gone) raf = requestAnimationFrame(draw);
     };
     const draw = () => {
       raf = 0;
@@ -64,6 +64,7 @@ export function Opening({ text, at, children }: { text: string; at: number; chil
     document.fonts.ready.then(wake);
     draw();
     return () => {
+      gone = true;
       cancelAnimationFrame(raf);
       removeEventListener("scroll", wake);
       removeEventListener("resize", wake);
