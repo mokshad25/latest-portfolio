@@ -5,15 +5,15 @@ import ProjectsZoom, { type ZoomProject } from "../ProjectsZoom";
 export const orderedProjects = [...portfolio.projects].sort((a, b) => a.order - b.order);
 
 /** The zoom tour: the first three are dived into, the rest fill the grid around them, nearest first. */
-const TOUR = ["tremor", "fakeshield", "stockguard"];
+const TOUR = ["tremor", "screenforge", "fakeshield"];
 const COVERS: Record<string, string> = {
   tremor: "/work/tremor-landing.webp",
+  screenforge: "/work/screenforge-alarm.webp",
   fakeshield: "/media/zoom/fakeshield.jpg",
-  stockguard: "/media/zoom/stockguard.jpg",
   "driver-mirror-ai": "/media/driver-mirror-ai.svg",
   focuslens: "/media/zoom/focuslens.jpg",
   "ai-study-planner": "/media/ai-study-planner.svg",
-  screenforge: "/work/screenforge-alarm.webp",
+  stockguard: "/media/zoom/stockguard.jpg",
   "securecorp-dashboard": "/media/securecorp-dashboard.svg",
   "job-platform": "/media/job-platform.svg",
   "club-blog": "/media/club-blog.svg",
