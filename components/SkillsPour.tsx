@@ -5,7 +5,6 @@ import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import type { SkillGroup } from "@/content/types";
 import { cssVar } from "@/lib/dither";
-import { scrollToTarget } from "@/lib/lenis";
 import { useSite } from "./SiteProvider";
 
 gsap.registerPlugin(ScrollTrigger);
@@ -158,7 +157,7 @@ export function SkillsPour({ groups, titles }: { groups: SkillGroup[]; titles: R
                     {item.projects.map((slug, i) => (
                       <span key={slug}>
                         {i ? ", " : ""}
-                        <a href={`#project-${slug}`} onClick={(e) => (e.preventDefault(), scrollToTarget(`#project-${slug}`))} className="link text-[var(--text)]">
+                        <a href={`/projects/${slug}`} className="link text-[var(--text)]">
                           {titles[slug] ?? slug}
                         </a>
                       </span>

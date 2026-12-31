@@ -4,7 +4,10 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { portfolio } from "@/content/portfolio";
 import { orderedProjects } from "@/components/sections/Projects";
+import { ComparisonTable } from "@/components/work/ComparisonTable";
+import { DemoButton, DemoHeader } from "@/components/work/DemoHeader";
 import { IncidentTrace } from "@/components/work/IncidentTrace";
+import { PipelineDiagram } from "@/components/work/PipelineDiagram";
 import { ProjectFacts } from "@/components/work/ProjectFacts";
 import { ProjectVisual } from "@/components/work/ProjectVisual";
 import { Shot } from "@/components/work/Shot";
@@ -35,9 +38,9 @@ async function ProjectBody({ params }: { params: Promise<{ slug: string }> }) {
   if (!p) notFound();
   const next = orderedProjects[(orderedProjects.indexOf(p) + 1) % orderedProjects.length];
 
-  return (
-    <article className={`shell ${s.page}`}>
-      <Link href={`/#project-${p.slug}`} className="label link inline-flex min-h-11 items-center">
+  const head = (
+    <>
+      <Link href="/#projects" className="label link inline-flex min-h-11 items-center">
         All work
       </Link>
       <header className={s.head}>
@@ -48,20 +51,27 @@ async function ProjectBody({ params }: { params: Promise<{ slug: string }> }) {
             {p.claim && <p>{p.tagline}</p>}
             <p>{p.role}</p>
           </div>
-          <p className={s.links}>
+          <div className={s.links}>
+            {p.video && <DemoButton />}
             {p.links.live && (
               <a href={p.links.live} target="_blank" rel="noopener" className="key key--primary">
                 Open the demo
               </a>
             )}
             {p.links.github && (
-              <a href={p.links.github} target="_blank" rel="noopener" className={p.links.live ? "key" : "key key--primary"}>
-                Code
+              <a href={p.links.github} target="_blank" rel="noopener" className={p.links.live || p.video ? "key" : "key key--primary"}>
+                {p.video ? "View on GitHub" : "Code"}
               </a>
             )}
-          </p>
+          </div>
         </div>
       </header>
+    </>
+  );
+
+  return (
+    <article className={`shell ${s.page}`}>
+      {p.video ? <DemoHeader video={p.video} title={p.title}>{head}</DemoHeader> : head}
 
       <div className={s.visual}>
         <ProjectVisual project={p} priority sizes="(max-width: 1440px) 92vw, 1312px" />
@@ -74,7 +84,7 @@ async function ProjectBody({ params }: { params: Promise<{ slug: string }> }) {
           <p className="lead">{p.problem}</p>
         </section>
         <section>
-          <h2 className={s.partTitle}>What I built</h2>
+          <h2 className={s.partTitle}>{p.solutionTitle ?? "What I built"}</h2>
           <p className="lead">{p.solution}</p>
         </section>
       </div>
@@ -86,6 +96,16 @@ async function ProjectBody({ params }: { params: Promise<{ slug: string }> }) {
           {c.figure === "incident" && (
             <div className={s.figure}>
               <IncidentTrace />
+            </div>
+          )}
+          {c.figure === "pipeline" && (
+            <div className={s.figure}>
+              <PipelineDiagram />
+            </div>
+          )}
+          {c.figure === "comparison" && (
+            <div className={s.figure}>
+              <ComparisonTable />
             </div>
           )}
           {c.shot !== undefined && p.shots?.[c.shot] && (

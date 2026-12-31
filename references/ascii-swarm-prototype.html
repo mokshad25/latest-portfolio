@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ASCII swarm prototype</title>
+<meta name="claude:search" content="A scrolling portfolio prototype on a plain black page where grid-aligned ASCII characters flicker like a text-mode display and travel between shapes as you scroll: a name, a computer, the word Projects, the words More projects, a small graph, a portrait and the word Contact. The cursor makes nearby characters sparkle. Similar to ASCII art, text-mode and particle morph scroll sites.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;700&family=Instrument+Serif&family=IBM+Plex+Mono:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#050505;--ink:#EDEDED;--mut:#8C8C8C;--line:#222;--srf:#111}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Instrument Sans",system-ui,sans-serif;overflow-x:clip}
+h2{font:400 clamp(34px,4vw,48px)/1.05 "Instrument Serif",Georgia,serif;margin:0 0 20px}
+p{margin:0 0 12px}
+a{color:inherit}
+#sw{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<canvas id="sw" aria-hidden="true"></canvas>
+
+<style>
+.cn{position:fixed;z-index:3;font-size:14px;color:var(--mut);padding:20px max(3vw,16px)}
+.tl{top:0;left:0;color:var(--ink)}.tr{top:0;right:0}.bl{bottom:0;left:0}
+</style>
+<div class="cn tl">Mokshad Kanaujia</div>
+<div class="cn tr" id="where" aria-live="polite">Home</div>
+<div class="cn bl">Open to internships</div>
+
+<style>
+main{position:relative;z-index:1}
+section{min-height:100svh;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;padding:12vh max(6vw,16px)}
+section[data-side=t],section[data-side=c]{grid-template-columns:minmax(0,1fr);align-items:start;padding-top:50vh}
+section[data-side=c]{align-items:end;padding-bottom:12vh}
+.tx{max-width:440px}
+.wide{max-width:1000px;width:100%;margin:0 auto}
+ul{list-style:none;margin:0;padding:0}
+li{padding:12px 0;border-top:1px solid var(--line)}
+li b{font-weight:500;display:block}
+li span{color:var(--mut);font-size:15px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));column-gap:40px}
+.lead{text-align:center;max-width:560px;margin:0 auto;color:var(--mut)}
+.mut{color:var(--mut)}
+.big{font-size:clamp(22px,3vw,34px);text-align:center}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border:1px solid var(--line);border-radius:22px;font:inherit;font-size:15px;color:var(--ink);background:var(--srf);cursor:pointer}
+.btn:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+@media(max-width:899px){section{grid-template-columns:minmax(0,1fr);align-content:start;padding-top:14vh}section[data-side=t]{padding-top:38vh}.tx{max-width:none}}
+</style>
+<main>
+  <section data-shape="title" data-side="c" data-name="Home">
+    <h1 class="sr">Mokshad Kanaujia</h1>
+    <p class="lead">AI engineer building models, the backend behind them and the interface people use.</p>
+  </section>
+
+  <section data-shape="computer" data-side="r" data-name="Experience" id="experience">
+    <div class="tx">
+      <h2>Experience</h2>
+      <ul>
+        <li><b>AI Team Lead, IB Fridge</b><span>icebrkr · Jul 2026 to present</span></li>
+        <li><b>UI/UX Designer Intern</b><span>EvoDoc · May to Jul 2026</span></li>
+        <li><b>B2B Sales and Dealer Onboarding</b><span>Hub4Estate</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section data-shape="projects" data-side="t" data-name="Projects" id="projects">
+    <div class="wide">
+      <h2 class="sr">Projects</h2>
+      <ul class="cols">
+        <li><b>AI Detector</b><span>Detects AI-written text and returns a confidence score.</span></li>
+        <li><b>Driver Mirror AI</b><span>Real-time drowsiness detection at 30fps.</span></li>
+        <li><b>FocusLens</b><span>Local-first insight into browsing habits.</span></li>
+        <li><b>StockGuard</b><span>An AI reorder agent that asks before it spends.</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section data-shape="more" data-side="t" data-name="More projects" id="more">
+    <div class="wide">
+      <h2 class="sr">More projects</h2>
+      <ul class="cols">
+        <li><b>AI Study Planner</b><span>FastAPI, React</span></li>
+        <li><b>SecureCorp Dashboard</b><span>Node.js, MySQL, role-based access</span></li>
+        <li><b>TREMOR</b><span>Log anomaly detection, rebuilt in Go</span></li>
+        <li><b>LinkedIn-style Job Platform</b><span>Next.js, Supabase</span></li>
+        <li><b>FakeShield</b><span>Chrome extension that flags fake reviews</span></li>
+        <li><b>NetArchitect</b><span>Network topology designer</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section data-shape="graph" data-side="r" data-name="Skills" id="skills">
+    <div class="tx">
+      <h2>Skills</h2>
+      <ul>
+        <li><b>AI and ML</b><span>PyTorch, TensorFlow, Transformers, OpenCV</span></li>
+        <li><b>Backend</b><span>FastAPI, Flask, Node.js, REST</span></li>
+        <li><b>Security</b><span>Kali Linux, auth, network security</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section data-shape="portrait" data-side="r" data-name="Portrait" id="portrait">
+    <div class="tx">
+      <h2>In characters</h2>
+      <p class="mut">This bust is a stand-in shape. Load a photo to see it drawn in characters.</p>
+      <label class="btn" for="ph">Use my photo</label>
+      <input id="ph" type="file" accept="image/*" class="sr">
+    </div>
+  </section>
+
+  <section data-shape="contact" data-side="t" data-name="Contact" id="contact">
+    <div class="wide">
+      <h2 class="sr">Contact</h2>
+      <p class="big"><a href="mailto:mokshadkanaujia@gmail.com">mokshadkanaujia@gmail.com</a></p>
+      <p class="lead"><a href="https://github.com/mokshad25">github.com/mokshad25</a></p>
+    </div>
+  </section>
+</main>
+
+<style>
+#tune{position:fixed;right:max(3vw,16px);bottom:16px;z-index:4;background:var(--srf);border:1px solid var(--line);border-radius:14px;font-size:14px;max-width:min(300px,calc(100vw - 32px))}
+#tune summary{cursor:pointer;padding:0 16px;min-height:44px;display:flex;align-items:center}
+#tune .b{padding:4px 16px 16px;display:grid;gap:10px}
+#tune label{display:grid;gap:4px;color:var(--mut)}
+#tune input[type=range]{width:100%;accent-color:#EDEDED}
+#tune select{font:inherit;font-size:16px;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:8px;min-height:40px;padding:0 8px}
+#tune .ck{display:flex;align-items:center;gap:8px;color:var(--ink)}
+#tune small{color:var(--mut);font-size:13px}
+</style>
+<details id="tune">
+  <summary>Tune the ASCII</summary>
+  <div class="b">
+    <label for="st">Style
+      <select id="st"><option value="textured">Textured (reference look)</option><option value="clean">Clean (sharp ASCII art)</option></select>
+    </label>
+    <label for="cell">Cell size <span id="cv"></span><input id="cell" type="range" min="5" max="12" step="1" value="8"></label>
+    <label for="sp">Travel speed <span id="spv"></span><input id="sp" type="range" min="0.5" max="2" step="0.1" value="1"></label>
+    <label for="gs">Character set
+      <select id="gs"><option value="field">Field . : - + x * # % @</option><option value="binary">Binary 0 1</option><option value="code">Code { } &lt; &gt; /</option></select>
+    </label>
+    <label class="ck" for="fl"><input id="fl" type="checkbox" checked> Flicker</label>
+    <label class="ck" for="mc"><input id="mc" type="checkbox"> Marching column</label>
+    <small>Prototype: copy and shapes are placeholders.</small>
+  </div>
+</details>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const cv=$('sw'),ctx=cv.getContext('2d');
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const RAMPS={field:' .:-+x*#%@',binary:' .0101',code:' .:;/<>{}#'};
+const COLS=['#A3A3A3','#DCDCDC','#FFFFFF'];
+const secs=[...document.querySelectorAll('[data-shape]')];
+const CLEAN={field:{s:'#',m:'+',l:':',e:true},binary:{s:'1',m:'0',l:'.',e:false},code:{s:'#',m:'=',l:':',e:true}};
+const TONAL={computer:1,graph:1,portrait:1};
+let style='textured',gset='field',ramp=RAMPS.field,CELL=8,CW=8,CH=12.8,speed=1,flick=!RM,march=false,W=0,H=0,DPR=1,atlas=[],photo=null;
+let N=0,px,py,vx,vy,tx,ty,tw,has,ntx,nty,ntw,nhas,go,vis,cu,te,nte,to,nto;
+let active=-1,cache=[],mx=-9999,my=-9999,t0=performance.now()/1000,last=t0,S=0,intro=true;
+const M=40,mpx=new Float32Array(M),mpy=new Float32Array(M),mvx=new Float32Array(M),mvy=new Float32Array(M),mf=new Float32Array(M);
+const TAU=Math.PI*2;
+
+const hash=(x,y)=>{const s=Math.sin(x*127.1+y*311.7)*43758.5453;return s-Math.floor(s)};
+const noise=(x,y)=>{const ix=Math.floor(x),iy=Math.floor(y),fx=x-ix,fy=y-iy,ux=fx*fx*(3-2*fx),uy=fy*fy*(3-2*fy);
+  const a=hash(ix,iy),b=hash(ix+1,iy),c=hash(ix,iy+1),d=hash(ix+1,iy+1);return a+(b-a)*ux+(c-a)*uy+(a-b-c+d)*ux*uy};
+const seeded=s=>()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+const rr=(g,x,y,w,h,r)=>{g.beginPath();g.roundRect(x,y,w,h,r)};
+const ln=(g,a,b,c,d)=>{g.beginPath();g.moveTo(a,b);g.lineTo(c,d);g.stroke()};
+const dot=(g,x,y,r)=>{g.beginPath();g.arc(x,y,r,0,TAU);g.fill()};
+const SANS='"Instrument Sans",sans-serif';
+function words(g,w,h,lines){
+  g.font=`700 100px ${SANS}`;const m=Math.max(...lines.map(l=>g.measureText(l).width));
+  const s=Math.min(w*0.98/m*100,h*0.92/lines.length);g.font=`700 ${s}px ${SANS}`;
+  g.textAlign='center';g.textBaseline='middle';
+  lines.forEach((l,i)=>g.fillText(l,w/2,h/2+(i-(lines.length-1)/2)*s*0.98));
+}
+
+const SH={
+  title(g,w,h){words(g,w,h,['MOKSHAD','KANAUJIA'])},
+  projects(g,w,h){words(g,w,h,['PROJECTS'])},
+  more(g,w,h){words(g,w,h,['MORE PROJECTS'])},
+  contact(g,w,h){words(g,w,h,['CONTACT'])},
+  computer(g,w,h){
+    const s=Math.min(w,h*1.15),cx=w/2,top=(h-s*0.86)/2;
+    const mw=s*0.86,mh=s*0.54,mx0=cx-mw/2;
+    g.fillStyle='rgba(255,255,255,.95)';rr(g,mx0,top,mw,mh,s*0.03);g.fill();
+    const sx=mx0+s*0.035,sy=top+s*0.035,sw=mw-s*0.07,sh=mh-s*0.07;
+    g.globalCompositeOperation='destination-out';g.fillStyle='rgba(0,0,0,.78)';g.fillRect(sx,sy,sw,sh);
+    g.globalCompositeOperation='source-over';
+    const lines=[[0.06,0.55],[0.06,0.38],[0.12,0.62],[0.12,0.3],[0.06,0.46],[0.18,0.4],[0.06,0.22]];
+    lines.forEach((l,i)=>{g.fillStyle=`rgba(255,255,255,${i%3?0.55:0.85})`;g.fillRect(sx+sw*l[0],sy+sh*(0.12+i*0.115),sw*l[1],sh*0.055)});
+    g.fillStyle='rgba(255,255,255,.95)';g.fillRect(sx+sw*0.06+sw*0.24,sy+sh*0.12+6*sh*0.115,sw*0.02,sh*0.07);
+    g.fillStyle='rgba(255,255,255,.7)';g.fillRect(cx-s*0.04,top+mh,s*0.08,s*0.1);
+    g.fillStyle='rgba(255,255,255,.85)';g.beginPath();g.moveTo(cx-s*0.16,top+mh+s*0.13);g.lineTo(cx+s*0.16,top+mh+s*0.13);g.lineTo(cx+s*0.12,top+mh+s*0.1);g.lineTo(cx-s*0.12,top+mh+s*0.1);g.fill();
+    const ky=top+mh+s*0.17,kw=s*0.7,kh=s*0.1;
+    g.fillStyle='rgba(255,255,255,.4)';g.beginPath();g.moveTo(cx-kw/2+s*0.04,ky);g.lineTo(cx+kw/2-s*0.04,ky);g.lineTo(cx+kw/2,ky+kh);g.lineTo(cx-kw/2,ky+kh);g.fill();
+    g.fillStyle='rgba(255,255,255,.9)';
+    for(let r=0;r<3;r++)for(let c=0;c<12;c++){const t=(r+0.5)/3,x0=cx-kw/2+s*0.04*(1-t)+s*0.02,x1=cx+kw/2-s*0.04*(1-t)-s*0.02,kx=x0+(x1-x0)*(c+0.5)/12;dot(g,kx,ky+kh*t,s*0.008)}
+  },
+  graph(g,w,h){
+    const R=seeded(5),m=Math.min(w,h)*0.78,cx=w/2,cy=h/2,hubs=[],leaves=[];
+    for(let i=0;i<5;i++){const a=i/5*TAU-0.4+R()*0.3,d=m*(0.3+R()*0.08);hubs.push([cx+Math.cos(a)*d,cy+Math.sin(a)*d,a])}
+    hubs.forEach(hb=>{for(let j=0;j<3;j++){const a=hb[2]+(j-1)*0.6,d=m*(0.13+R()*0.04);leaves.push([hb[0]+Math.cos(a)*d,hb[1]+Math.sin(a)*d,hb])}});
+    g.lineWidth=Math.max(7,CH*0.95);g.globalAlpha=0.55;
+    hubs.forEach(hb=>ln(g,cx,cy,hb[0],hb[1]));leaves.forEach(l=>ln(g,l[2][0],l[2][1],l[0],l[1]));
+    g.globalAlpha=1;dot(g,cx,cy,m*0.09);hubs.forEach(hb=>dot(g,hb[0],hb[1],m*0.06));leaves.forEach(l=>dot(g,l[0],l[1],m*0.035));
+  },
+  portrait(g,w,h){
+    const s=Math.min(w,h*0.82),cx=w/2,top=(h-s*1.15)/2;
+    let gr=g.createRadialGradient(cx-s*0.12,top+s*0.95,10,cx,top+s*1.1,s*0.6);
+    gr.addColorStop(0,'rgba(255,255,255,.95)');gr.addColorStop(1,'rgba(255,255,255,.22)');
+    g.fillStyle=gr;g.beginPath();g.ellipse(cx,top+s*1.2,s*0.44,s*0.36,0,Math.PI,0);g.fill();
+    g.fillStyle='rgba(255,255,255,.5)';g.fillRect(cx-s*0.08,top+s*0.55,s*0.16,s*0.32);
+    gr=g.createRadialGradient(cx-s*0.08,top+s*0.32,4,cx,top+s*0.38,s*0.26);
+    gr.addColorStop(0,'rgba(255,255,255,1)');gr.addColorStop(1,'rgba(255,255,255,.3)');
+    g.fillStyle=gr;g.beginPath();g.ellipse(cx,top+s*0.38,s*0.17,s*0.22,0,0,TAU);g.fill();
+    g.globalCompositeOperation='destination-out';g.fillStyle='rgba(0,0,0,.55)';
+    g.beginPath();g.ellipse(cx,top+s*0.22,s*0.18,s*0.1,0,Math.PI,0);g.fill();
+    g.globalCompositeOperation='source-over';
+  }
+};
+
+function boxFor(sec){
+  const sd=sec.dataset.side,k=sec.dataset.shape==='graph'?0.82:1;
+  let b;
+  if(W<900)b=sd==='c'?{x:W*0.04,y:H*0.16,w:W*0.92,h:H*0.42}:sd==='t'?{x:W*0.04,y:H*0.1,w:W*0.92,h:H*0.24}:{x:W*0.06,y:H*0.52,w:W*0.88,h:H*0.4};
+  else b=sd==='c'?{x:W*0.05,y:H*0.1,w:W*0.9,h:H*0.58}:sd==='t'?{x:W*0.04,y:H*0.08,w:W*0.92,h:H*0.38}:{x:W*0.5,y:H*0.12,w:W*0.46,h:H*0.76};
+  if(k<1){const nw=b.w*k,nh=b.h*k;b={x:b.x+(b.w-nw)/2,y:b.y+(b.h-nh)/2,w:nw,h:nh}}
+  return b;
+}
+
+function sample(sec){
+  const b=boxFor(sec),c=document.createElement('canvas');c.width=Math.max(1,b.w|0);c.height=Math.max(1,b.h|0);
+  const g=c.getContext('2d',{willReadFrequently:true});g.fillStyle=g.strokeStyle='#fff';g.lineCap='round';
+  const kind=sec.dataset.shape,usePhoto=kind==='portrait'&&photo;
+  if(usePhoto){const s=Math.max(c.width/photo.width,c.height/photo.height),iw=photo.width*s,ih=photo.height*s;g.drawImage(photo,(c.width-iw)/2,(c.height-ih)/2,iw,ih)}
+  else SH[kind](g,c.width,c.height);
+  const d=g.getImageData(0,0,c.width,c.height).data,pts=[];
+  const at=(x,y)=>{x=Math.min(c.width-1,Math.max(0,x|0));y=Math.min(c.height-1,Math.max(0,y|0));const i=(y*c.width+x)*4;return usePhoto?(d[i]*0.3+d[i+1]*0.59+d[i+2]*0.11)/255:d[i+3]/255};
+  const c0=Math.ceil(b.x/CW),c1=Math.floor((b.x+b.w)/CW),r0=Math.ceil(b.y/CH),r1=Math.floor((b.y+b.h)/CH);
+  const nq=Math.max(0,c1-c0),nr=Math.max(0,r1-r0),C=new Float32Array(nq*nr);
+  let lo=1,hi=0;
+  for(let r=0;r<nr;r++)for(let q=0;q<nq;q++){
+    const lx=(q+c0)*CW-b.x,ly=(r+r0)*CH-b.y;let v=0;
+    for(let sy=0;sy<4;sy++)for(let sx=0;sx<4;sx++)v+=at(lx+(sx+0.5)*CW/4,ly+(sy+0.5)*CH/4);
+    v/=16;C[r*nq+q]=v;if(v<lo)lo=v;if(v>hi)hi=v;
+  }
+  if(usePhoto)for(let i=0;i<C.length;i++)C[i]=(C[i]-lo)/Math.max(0.001,hi-lo);
+  const tonal=!!TONAL[kind],T=style==='clean'?(tonal?0.22:0.45):(tonal?0.26:0.28);
+  const cov=(q,r)=>q<0||r<0||q>=nq||r>=nr?0:C[r*nq+q];
+  for(let r=0;r<nr;r++)for(let q=0;q<nq;q++){
+    const v=C[r*nq+q];if(v<T)continue;
+    let e=null;
+    if(style==='clean'&&!tonal&&(cov(q-1,r)<T||cov(q+1,r)<T||cov(q,r-1)<T||cov(q,r+1)<T)){
+      const gx=cov(q+1,r)-cov(q-1,r)+0.5*(cov(q+1,r-1)-cov(q-1,r-1)+cov(q+1,r+1)-cov(q-1,r+1));
+      const gy=cov(q,r+1)-cov(q,r-1)+0.5*(cov(q-1,r+1)-cov(q-1,r-1)+cov(q+1,r+1)-cov(q+1,r-1));
+      if(Math.hypot(gx,gy)>0.35){let a=(Math.atan2(gy,gx)*180/Math.PI+90+360)%180;
+        e=a<22.5||a>=157.5?'-':a<67.5?'\\':a<112.5?'|':'/';}
+      else e='+';
+    }
+    pts.push([(q+c0+0.5)*CW,(r+r0+0.5)*CH,v,e,tonal]);
+  }
+  return{pts,b};
+}
+
+function alloc(n){
+  const old=N,keep=(a,f)=>{const z=f(n);if(a)z.set(a.subarray(0,Math.min(old,n)));return z};
+  const F=k=>new Float32Array(k),U=k=>new Uint8Array(k);
+  px=keep(px,F);py=keep(py,F);vx=keep(vx,F);vy=keep(vy,F);tx=keep(tx,F);ty=keep(ty,F);tw=keep(tw,F);
+  ntx=keep(ntx,F);nty=keep(nty,F);ntw=keep(ntw,F);go=keep(go,F);vis=keep(vis,F);cu=keep(cu,F);
+  has=keep(has,U);nhas=keep(nhas,U);to=keep(to,U);nto=keep(nto,U);
+  const A=a=>{const z=new Array(n).fill(null);if(a)for(let i=0;i<Math.min(old,n);i++)z[i]=a[i];return z};te=A(te);nte=A(nte);
+  for(let i=old;i<n;i++){px[i]=W/2;py[i]=H/2;cu[i]=Math.random()<0.5?-1:1}
+  N=n;
+}
+
+function rebuild(){
+  cache=secs.map(sample);
+  const need=Math.min(14000,Math.max(...cache.map(c=>c.pts.length)));
+  if(need>N)alloc(need);
+  active=-1;
+}
+
+function retarget(k,instant){
+  const s=cache[k],cx=s.b.x+s.b.w/2,cy=s.b.y+s.b.h/2,n=Math.min(s.pts.length,N);
+  const ang=new Float32Array(N);for(let i=0;i<N;i++)ang[i]=Math.atan2(py[i]-cy,px[i]-cx);
+  const P=Array.from({length:N},(_,i)=>i).sort((a,b)=>ang[a]-ang[b]);
+  const Q=s.pts.slice(0,n).map(p=>[p[0],p[1],p[2],Math.atan2(p[1]-cy,p[0]-cx),p[3],p[4]]).sort((a,b)=>a[3]-b[3]);
+  const now=performance.now()/1000;
+  for(let i=0;i<N;i++){nhas[i]=0;go[i]=now+(instant||RM?0:Math.random()*0.6/speed)}
+  for(let j=0;j<n;j++){const i=P[Math.floor(j*N/n)];ntx[i]=Q[j][0];nty[i]=Q[j][1];ntw[i]=Q[j][2];nhas[i]=1;nte[i]=Q[j][4];nto[i]=Q[j][5]?1:0;
+    if(instant){px[i]=Q[j][0];py[i]=Q[j][1];vx[i]=vy[i]=0}}
+}
+
+function path(k,f){
+  const b=cache[k].b,cx=b.x+b.w/2,cy=b.y+b.h/2;
+  return[cx+b.w*0.5*Math.sin(f*TAU),cy+b.h*0.62*Math.sin(f*TAU*2)];
+}
+
+function buildAtlas(){
+  atlas=COLS.map(col=>{const m={};const cw=Math.ceil(CW*DPR),ch=Math.ceil(CH*DPR);
+    const fz=style==='clean'?`700 ${Math.min(ch*0.98,cw/0.6)}px`:`600 ${ch*0.7}px`;
+    for(const c of new Set(Object.values(RAMPS).join('')+'*/\\|-+=#:')){if(c===' ')continue;const a=document.createElement('canvas');a.width=cw;a.height=ch;const g=a.getContext('2d');
+      g.font=`${fz} "IBM Plex Mono",ui-monospace,monospace`;g.fillStyle=col;g.textAlign='center';g.textBaseline='middle';g.fillText(c,cw/2,ch/2);m[c]=a}
+    return m});
+}
+
+let lastW=0,lastH=0;
+function size(force){
+  const w=innerWidth,h=innerHeight;
+  if(!force&&w===lastW&&Math.abs(h-lastH)<120)return;
+  lastW=w;lastH=h;W=w;H=h;DPR=Math.min(2,devicePixelRatio||1);
+  CW=W<700?Math.max(5,CELL-1):CELL;CH=CW*(style==='clean'?1.25:1.6);
+  cv.width=W*DPR;cv.height=H*DPR;buildAtlas();rebuild();
+}
+
+function frame(){
+  const now=performance.now()/1000,dt=Math.min(0.05,now-last),t=now-t0;last=now;
+  let best=0,bd=1e9,oy=0;
+  for(let k=0;k<secs.length;k++){const r=secs[k].getBoundingClientRect(),d=r.top+r.height/2-H/2;if(Math.abs(d)<bd){bd=Math.abs(d);best=k;oy=d}}
+  if(best!==active){retarget(best,active<0);active=best;$('where').textContent=secs[best].dataset.name}
+  oy=style==='clean'?0:Math.max(-H*0.35,Math.min(H*0.35,oy*0.35));
+  const sweep=intro?W*(-0.1+1.35*(1-(1-Math.min(1,t/1.8))**2)):1e9;if(intro&&t>1.8)intro=false;
+  const K=9*speed,len=ramp.length;
+  ctx.clearRect(0,0,cv.width,cv.height);
+  const cwP=CW*DPR,chP=CH*DPR;
+  for(let i=0;i<N;i++){
+    if(go[i]&&now>=go[i]){tx[i]=ntx[i];ty[i]=nty[i];tw[i]=ntw[i];has[i]=nhas[i];te[i]=nte[i];to[i]=nto[i];go[i]=0}
+    let moving=false;
+    if(has[i]){
+      const dx=tx[i]-px[i],dy=ty[i]+oy-py[i],ds=Math.hypot(dx,dy);
+      if(ds<0.6&&Math.abs(vx[i])+Math.abs(vy[i])<4){px[i]=tx[i];py[i]=ty[i]+oy;vx[i]=vy[i]=0}
+      else{moving=ds>CH;vx[i]+=dx*K*dt;vy[i]+=dy*K*dt;
+        if(ds>40&&!RM){vx[i]+=-dy/ds*cu[i]*70*dt;vy[i]+=dx/ds*cu[i]*70*dt}
+        const dm=Math.exp(-4.6*dt);vx[i]*=dm;vy[i]*=dm;px[i]+=vx[i]*dt;py[i]+=vy[i]*dt}
+    }
+    const want=has[i]&&px[i]<sweep?1:0;vis[i]+=(want-vis[i])*Math.min(1,dt*(want?6:3));
+    if(vis[i]<0.02)continue;
+    const gx=Math.round(px[i]/CW-0.5),gy=Math.round(py[i]/CH-0.5);
+    if(style==='clean'){
+      const cs=CLEAN[gset],v=tw[i],rg=RAMPS[gset];let ch,ci;
+      if(to[i]){ch=gset==='binary'?(v>0.6?'1':v>0.35?'0':'.'):rg[1+Math.min(rg.length-2,Math.floor(v*(rg.length-1)))];ci=v>0.7?2:1}
+      else if(te[i]){ch=cs.e?te[i]:cs.m;ci=2}
+      else{ch=v>0.7?cs.s:v>0.5?cs.m:cs.l;ci=2}
+      const ex=px[i]-mx,ey=py[i]-my,tk=Math.floor(t*10);
+      if(ex*ex+ey*ey<4900&&hash(gx+tk,gy)<0.35)ch=rg[1+Math.floor(hash(gy,gx+tk)*(rg.length-1))];
+      else if(flick&&hash(gx+Math.floor(t*2+hash(gx,gy)*5)*13.1,gy)<0.012)ch=rg[1+Math.floor(hash(gx*3.1,gy+tk)*(rg.length-1))];
+      ctx.globalAlpha=vis[i]*(ci===2?1:0.78);
+      const im=atlas[ci][ch];if(im)ctx.drawImage(im,gx*cwP,gy*chP);
+      continue;
+    }
+    let lvl=0.18+tw[i]*0.7+noise(gx*0.09+t*0.05,gy*0.09-t*0.04)*0.16;
+    if(flick){const tick=Math.floor(t*1.5+hash(gx,gy)*7);lvl+=(hash(gx+tick*17.31,gy)-0.5)*0.2;if(hash(gx*1.7+tick*3.13,gy*1.7)<0.06)continue}
+    const ex=px[i]-mx,ey=py[i]-my,e2=ex*ex+ey*ey;
+    if(e2<12100){const k=1-Math.sqrt(e2)/110;lvl+=k*0.45+(hash(gx+Math.floor(t*12),gy)-0.5)*k*0.6}
+    if(moving)lvl*=0.92;
+    lvl=Math.max(0,Math.min(0.999,lvl));
+    const ch=ramp[Math.floor(lvl*len)];if(ch===' ')continue;
+    ctx.globalAlpha=vis[i]*(0.6+0.4*lvl);
+    ctx.drawImage(atlas[lvl<0.4?0:lvl<0.75?1:2][ch],gx*cwP,gy*chP);
+  }
+  if(march&&active>=0){
+    S+=dt*speed/12;const st=atlas[2]['*'];
+    for(let j=0;j<M;j++){
+      const f=((S-j*0.006)%1+1)%1,p=path(active,f);
+      mvx[j]+=(p[0]-mpx[j])*40*dt;mvy[j]+=(p[1]+oy-mpy[j])*40*dt;const dm=Math.exp(-9*dt);mvx[j]*=dm;mvy[j]*=dm;mpx[j]+=mvx[j]*dt;mpy[j]+=mvy[j]*dt;
+      ctx.globalAlpha=0.9;ctx.drawImage(st,Math.round(mpx[j]/CW-0.5)*cwP,Math.round(mpy[j]/CH-0.5)*chP);
+    }
+  }
+  ctx.globalAlpha=1;
+  requestAnimationFrame(frame);
+}
+
+addEventListener('pointermove',e=>{if(e.pointerType==='mouse'){mx=e.clientX;my=e.clientY}},{passive:true});
+document.addEventListener('pointerleave',()=>{mx=my=-9999});
+let rt=0;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>size(false),200)});
+
+const cIn=$('cell'),spIn=$('sp');
+const show=()=>{$('cv').textContent=cIn.value+'px';$('spv').textContent=Number(spIn.value).toFixed(1)+'x'};
+cIn.addEventListener('input',()=>{show();CELL=+cIn.value;size(true)});
+spIn.addEventListener('input',()=>{show();speed=+spIn.value});
+$('gs').addEventListener('change',e=>{gset=RAMPS[e.target.value]?e.target.value:'field';ramp=RAMPS[gset]});
+$('st').addEventListener('change',e=>{style=e.target.value==='textured'?'textured':'clean';size(true)});
+$('fl').addEventListener('change',e=>{flick=e.target.checked&&!RM});
+$('mc').addEventListener('change',e=>{march=e.target.checked&&!RM;S=0});
+$('ph').addEventListener('change',e=>{
+  const f=e.target.files&&e.target.files[0];if(!f)return;
+  const img=new Image();img.onload=()=>{photo=img;const k=secs.findIndex(s=>s.dataset.shape==='portrait');cache[k]=sample(secs[k]);if(cache[k].pts.length>N)alloc(Math.min(14000,cache[k].pts.length));if(active===k)retarget(k)};
+  img.src=URL.createObjectURL(f);
+});
+
+const fonts=Promise.all(['700 40px "Instrument Sans"','600 12px "IBM Plex Mono"','700 12px "IBM Plex Mono"'].map(f=>document.fonts.load(f)));
+Promise.race([fonts,new Promise(r=>setTimeout(r,1500))]).then(()=>{
+  show();size(true);if(RM)$('fl').checked=false;
+  requestAnimationFrame(frame);
+});
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>

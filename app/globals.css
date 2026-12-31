@@ -160,13 +160,3 @@ html:not([data-hero-docked]) body:has([data-ring-hero]) [data-iris-chrome] { opa
 
 .no-scrollbar::-webkit-scrollbar { display: none; }
 .no-scrollbar { scrollbar-width: none; }
-
-/* Project names: bitmap at rest, sharpening through finer cuts on hover or focus. One cut's widths differ slightly
-   from the next, so the element keeps its resting box and nothing around it moves. */
-.sharpen { font-family: var(--font-pixel), var(--font-display), serif; }
-.sharpen:is(:hover, :focus-visible) { font-family: var(--font-display), serif; animation: sharpen 0.32s step-end; }
-@keyframes sharpen {
-  0% { font-family: var(--font-pixel-35), var(--font-display), serif; }
-  50% { font-family: var(--font-pixel-20), var(--font-display), serif; }
-  100% { font-family: var(--font-display), serif; }
-}

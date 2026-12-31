@@ -74,7 +74,16 @@ export interface Shot {
 }
 
 /** A plotted figure inside a case study */
-export type Figure = "incident";
+export type Figure = "incident" | "pipeline" | "comparison";
+
+/** A demo recording: `loop` plays silently behind the header, `src` opens in front on click */
+export interface DemoVideo {
+  src: string;
+  loop: string;
+  poster: string;
+  /** What the recording shows, for people who can't see it */
+  description: string;
+}
 
 export interface Project {
   slug: string;
@@ -90,12 +99,15 @@ export interface Project {
   role: string;
   problem: string;
   solution: string;
+  /** Heading over `solution`; "What I built" when omitted */
+  solutionTitle?: string;
   /** Measured or countable results, each checkable at `source` */
   facts?: Fact[];
   source?: { label: string; url: string };
   stack: string[];
   links: { live?: string; github?: string };
   shots?: Shot[];
+  video?: DemoVideo;
   caseStudy?: { heading: string; body: string; figure?: Figure; shot?: number }[];
 }
 

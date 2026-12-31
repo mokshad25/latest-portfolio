@@ -58,14 +58,13 @@
   --tracking-display: -0.035em;
   /* the oversized moments: project names and the closing line */
   --text-project: clamp(6rem, 17vw, 17rem);
-  --text-project-long: clamp(4.5rem, 12.4vw, 12.5rem);
   --text-closing: clamp(4rem, 10vw, 10.5rem);
 }
 @media (max-width: 60rem) {
   :root { --gutter: 24px; --section-gap-s: 80px; --section-gap: 96px; --section-gap-l: 120px; }
 }
 @media (max-width: 40rem) {
-  :root { --text-project: 21vw; --text-project-long: 16.4vw; --text-closing: 14.4vw; --gutter: 20px; --section-gap-s: 56px; --section-gap: 72px; --section-gap-l: 96px; --gap-columns: 16px; }
+  :root { --text-project: 21vw; --text-closing: 14.4vw; --gutter: 20px; --section-gap-s: 56px; --section-gap: 72px; --section-gap-l: 96px; --gap-columns: 16px; }
 }
 
 /* ── Semantic: dark (default) — "lights off": true black, so the landing wallpaper fades into the page ── */
