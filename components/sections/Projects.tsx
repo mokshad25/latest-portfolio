@@ -8,7 +8,7 @@ export const orderedProjects = [...portfolio.projects].sort((a, b) => a.order - 
 const TOUR = ["tremor", "screenforge", "fakeshield"];
 const COVERS: Record<string, string> = {
   tremor: "/work/tremor-landing.webp",
-  screenforge: "/work/screenforge-alarm.webp",
+  screenforge: "/media/zoom/screenforge.jpg",
   fakeshield: "/media/zoom/fakeshield.jpg",
   "driver-mirror-ai": "/media/driver-mirror-ai.svg",
   focuslens: "/media/zoom/focuslens.jpg",
