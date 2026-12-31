@@ -14,7 +14,7 @@ gsap.registerPlugin(ScrollTrigger);
  * Fully scroll-scrubbed (deterministic in progress), so it reverses when scrolling up.
  * Each chip shows which projects use the skill (hover / tap) — this is also the mobile fallback for the graph.
  */
-export function SkillsPour({ groups, titles }: { groups: SkillGroup[]; titles: Record<string, string> }) {
+export function SkillsPour({ groups, titles, unlinked }: { groups: SkillGroup[]; titles: Record<string, string>; unlinked: string[] }) {
   const wrap = useRef<HTMLDivElement>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
   const cards = useRef<(HTMLLIElement | null)[]>([]);
@@ -157,9 +157,13 @@ export function SkillsPour({ groups, titles }: { groups: SkillGroup[]; titles: R
                     {item.projects.map((slug, i) => (
                       <span key={slug}>
                         {i ? ", " : ""}
-                        <a href={`/projects/${slug}`} className="link text-[var(--text)]">
-                          {titles[slug] ?? slug}
-                        </a>
+                        {unlinked.includes(slug) ? (
+                          <span className="text-[var(--text)]">{titles[slug] ?? slug}</span>
+                        ) : (
+                          <a href={`/projects/${slug}`} className="link text-[var(--text)]">
+                            {titles[slug] ?? slug}
+                          </a>
+                        )}
                       </span>
                     ))}
                   </p>

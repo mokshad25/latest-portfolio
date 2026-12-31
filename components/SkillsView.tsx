@@ -14,10 +14,13 @@ export function SkillsView({
   groups,
   projects,
   titles,
+  unlinked,
 }: {
   groups: SkillGroup[];
   projects: { slug: string; title: string }[];
   titles: Record<string, string>;
+  /** Slugs that have no project page. */
+  unlinked: string[];
 }) {
   const [view, setView] = useState<"graph" | "grid">("graph");
   const [cat, setCat] = useState<string>("All");
@@ -55,7 +58,7 @@ export function SkillsView({
           ))}
         </div>
       </div>
-      {view === "graph" ? <SkillRing groups={groups} projects={projects} mode={cat} /> : <SkillsPour groups={groups} titles={titles} />}
+      {view === "graph" ? <SkillRing groups={groups} projects={projects} mode={cat} /> : <SkillsPour groups={groups} titles={titles} unlinked={unlinked} />}
     </div>
   );
 }
