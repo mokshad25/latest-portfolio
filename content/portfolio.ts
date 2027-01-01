@@ -28,7 +28,7 @@ export const portfolio: Portfolio = {
     currentRole: "AI Team Lead @ icebrkr",
     location: "Chennai, open to relocate",
     email: "mokshadkanaujia@gmail.com",
-    resumeUrl: "/resume-placeholder.pdf",
+    resumeUrl: "/mokshad-kanaujia-resume.pdf",
     availability: "Open to AI and backend internships. Based in Chennai, happy to relocate.",
     siteUrl: "https://example.com",
     description:

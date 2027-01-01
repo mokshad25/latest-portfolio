@@ -15,14 +15,18 @@ import "./globals.css";
 
 const { meta } = portfolio;
 
+// Vercel sets its production domain at build time; elsewhere, use the one in content/portfolio.ts.
+const vercelHost = process.env.VERCEL_PROJECT_PRODUCTION_URL;
+const siteUrl = vercelHost ? `https://${vercelHost}` : meta.siteUrl;
+
 export const metadata: Metadata = {
-  metadataBase: new URL(meta.siteUrl),
+  metadataBase: new URL(siteUrl),
   title: { default: `${meta.name}: ${plain(meta.headlinePlain)}`, template: `%s | ${meta.name}` },
   description: plain(meta.description),
   openGraph: {
     title: `${meta.name}: AI/ML engineer`,
     description: plain(meta.description),
-    url: meta.siteUrl,
+    url: siteUrl,
     siteName: meta.name,
     type: "website",
   },
